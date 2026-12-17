@@ -5,14 +5,16 @@ import { HEALTH } from '../config/health.config';
 import { SERVICE_NAME } from '../consts/health.consts';
 import type { HealthCheck, ServiceName } from '../types/health.types';
 import type { RunningServer, StartDeps } from '../types/server.types';
+import { createYoutubeClient } from '../sources/youtube/createYoutubeClient';
+import { sleep } from '../utils/async.utils';
 import { redactUrl } from '../utils/redactUrl.utils';
 import { createApp } from './createApp';
 
 async function connectOrExplain<T>(service: ServiceName, url: string, connect: () => Promise<T>) {
   try {
     return await connect();
-  } catch {
-    throw new Error(`Could not connect to ${service} at ${redactUrl(url)}`);
+  } catch (error) {
+    throw new Error(`Could not connect to ${service} at ${redactUrl(url)}`, { cause: error });
   }
 }
 
@@ -20,6 +22,7 @@ function listen(server: Server, port: number): Promise<number> {
   return new Promise((resolve, reject) => {
     server.once('error', reject);
     server.listen(port, () => {
+      server.off('error', reject);
       resolve((server.address() as AddressInfo).port);
     });
   });
@@ -64,9 +67,16 @@ export async function startServer(deps: StartDeps): Promise<RunningServer> {
       },
     },
   ];
-  const app = createApp({ healthChecks, pingTimeoutMs: HEALTH.pingTimeoutMs });
+  const youtube = createYoutubeClient({
+    apiKey: env.youtubeApiKey,
+    http: { fetch: deps.fetch, sleep },
+  });
+  const app = createApp({ healthChecks, pingTimeoutMs: HEALTH.pingTimeoutMs, youtube });
   const server = createServer(app);
-  const port = await listen(server, env.port);
+  const port = await listen(server, env.port).catch(async (error: unknown) => {
+    await Promise.all([mongo.close(), redis.close()]);
+    throw error;
+  });
 
   async function close(): Promise<void> {
     await closeHttp(server);

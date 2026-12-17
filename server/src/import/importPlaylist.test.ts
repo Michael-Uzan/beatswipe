@@ -1,0 +1,84 @@
+import { describe, expect, it } from 'vitest';
+
+import { AppError } from '../app/AppError';
+import { FakeYoutubeClient, fakePlaylistVideo } from '../sources/youtube/FakeYoutubeClient';
+import { YoutubeError } from '../sources/youtube/YoutubeError';
+import { importPlaylist } from './importPlaylist';
+
+const url = 'https://www.youtube.com/playlist?list=PL1';
+
+async function appErrorOf(work: Promise<unknown>): Promise<AppError> {
+  const error: unknown = await work.catch((caught: unknown) => caught);
+  if (!(error instanceof AppError)) {
+    throw new Error('expected an AppError');
+  }
+
+  return error;
+}
+
+describe('importPlaylist', () => {
+  it('parses each video and keeps playlist positions', async () => {
+    const youtube = new FakeYoutubeClient({
+      videos: [fakePlaylistVideo({ position: 2 })],
+      unavailableIds: ['gone'],
+    });
+    const result = await importPlaylist(url, { youtube });
+
+    expect(youtube.calls).toEqual(['PL1']);
+    expect(result).toEqual({
+      source: 'youtube',
+      sourceId: 'PL1',
+      videos: [
+        {
+          position: 2,
+          videoId: 'vid1',
+          rawTitle: 'Johnny Cash - Hurt (Official Video)',
+          channelTitle: 'JohnnyCashVEVO',
+          durationSec: 218,
+          artist: 'Johnny Cash',
+          title: 'Hurt',
+          releaseYear: null,
+          rule: 'separator',
+        },
+      ],
+      unavailable: ['gone'],
+    });
+  });
+
+  it('does not call YouTube for an unsupported link', async () => {
+    const youtube = new FakeYoutubeClient();
+    const error = await appErrorOf(
+      importPlaylist('https://www.youtube.com/watch?v=x', { youtube }),
+    );
+
+    expect(error).toMatchObject({ code: 'VALIDATION', status: 400 });
+    expect(youtube.calls).toHaveLength(0);
+  });
+
+  it('turns a missing playlist into a 404 app error', async () => {
+    const youtube = new FakeYoutubeClient(new YoutubeError('playlistNotFound', 'nope'));
+
+    expect(await appErrorOf(importPlaylist(url, { youtube }))).toMatchObject({
+      code: 'PLAYLIST_NOT_FOUND',
+      status: 404,
+    });
+  });
+
+  it('turns a YouTube outage into a 502 app error', async () => {
+    const youtube = new FakeYoutubeClient(new YoutubeError('upstream', 'down'));
+
+    expect(await appErrorOf(importPlaylist(url, { youtube }))).toMatchObject({
+      code: 'UPSTREAM_ERROR',
+      status: 502,
+    });
+  });
+
+  it('keeps the YouTube status and reason for the server log, not the client', async () => {
+    const reason = 'YouTube playlistItems returned 403 (quotaExceeded)';
+    const youtube = new FakeYoutubeClient(new YoutubeError('upstream', reason));
+    const error = await appErrorOf(importPlaylist(url, { youtube }));
+
+    expect(error.logDetail).toBe(reason);
+    expect(error.message).not.toContain('quotaExceeded');
+  });
+});

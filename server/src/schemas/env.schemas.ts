@@ -15,10 +15,12 @@ export const envSchema = z
     NODE_ENV: z.enum(Object.values(NODE_ENV)).default(NODE_ENV.development),
     MONGO_URL: z.string().regex(mongoUrlPattern),
     REDIS_URL: z.string().regex(redisUrlPattern),
+    YOUTUBE_API_KEY: z.string().trim().min(1),
   })
   .transform((raw) => ({
     nodeEnv: raw.NODE_ENV,
     port: raw.PORT,
     mongoUrl: raw.MONGO_URL,
     redisUrl: raw.REDIS_URL,
+    youtubeApiKey: raw.YOUTUBE_API_KEY,
   }));

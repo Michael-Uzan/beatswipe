@@ -143,9 +143,12 @@ POST /api/playlists/:id/tracks/manual  { videoId, artist, title }  → re-match 
 ```
 
 ### 6.1 Title parsing (deterministic, in order)
-1. Channel ends in ` - Topic` → artist = channel name without suffix; title = video title.
-2. Description has `Provided to YouTube by` → line 3 is `Title · Artist · Artist`; `Released on: YYYY-MM-DD` gives release year.
-3. Otherwise: strip noise (`(Official Video)`, `[HD]`, `(Lyrics)`, `(Remastered …)`, `4K`, `ft./feat.` handling…), split on ` - ` or extract quoted title; channel minus `VEVO`/`Official` is an artist hint.
+1. Description has `Provided to YouTube by` → the next non-blank line is `Title · Artist · Artist` (first artist wins).
+2. Channel ends in ` - Topic` → artist = channel name without suffix; title = video title.
+3. Otherwise: strip noise (`(Official Video)`, `[HD]`, `(Lyrics)`, `(Remastered …)`, `4K`, `ft./feat.`/`(with …)`/`+ Artist` credits…), split on ` - ` (or ` | ` when there is no dash) or take a quoted title; channel minus `VEVO`/`Official` is an artist hint, also used to spot `Title - Artist` uploads.
+4. `Released on: YYYY-MM-DD` anywhere in the description gives the release year, whichever rule matched.
+
+The release line goes before the Topic channel (changed in phase 1, from the import eval): the channel can be YouTube's generic `Release - Topic` or a respelled name (`Smasher - Topic` for `sma$her`), while the release line credits the real artist.
 
 The match threshold and noise patterns live in `consts/`. A unit-test fixture of real messy titles drives the parser.
 

@@ -3,3 +3,7 @@ dist
 pnpm-lock.yaml
 docs
 .superpowers
+
+# machine-written eval data
+server/evals/datasets/import/recordings
+server/evals/results
