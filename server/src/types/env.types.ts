@@ -7,4 +7,5 @@ export interface Env {
   port: number;
   mongoUrl: string;
   redisUrl: string;
+  youtubeApiKey: string;
 }

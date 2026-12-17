@@ -3,13 +3,14 @@ import { describe, expect, it } from 'vitest';
 
 import { createApp } from '../app/createApp';
 import type { HealthCheck, HealthReport } from '../types/health.types';
+import { FakeYoutubeClient } from '../sources/youtube/FakeYoutubeClient';
 
 function upCheck(name: HealthCheck['name']): HealthCheck {
   return { name, ping: () => Promise.resolve() };
 }
 
 function buildApp(healthChecks: HealthCheck[]) {
-  return createApp({ healthChecks, pingTimeoutMs: 50 });
+  return createApp({ healthChecks, pingTimeoutMs: 50, youtube: new FakeYoutubeClient() });
 }
 
 describe('GET /health', () => {

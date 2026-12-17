@@ -4,6 +4,7 @@ import type { Env } from './env.types';
 
 export interface StartDeps {
   env: Env;
+  fetch: typeof fetch;
   connectMongo: typeof connectMongo;
   connectRedis: typeof connectRedis;
 }

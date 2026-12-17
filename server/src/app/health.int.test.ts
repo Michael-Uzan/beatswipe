@@ -12,7 +12,7 @@ describe('health against real services', () => {
 
   beforeAll(async () => {
     const env = { ...loadEnv(process.env), port: 0 };
-    server = await startServer({ env, connectMongo, connectRedis });
+    server = await startServer({ env, fetch: globalThis.fetch, connectMongo, connectRedis });
   });
 
   afterAll(async () => {

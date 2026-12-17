@@ -3,5 +3,6 @@ export const HTTP_STATUS = {
   badRequest: 400,
   notFound: 404,
   internalServerError: 500,
+  badGateway: 502,
   serviceUnavailable: 503,
 } as const;
