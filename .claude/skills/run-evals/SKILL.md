@@ -5,7 +5,13 @@ description: Use to run the eval suites in server/evals/ — after any prompt, t
 
 # Run evals
 
-Suites show up from phase 1 on (import/match first). Until `server/evals/` exists, say so and stop.
+Suites live in `server/evals/`. Today only the free import suite exists; the paid ones arrive in phases 5–6.
+
+**Import (free, offline):** `pnpm eval:free` replays recorded playlists (`server/evals/datasets/import/recordings/`)
+through the real YouTube client + title parser and scores them against `labels.json`. Fails if `bothCorrect` drops
+below `server/evals/baselines/import.json`. `pnpm eval:free -- --save` also writes `server/evals/results/<date>-import.json`.
+New playlists: Michael runs `pnpm --filter server eval:record -- <url>` (needs his key), then label the new videos
+by hand from the raw title/channel/description — never copy the parser's output into labels.
 
 ## 1. List
 

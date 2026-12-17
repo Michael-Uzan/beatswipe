@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "tsx watch --env-file-if-exists=../.env src/index.ts",
     "start": "tsx --env-file-if-exists=../.env src/index.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "eval:record": "tsx --env-file-if-exists=../.env evals/import/recordPlaylist.ts",
+    "eval:import": "tsx evals/import/runImportEval.ts"
   },
   "dependencies": {
     "@beatswipe/shared": "workspace:^",

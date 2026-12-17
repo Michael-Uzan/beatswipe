@@ -12,7 +12,8 @@
     "typecheck": "pnpm -r typecheck",
     "test": "vitest run --project unit",
     "test:int": "vitest run --project integration",
-    "knip": "knip"
+    "knip": "knip",
+    "eval:free": "pnpm --filter server eval:import"
   },
   "packageManager": "pnpm@10.7.0",
   "devDependencies": {

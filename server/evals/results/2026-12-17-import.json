@@ -1,0 +1,201 @@
+{
+  "date": "2026-12-17",
+  "score": {
+    "songs": 242,
+    "nonSongs": 0,
+    "unlabeled": 0,
+    "artistAccuracy": 0.963,
+    "titleAccuracy": 0.946,
+    "bothCorrect": 0.938,
+    "yearCoverage": 0.116,
+    "byRule": {
+      "topic": {
+        "count": 0,
+        "bothCorrect": 0
+      },
+      "providedTo": {
+        "count": 28,
+        "bothCorrect": 28
+      },
+      "separator": {
+        "count": 206,
+        "bothCorrect": 195
+      },
+      "quoted": {
+        "count": 2,
+        "bothCorrect": 1
+      },
+      "channelHint": {
+        "count": 6,
+        "bothCorrect": 3
+      }
+    },
+    "misses": [
+      {
+        "videoId": "31IUfFDgtMs",
+        "got": {
+          "artist": "I Thought I Saw Your Face Today",
+          "title": "She And Him"
+        },
+        "expected": {
+          "artist": "She & Him",
+          "title": "I Thought I Saw Your Face Today"
+        }
+      },
+      {
+        "videoId": "htk6MRjmcnQ",
+        "got": {
+          "artist": "Huntrix",
+          "title": "Golden KPop Demon Hunters"
+        },
+        "expected": {
+          "artist": "Huntrix",
+          "title": "Golden"
+        }
+      },
+      {
+        "videoId": "x1o2NuPWRCg",
+        "got": {
+          "artist": "Man I Need",
+          "title": "Olivia Dean"
+        },
+        "expected": {
+          "artist": "Olivia Dean",
+          "title": "Man I Need"
+        }
+      },
+      {
+        "videoId": "yebNIHKAC4A",
+        "got": {
+          "artist": "“Golden” Official Lyric Video",
+          "title": "KPop Demon Hunters"
+        },
+        "expected": {
+          "artist": "HUNTR/X",
+          "title": "Golden"
+        }
+      },
+      {
+        "videoId": "983bBbJx0Mk",
+        "got": {
+          "artist": "\"Soda Pop\" Official Lyric Video",
+          "title": "KPop Demon Hunters"
+        },
+        "expected": {
+          "artist": "Saja Boys",
+          "title": "Soda Pop"
+        }
+      },
+      {
+        "videoId": "QGsevnbItdU",
+        "got": {
+          "artist": "\"How It's Done\" Official Lyric Video",
+          "title": "KPop Demon Hunters"
+        },
+        "expected": {
+          "artist": "HUNTR/X",
+          "title": "How It's Done"
+        }
+      },
+      {
+        "videoId": "Q1EANY0ANmE",
+        "got": {
+          "artist": "KATSEYE (캣츠아이)",
+          "title": "Gameboy"
+        },
+        "expected": {
+          "artist": "KATSEYE",
+          "title": "Gameboy"
+        }
+      },
+      {
+        "videoId": "yY1jUs7-jDc",
+        "got": {
+          "artist": "DJ BRATT",
+          "title": "Odnogo (legendaris ultrafunk remix, Single 2025)"
+        },
+        "expected": {
+          "artist": "DJ BRATT",
+          "title": "Odnogo (legendaris ultrafunk remix)"
+        }
+      },
+      {
+        "videoId": "pUklUX8ITeo",
+        "got": {
+          "artist": "Dj Samir",
+          "title": "MONTAGEM XONADA (Brazilian Funk + Phonk) MXZI, DJ SAMIR, DJ JAVI26"
+        },
+        "expected": {
+          "artist": "MXZI, DJ SAMIR, DJ JAVI26",
+          "title": "MONTAGEM XONADA"
+        }
+      },
+      {
+        "videoId": "ScMkywEH5JM",
+        "got": {
+          "artist": "QMIIR",
+          "title": "QMIIR ~ TIKI TIKI [slowed]"
+        },
+        "expected": {
+          "artist": "QMIIR",
+          "title": "TIKI TIKI [slowed]"
+        }
+      },
+      {
+        "videoId": "uzHgK4kgZSk",
+        "got": {
+          "artist": "sma$her & MC DA$ILVA",
+          "title": "BAILA LENTO BRAZILIAN FUNK PHONK"
+        },
+        "expected": {
+          "artist": "sma$her & MC DA$ILVA",
+          "title": "BAILA LENTO"
+        }
+      },
+      {
+        "videoId": "f_JuLbcJtYo",
+        "got": {
+          "artist": "HEAVENLY JUMPSTYLE (SLOWED)",
+          "title": "CHEL x KOKUSHIBO"
+        },
+        "expected": {
+          "artist": "CHEL x KOKUSHIBO",
+          "title": "HEAVENLY JUMPSTYLE (SLOWED)"
+        }
+      },
+      {
+        "videoId": "7sGWS8IjpEY",
+        "got": {
+          "artist": "satirin",
+          "title": "MATUSHKA ULTRAFUNK (OUT ON SPOTIFY)"
+        },
+        "expected": {
+          "artist": "satirin",
+          "title": "MATUSHKA ULTRAFUNK"
+        }
+      },
+      {
+        "videoId": "neOQ8s60sHU",
+        "got": {
+          "artist": "TWISTED",
+          "title": "WORTH NOTHING from the Fast & Furious Phonk Mixtape"
+        },
+        "expected": {
+          "artist": "TWISTED",
+          "title": "WORTH NOTHING"
+        }
+      },
+      {
+        "videoId": "CgvqeLvk0l0",
+        "got": {
+          "artist": "PHONK 47",
+          "title": "ELA PEIDA FUNK (Mega Slowed)"
+        },
+        "expected": {
+          "artist": "Dj v2be",
+          "title": "ELA PEIDA FUNK (Mega Slowed)"
+        }
+      }
+    ]
+  }
+}
