@@ -1,0 +1,16 @@
+import express, { type Express } from 'express';
+
+import { createHealthRouter } from '../routes/health.routes';
+import type { AppDeps } from '../types/app.types';
+import { errorHandler, notFoundHandler } from './errorHandler';
+
+export function createApp(deps: AppDeps): Express {
+  const app = express();
+  app.disable('x-powered-by');
+  app.use(express.json());
+  app.use(createHealthRouter(deps.healthChecks, deps.pingTimeoutMs));
+  app.use(notFoundHandler);
+  app.use(errorHandler);
+
+  return app;
+}
