@@ -14,4 +14,14 @@ describe('redactUrl', () => {
   it('does not throw on garbage input', () => {
     expect(redactUrl('not a url :: user:pw@')).toBe('<invalid url>');
   });
+
+  it('hides credentials in a multi-host mongo url', () => {
+    const url = 'mongodb://u:pw@h1:27017,h2:27017/db?replicaSet=rs';
+
+    expect(redactUrl(url)).toBe('mongodb://***@h1:27017,h2:27017/db?replicaSet=rs');
+  });
+
+  it('hides a password that itself contains @', () => {
+    expect(redactUrl('redis://:p@ss@host:6379')).toBe('redis://***@host:6379');
+  });
 });

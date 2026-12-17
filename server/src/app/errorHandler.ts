@@ -4,6 +4,8 @@ import type { NextFunction, Request, Response } from 'express';
 import { API_ERROR_MESSAGE } from '../consts/apiError.consts';
 import { HTTP_STATUS } from '../consts/http.consts';
 import type { ClientHttpError } from '../types/app.types';
+import { describeError } from '../utils/errors.utils';
+import { AppError } from './AppError';
 
 function isJsonParseError(error: unknown): boolean {
   return error instanceof SyntaxError && 'type' in error && error.type === 'entity.parse.failed';
@@ -30,8 +32,27 @@ export function notFoundHandler(_req: Request, res: Response): void {
   res.status(HTTP_STATUS.notFound).json(body);
 }
 
-// Express spots error middleware by its four parameters, so `_next` stays.
-export function errorHandler(error: unknown, _req: Request, res: Response, _next: NextFunction) {
+// Express spots error middleware by its four parameters.
+export function errorHandler(error: unknown, _req: Request, res: Response, next: NextFunction) {
+  // Mid-stream failure: too late for a JSON body, Express's default handler closes the socket.
+  if (res.headersSent) {
+    next(error);
+
+    return;
+  }
+  if (error instanceof AppError) {
+    // A 5xx means something on our side or upstream broke; the client message is generic, so log why.
+    if (error.status >= HTTP_STATUS.internalServerError) {
+      const logLine = error.logDetail
+        ? `${error.message}: ${error.logDetail}`
+        : describeError(error);
+      console.error(logLine);
+    }
+    const body: ApiErrorBody = { error: { code: error.code, message: error.message } };
+    res.status(error.status).json(body);
+
+    return;
+  }
   if (isJsonParseError(error)) {
     const body: ApiErrorBody = {
       error: { code: API_ERROR_CODE.invalidJson, message: API_ERROR_MESSAGE.invalidJson },
