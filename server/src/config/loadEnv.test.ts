@@ -6,7 +6,7 @@ import { loadEnv } from './loadEnv';
 const validSource = {
   PORT: '4100',
   NODE_ENV: 'test',
-  MONGO_URL: 'mongodb://localhost:27017/playlist-quiz',
+  MONGO_URL: 'mongodb://localhost:27017/beatswipe',
   REDIS_URL: 'redis://localhost:6379',
 };
 

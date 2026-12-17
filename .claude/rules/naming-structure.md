@@ -15,7 +15,7 @@
 - A module named after its one main export skips the suffix (`loadEnv.ts`, `createApp.ts`, `runAgentLoop.ts`).
 - Global folders hold what's shared. A file used by one module sits next to it, with the suffix.
 - Tests sit next to the file they test: `foo.ts` → `foo.test.ts`; integration tests are `*.int.test.ts`.
-- One API error shape, from `@playlist-quiz/shared` (`ApiErrorBody`, `API_ERROR_CODE`).
+- One API error shape, from `@beatswipe/shared` (`ApiErrorBody`, `API_ERROR_CODE`).
 
 ## Patterns
 

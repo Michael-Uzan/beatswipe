@@ -1,5 +1,5 @@
 {
-  "name": "@playlist-quiz/shared",
+  "name": "@beatswipe/shared",
   "private": true,
   "type": "module",
   "exports": {

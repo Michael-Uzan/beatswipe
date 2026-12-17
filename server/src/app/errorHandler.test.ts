@@ -1,4 +1,4 @@
-import { apiErrorBodySchema } from '@playlist-quiz/shared';
+import { apiErrorBodySchema } from '@beatswipe/shared';
 import express from 'express';
 import request from 'supertest';
 import { afterEach, describe, expect, it, vi } from 'vitest';

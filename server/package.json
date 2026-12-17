@@ -1,5 +1,5 @@
 {
-  "name": "@playlist-quiz/server",
+  "name": "@beatswipe/server",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,7 +8,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@playlist-quiz/shared": "workspace:^",
+    "@beatswipe/shared": "workspace:^",
     "express": "^5.3.0",
     "mongodb": "^7.10.1",
     "redis": "^6.4.0",

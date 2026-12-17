@@ -1,4 +1,4 @@
-# Playlist Quiz
+# BeatSwipe
 
 Paste a YouTube playlist, get a 10-card quiz about the songs in it — swipe true/false, single choice, multi
 select. Some cards come from plain templates (BPM, key, release year), the rest from Claude digging through

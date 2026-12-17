@@ -20,7 +20,7 @@ pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm knip
 If anything in `server/src/db/`, `cache/`, `routes/` or `app/` changed, also run (needs `docker compose up -d`):
 
 ```
-MONGO_URL=mongodb://localhost:27017/playlist-quiz REDIS_URL=redis://localhost:6379 pnpm test:int
+MONGO_URL=mongodb://localhost:27017/beatswipe REDIS_URL=redis://localhost:6379 pnpm test:int
 ```
 
 A failure stops here: fix it and start again.

@@ -44,7 +44,7 @@ importers:
 
   server:
     dependencies:
-      '@playlist-quiz/shared':
+      '@beatswipe/shared':
         specifier: workspace:^
         version: link:../shared
       express:

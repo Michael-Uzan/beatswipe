@@ -1,4 +1,4 @@
-import { API_ERROR_CODE, type ApiErrorBody } from '@playlist-quiz/shared';
+import { API_ERROR_CODE, type ApiErrorBody } from '@beatswipe/shared';
 import type { NextFunction, Request, Response } from 'express';
 
 import { API_ERROR_MESSAGE } from '../consts/apiError.consts';

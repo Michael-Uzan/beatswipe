@@ -1,4 +1,4 @@
-# Playlist Quiz
+# BeatSwipe
 
 A music quiz built from a YouTube playlist. Paste a playlist link, the server builds a 10-card quiz about those
 songs (swipe true/false, single choice, multi select), and grades each answer with an explanation and evidence.

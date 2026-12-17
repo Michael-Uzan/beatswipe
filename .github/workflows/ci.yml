@@ -54,7 +54,7 @@ jobs:
           --health-timeout 3s
           --health-retries 10
     env:
-      MONGO_URL: mongodb://localhost:27017/playlist-quiz
+      MONGO_URL: mongodb://localhost:27017/beatswipe
       REDIS_URL: redis://localhost:6379
     steps:
       - uses: actions/checkout@v4
