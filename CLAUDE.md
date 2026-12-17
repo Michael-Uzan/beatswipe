@@ -17,8 +17,9 @@ shared/src/     schemas/ types/ consts/ — used by server and (later) frontend
 server/src/
   app/          express app, startup, error middleware
   routes/       *.routes.ts
-  sources/      one folder per external API (phase 1+)
-  import/ enrich/ prescan/ templates/ agent/ verify/ pool/ quiz/   (later phases)
+  sources/      one folder per external API: http/ (fetchJson), youtube/
+  import/       playlist url + deterministic title parsing, importPlaylist
+  enrich/ prescan/ templates/ agent/ verify/ pool/ quiz/   (later phases)
   cache/        redis wrapper + key builders
   db/           mongo collections + indexes
   config/       *.config.ts — tuning (timeouts, ratios, TTLs)
@@ -26,7 +27,7 @@ server/src/
   types/        *.types.ts
   schemas/      *.schemas.ts — zod
   utils/        *.utils.ts — pure functions only
-server/evals/   datasets, runners, results (phase 1+)
+server/evals/   import/ runners, datasets/ (recordings + labels), baselines/, results/
 docs/superpowers/  specs and plans
 ```
 
@@ -41,6 +42,8 @@ pnpm test                  unit tests, offline
 pnpm test:int              integration tests (needs docker compose + MONGO_URL/REDIS_URL)
 pnpm knip                  unused files, exports, deps
 pnpm format                Prettier write (format:check in CI)
+pnpm eval:free             offline import eval vs baseline (-- --save writes results)
+pnpm --filter server eval:record -- <url>   record a playlist (Michael, needs the key)
 ```
 
 ## Rules
