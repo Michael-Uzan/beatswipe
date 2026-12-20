@@ -2,14 +2,16 @@ import type { z } from 'zod';
 
 import { DEEZER } from '../../config/deezer.config';
 import type { DeezerClient, DeezerClientConfig, DeezerTrack } from '../../types/deezer.types';
-import { fetchJson } from '../http/fetchJson';
-import { deezerErrorBodySchema, deezerSearchResponseSchema } from './deezer.schemas';
+import { deezerSearchResponseSchema, deezerTrackResponseSchema } from './deezer.schemas';
 import { DeezerError } from './DeezerError';
+import { createDeezerRequest, deezerErrorCode } from './deezerRequest';
 
 type SearchItem = z.infer<typeof deezerSearchResponseSchema>['data'][number];
 
 // Never puts the query in the message: it is user playlist content.
 const SEARCH_FAILED = 'deezer search failed';
+const TRACK_FAILED = 'deezer track lookup failed';
+const VALID_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 function toTrack(item: SearchItem, isrc: string): DeezerTrack {
   return {
@@ -22,12 +24,6 @@ function toTrack(item: SearchItem, isrc: string): DeezerTrack {
     isrc,
     rank: item.rank,
   };
-}
-
-function isQuotaError(body: unknown): boolean {
-  const parsed = deezerErrorBodySchema.safeParse(body);
-
-  return parsed.success && parsed.data.error.code === DEEZER.quotaErrorCode;
 }
 
 function toTracks(body: unknown): DeezerTrack[] {
@@ -45,28 +41,35 @@ function toTracks(body: unknown): DeezerTrack[] {
   return tracks;
 }
 
-export function createDeezerClient(config: DeezerClientConfig): DeezerClient {
-  async function request(url: string): Promise<unknown> {
-    try {
-      const response = await config.throttle(() => fetchJson(url, config.http, 'Deezer search'));
-
-      return response.body;
-    } catch (error) {
-      throw new DeezerError(SEARCH_FAILED, { cause: error });
-    }
+function toReleaseDate(body: unknown): string | null {
+  if (deezerErrorCode(body) === DEEZER.noDataErrorCode) {
+    return null;
   }
+  const parsed = deezerTrackResponseSchema.safeParse(body);
+  if (!parsed.success) {
+    throw new DeezerError(TRACK_FAILED);
+  }
+  const date = parsed.data.release_date ?? '';
+
+  return VALID_DATE.test(date) && !date.startsWith('0000') ? date : null;
+}
+
+export function createDeezerClient(config: DeezerClientConfig): DeezerClient {
+  const searchRequest = createDeezerRequest(config, SEARCH_FAILED);
+  const trackRequest = createDeezerRequest(config, TRACK_FAILED);
 
   async function search(query: string): Promise<DeezerTrack[]> {
     const url = `${DEEZER.baseUrl}/search?q=${encodeURIComponent(query)}&limit=${DEEZER.searchLimit}`;
-    let body = await request(url);
-    // Deezer reports its 50 req / 5s quota as an HTTP 200 with an error body.
-    if (isQuotaError(body)) {
-      await config.http.sleep(DEEZER.quotaRetryDelayMs);
-      body = await request(url);
-    }
 
-    return toTracks(body);
+    return toTracks(await searchRequest(url));
   }
 
-  return { search };
+  async function getTrack(deezerId: number): Promise<{ releaseDate: string | null }> {
+    const body = await trackRequest(`${DEEZER.baseUrl}/track/${deezerId}`);
+    const releaseDate = toReleaseDate(body);
+
+    return { releaseDate };
+  }
+
+  return { search, getTrack };
 }

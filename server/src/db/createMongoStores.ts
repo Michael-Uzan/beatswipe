@@ -52,6 +52,19 @@ function createPlaylistStore(db: Db): PlaylistStore {
 
       return toStored(doc);
     },
+    // Positional update: a concurrent re-import can't be overwritten by a stale copy of the list.
+    setVideoMatch: async (id, videoId, match) => {
+      if (!OBJECT_ID_PATTERN.test(id)) {
+        return null;
+      }
+      const doc = await collection.findOneAndUpdate(
+        { _id: new ObjectId(id), 'videos.videoId': videoId },
+        { $set: { 'videos.$.match': match } },
+        { returnDocument: 'after' },
+      );
+
+      return doc ? toStored(doc) : null;
+    },
   };
 }
 
@@ -68,6 +81,19 @@ function createTrackStore(db: Db): TrackStore {
         updateOne: { filter: { _id: isrc }, update: { $set: fields }, upsert: true },
       }));
       await collection.bulkWrite(operations);
+    },
+    findMany: async (isrcs) => {
+      const docs = await collection.find({ _id: { $in: isrcs } }).toArray();
+
+      return docs.map(({ _id, ...fields }) => ({ isrc: _id, ...fields }));
+    },
+    // One field per write: concurrent enrich runs for the same track never wipe each other.
+    saveEnrichment: async (isrc, patch) => {
+      const update =
+        'releaseYear' in patch
+          ? { releaseYear: patch.releaseYear }
+          : { [`enrichment.${patch.source}`]: patch.result };
+      await collection.updateOne({ _id: isrc }, { $set: update });
     },
   };
 }

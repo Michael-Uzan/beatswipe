@@ -10,6 +10,13 @@ import { describeError } from '../../src/utils/errors.utils';
 import { IMPORT_EVAL } from './importEval.config';
 import { importRecording, loadRecordings, readJson } from './replayImport';
 
+async function saveSearches(file: string, searches: Record<string, unknown>): Promise<void> {
+  const sorted = Object.fromEntries(
+    Object.entries(searches).sort(([a], [b]) => a.localeCompare(b)),
+  );
+  await writeFile(file, `${JSON.stringify(sorted, null, 2)}\n`);
+}
+
 // Usage: pnpm --filter server eval:record-deezer. No key needed: Deezer search is public.
 // Already-recorded queries are served from the file, so only new ones hit Deezer.
 async function main(): Promise<void> {
@@ -39,14 +46,12 @@ async function main(): Promise<void> {
     sleep,
   });
   const deezer = createDeezerClient({ http: { fetch: recordingFetch, sleep }, throttle });
+  // Saved after every playlist, so a crash or quota stop keeps the work done so far.
   for (const recording of await loadRecordings()) {
     await importRecording(recording, deezer);
+    await saveSearches(file, searches);
   }
-  const sorted = Object.fromEntries(
-    Object.entries(searches).sort(([a], [b]) => a.localeCompare(b)),
-  );
-  await writeFile(file, `${JSON.stringify(sorted, null, 2)}\n`);
-  console.log(`${Object.keys(sorted).length - before} new Deezer queries → ${file}`);
+  console.log(`${Object.keys(searches).length - before} new Deezer queries → ${file}`);
 }
 
 main().catch((error: unknown) => {

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import type { HttpDeps, Throttle } from '../../types/http.types';
 import { createDeezerClient } from './createDeezerClient';
-import { deezerErrorBody, deezerItem, searchBody } from './deezer.fixtures';
+import { deezerErrorBody, deezerItem, searchBody, trackBody } from './deezer.fixtures';
 
 function json(body: unknown): Response {
   return new Response(JSON.stringify(body), { status: 200 });
@@ -124,5 +124,27 @@ describe('createDeezerClient', () => {
       .catch((caught: unknown) => caught);
 
     expect((error as Error).message).not.toContain('Johnny');
+  });
+
+  it('reads the release date of a track', async () => {
+    const { client, urls } = fakeDeezer([trackBody()]);
+
+    await expect(client.getTrack(128846783)).resolves.toEqual({ releaseDate: '2013-01-15' });
+    expect(urls).toEqual(['https://api.deezer.com/track/128846783']);
+  });
+
+  it('no date is null, not an error', async () => {
+    const { client } = fakeDeezer([trackBody(null), trackBody('0000-00-00'), deezerErrorBody(800)]);
+
+    await expect(client.getTrack(1)).resolves.toEqual({ releaseDate: null });
+    await expect(client.getTrack(1)).resolves.toEqual({ releaseDate: null });
+    await expect(client.getTrack(1)).resolves.toEqual({ releaseDate: null });
+  });
+
+  it('retries a track lookup once after the quota error', async () => {
+    const { client, sleeps } = fakeDeezer([deezerErrorBody(4), trackBody()]);
+
+    await expect(client.getTrack(1)).resolves.toEqual({ releaseDate: '2013-01-15' });
+    expect(sleeps).toEqual([5000]);
   });
 });

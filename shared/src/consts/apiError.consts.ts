@@ -6,6 +6,7 @@ export const API_ERROR_CODE = {
   playlistNotFound: 'PLAYLIST_NOT_FOUND',
   videoNotFound: 'VIDEO_NOT_FOUND',
   noMatch: 'NO_MATCH',
+  trackNotFound: 'TRACK_NOT_FOUND',
   upstream: 'UPSTREAM_ERROR',
   internal: 'INTERNAL',
 } as const;

@@ -1,6 +1,7 @@
 import type { RedisClientType } from 'redis';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
+import { CACHE } from '../config/cache.config';
 import { loadEnv } from '../config/loadEnv';
 import { connectRedis } from './connectRedis';
 import { createRedisStore } from './createRedisStore';
@@ -20,7 +21,7 @@ describe('createRedisStore against real redis', () => {
   });
 
   it('set then get returns the value and the key has a ttl', async () => {
-    const store = createRedisStore(redis);
+    const store = createRedisStore(redis, { timeoutMs: CACHE.redisTimeoutMs });
 
     await store.set(key, 'hello', 60);
 

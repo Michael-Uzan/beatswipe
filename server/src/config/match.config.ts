@@ -5,4 +5,5 @@ export const MATCH = {
   durationToleranceSec: 5,
   durationZeroAtSec: 30,
   versionPenalty: 0.25,
+  minArtistScore: 0.4,
 } as const;

@@ -1,12 +1,30 @@
 import type { DeezerClient, DeezerTrack } from '../../types/deezer.types';
 
-// Test double: canned results (or an error) per exact query; records every query.
+type ReleaseReply = string | null | Error;
+
+// Test double: canned results (or an error) per exact query / deezer id; records every call.
 export class FakeDeezerClient implements DeezerClient {
   readonly queries: string[] = [];
+  readonly trackIds: number[] = [];
   private readonly replies: Record<string, DeezerTrack[] | Error>;
+  private readonly releases: Record<number, ReleaseReply>;
 
-  constructor(replies: Record<string, DeezerTrack[] | Error> = {}) {
+  constructor(
+    replies: Record<string, DeezerTrack[] | Error> = {},
+    releases: Record<number, ReleaseReply> = {},
+  ) {
     this.replies = replies;
+    this.releases = releases;
+  }
+
+  getTrack(deezerId: number): Promise<{ releaseDate: string | null }> {
+    this.trackIds.push(deezerId);
+    const reply = this.releases[deezerId] ?? null;
+    if (reply instanceof Error) {
+      return Promise.reject(reply);
+    }
+
+    return Promise.resolve({ releaseDate: reply });
   }
 
   search(query: string): Promise<DeezerTrack[]> {

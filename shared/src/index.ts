@@ -1,8 +1,10 @@
 export { API_ERROR_CODE } from './consts/apiError.consts';
+export { ENRICH_SOURCE, SOURCE_OUTCOME } from './consts/enrich.consts';
 export { MATCH_STATUS, MATCH_VIA } from './consts/match.consts';
 export { PARSE_RULE } from './consts/parseRule.consts';
 export { PLAYLIST_SOURCE } from './consts/source.consts';
 export { apiErrorBodySchema } from './schemas/apiError.schemas';
+export { enrichPlaylistResponseSchema } from './schemas/enrich.schemas';
 export {
   importPlaylistRequestSchema,
   importPlaylistResponseSchema,
@@ -10,6 +12,13 @@ export {
   manualMatchResponseSchema,
 } from './schemas/playlist.schemas';
 export type { ApiErrorBody, ApiErrorCode } from './types/apiError.types';
+export type {
+  EnrichedTrackSummary,
+  EnrichPlaylistResponse,
+  EnrichSource,
+  ReleaseYear,
+  SourceOutcome,
+} from './types/enrich.types';
 export type { MatchStatus, MatchVia } from './types/match.types';
 export type { ParseRule } from './types/parseRule.types';
 export type {

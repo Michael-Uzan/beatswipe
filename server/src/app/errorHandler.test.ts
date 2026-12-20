@@ -4,12 +4,12 @@ import request from 'supertest';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { AppError } from './AppError';
+import { fakeAppDeps } from './fakeAppDeps';
 import { createApp } from './createApp';
 import { errorHandler } from './errorHandler';
-import { fakeImportDeps } from '../import/fakeImportDeps';
 
 function buildApp() {
-  return createApp({ healthChecks: [], pingTimeoutMs: 50, importDeps: fakeImportDeps() });
+  return createApp(fakeAppDeps());
 }
 
 // createApp mounts errorHandler last, so a throwing route has to be mounted before it here.

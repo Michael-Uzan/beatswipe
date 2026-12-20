@@ -15,3 +15,11 @@ export interface ThrottleConfig {
   now: () => number;
   sleep: (ms: number) => Promise<void>;
 }
+
+export interface RequestOptions {
+  headers?: Record<string, string>;
+  // One delay per retry; defaults to SOURCES' single retry.
+  retryDelaysMs?: readonly number[];
+  // Extra retry check, for APIs that signal "slow down" without a 5xx.
+  retryWhen?: (reply: JsonResponse) => boolean;
+}

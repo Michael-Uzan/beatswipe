@@ -5,7 +5,7 @@ description: Use to run the eval suites in server/evals/ — after any prompt, t
 
 # Run evals
 
-Suites live in `server/evals/`. Today only the free import suite exists; the paid ones arrive in phases 5–6.
+Suites live in `server/evals/`. Today the free import and enrich suites exist; the paid ones arrive in phases 5–6.
 
 **Import (free, offline):** `pnpm eval:free` replays recorded playlists (`server/evals/datasets/import/recordings/`)
 through the real import pipeline: YouTube client, title parser and Deezer matcher. Deezer answers are replayed from
@@ -28,6 +28,19 @@ New playlists:
 Tune the matcher on the phase-1 playlists only. The two held-out playlists (`PLjzeyhEA84sQKuXp…`,
 `PL7wr9BYcCCyNb0Ihq…`) are for checking. A wrong match is worse than no match, so false-match rate comes first.
 
+**Enrich coverage (free, live network, manual):** `pnpm --filter server eval:enrich` replays the same recorded
+playlists through import, takes each one's quiz tracks and enriches them against the real MusicBrainz, Deezer,
+Wikipedia and LRCLIB (GetSongBPM only when its key is in `.env`; needs `.env` since env goes through `loadEnv`).
+Not in CI, no baseline gate: live sources drift and rate-limit. Takes a few minutes (MusicBrainz is 1 req/s).
+Reports per source found / notFound / failed, `trustedYearRate`, `chorusFoundRate`, and wiki precision against
+`server/evals/datasets/enrich/wiki-labels.json` (isrc → right article title, or `null` when no song article
+exists; labelled by hand from Wikipedia, never from the picker's output). Always writes
+`server/evals/results/<date>-enrich.json`. Bars: wiki precision ≥ 0.9, chorus rate ≥ 0.6 — below that, look at
+the printed misses and add `pickWikiArticle` / `extractChorus` test cases (invented lyrics only) before fixing.
+`failed` is usually MusicBrainz's global "busy" 503 (each failure prints an `enrich <source> failed: …` line
+with the cause); rerun before reading anything into it. Takes ~15 min with MusicBrainz's 2/6/15s backoff.
+Covers are labelled with the original song's article when it has a section on the cover.
+
 ## 1. List
 
 List the suites in `server/evals/` with what each measures and its cost (spec §10):
@@ -35,6 +48,7 @@ List the suites in `server/evals/` with what each measures and its cost (spec §
 | Suite            | Cost           |
 | ---------------- | -------------- |
 | Import / match   | free           |
+| Enrich coverage  | free (live)    |
 | Card generation  | ~$0.05 (Haiku) |
 | Judge            | ~$0.01         |
 | Model comparison | ~$1            |

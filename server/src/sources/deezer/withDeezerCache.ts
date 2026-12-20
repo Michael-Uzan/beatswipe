@@ -19,5 +19,7 @@ export function withDeezerCache(client: DeezerClient, store: KeyValueStore): Dee
         ttlSec: ttlFor,
         load: () => client.search(query),
       }),
+    // Not cached here: the date lands in the track document.
+    getTrack: (deezerId) => client.getTrack(deezerId),
   };
 }

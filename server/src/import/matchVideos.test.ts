@@ -65,4 +65,21 @@ describe('matchVideos', () => {
       matchVideos([parsed('v1', 'Johnny Cash', 'Hurt')], deezer, new Map()),
     ).rejects.toThrow('bug');
   });
+
+  it('a deezer failure on re-import keeps the earlier match', async () => {
+    const deezer = new FakeDeezerClient(
+      strictReplies([
+        { artist: 'Adele', title: 'Hello', reply: new DeezerError('deezer search failed') },
+      ]),
+    );
+    const earlier: VideoMatch = { ...manual, via: 'strict' };
+    const result = await matchVideos(
+      [parsed('v1', 'Adele', 'Hello')],
+      deezer,
+      new Map(),
+      new Map([['v1', earlier]]),
+    );
+
+    expect(result.videos[0]?.match).toEqual(earlier);
+  });
 });

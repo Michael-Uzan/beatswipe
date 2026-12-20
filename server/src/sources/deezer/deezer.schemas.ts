@@ -17,6 +17,12 @@ export const deezerSearchResponseSchema = z.object({
   ),
 });
 
+// Not strict either; only the date is read.
+export const deezerTrackResponseSchema = z.object({
+  id: z.number().int(),
+  release_date: z.string().optional(),
+});
+
 export const deezerErrorBodySchema = z.object({ error: z.object({ code: z.number() }) });
 
 // The cached shape of a search result (what withDeezerCache stores).

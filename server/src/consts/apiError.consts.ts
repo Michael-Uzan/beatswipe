@@ -9,4 +9,5 @@ export const API_ERROR_MESSAGE = {
   deezerUpstream: 'Deezer is not answering right now, try again',
   videoNotFound: 'That video is not in this playlist',
   noMatch: 'No Deezer track found for that artist and title',
+  trackNotFound: 'Track not found',
 } as const;

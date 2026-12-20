@@ -3,6 +3,7 @@ import path from 'node:path';
 
 import type { ImportedVideo } from '@beatswipe/shared';
 
+import { FakeTrackStore } from '../../src/db/FakeTrackStore';
 import { fakeImportDeps } from '../../src/import/fakeImportDeps';
 import { importPlaylist } from '../../src/import/importPlaylist';
 import { createYoutubeClient } from '../../src/sources/youtube/createYoutubeClient';
@@ -27,13 +28,14 @@ export async function loadRecordings(): Promise<Recording[]> {
 export async function importRecording(
   recording: Recording,
   deezer: DeezerClient,
+  tracks: FakeTrackStore = new FakeTrackStore(),
 ): Promise<ImportedVideo[]> {
   const youtube = createYoutubeClient({
     apiKey: IMPORT_EVAL.replayApiKey,
     http: { fetch: replayFetch(recording), sleep: () => Promise.resolve() },
   });
   const url = `https://www.youtube.com/playlist?list=${recording.playlistId}`;
-  const imported = await importPlaylist(url, { ...fakeImportDeps(), youtube, deezer });
+  const imported = await importPlaylist(url, { ...fakeImportDeps(), youtube, deezer, tracks });
 
   return imported.videos;
 }

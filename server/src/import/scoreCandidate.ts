@@ -54,6 +54,10 @@ export function scoreCandidate(wanted: WantedTrack, candidate: DeezerTrack): num
     weights.artist * artistScore(wanted, candidate) +
     weights.duration * durationScore(wanted, candidate);
   const penalty = isUnwantedVersion(wanted, candidate) ? MATCH.versionPenalty : 0;
+  // A perfect title and duration must not carry a stranger's name over the line.
+  if (artistScore(wanted, candidate) < MATCH.minArtistScore) {
+    return 0;
+  }
   const score = Math.max(0, weighted - penalty);
 
   return Math.round(score * 1000) / 1000;

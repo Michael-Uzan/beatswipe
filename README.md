@@ -4,8 +4,8 @@ Paste a YouTube playlist, get a 10-card quiz about the songs in it — swipe tru
 select. Some cards come from plain templates (BPM, key, release year), the rest from Claude digging through
 Wikipedia, credits and lyrics in a bounded tool loop, with code checking every fact before it reaches you.
 
-**Status:** phase 2 — import + Deezer matching. Paste a playlist link, each video gets its artist and title
-pulled out of the YouTube title, then matched to a real Deezer track and saved. No quiz yet.
+**Status:** phase 3 — enrichment. Import a playlist, each video gets matched to a real Deezer track, then the 15
+quiz tracks get facts pulled from MusicBrainz, Deezer, GetSongBPM, Wikipedia and LRCLIB. No quiz yet.
 
 ## Run it locally
 
@@ -15,6 +15,7 @@ Needs Node 22, pnpm 10 and Docker.
 pnpm install
 docker compose up -d
 cp .env.example .env        # then put your YouTube Data API key in YOUTUBE_API_KEY
+                            # GETSONGBPM_API_KEY is optional: without it tempo is just skipped
 pnpm --filter server dev
 curl -s localhost:4000/health
 # {"status":"ok","services":{"mongo":"up","redis":"up"}}
@@ -71,26 +72,67 @@ curl -s -X POST localhost:4000/api/playlists/<playlistId>/tracks/manual \
 Searches Deezer with what you typed and saves the match (`via: "manual"`). It still has to clear the score cutoff,
 so a typo gets a 422 instead of a wrong song. Manual matches survive a re-import. Unknown playlist or video → 404.
 
+## Enrich the quiz tracks
+
+```
+curl -s -X POST localhost:4000/api/playlists/<playlistId>/enrich
+```
+
+Picks the 15 tracks the quiz will use and fills in what each source knows. You get one line per track saying how
+each source went (`found`, `notFound`, `failed`, `cached`, `skipped`) plus the release year:
+
+```
+{ "playlistId": "6b2469eba0fad5958957872d",
+  "tracks": [{ "trackNumber": 1, "isrc": "NOG841549010", "artist": "Alan Walker", "title": "Faded",
+    "sources": { "musicbrainz": "found", "deezerRelease": "found", "tempo": "notFound", "wikipedia": "found", "lyrics": "found" },
+    "releaseYear": { "year": 2015, "trusted": true } }, … ] }
+```
+
+| Source      | What we take                                      | Pacing                |
+| ----------- | ------------------------------------------------- | --------------------- |
+| MusicBrainz | writers, producers, first release, cover / sample | 1.1s, backoff 2/6/15s |
+| Deezer      | album release date                                | 110ms (shared quota)  |
+| GetSongBPM  | BPM and key (needs the key)                       | 250ms                 |
+| Wikipedia   | the song's article, intro text kept with its URL  | 1s, backoff 2/4s      |
+| LRCLIB      | lyrics → one chorus quote, 25 words max           | 100ms                 |
+
+Every request says `BeatSwipe/0.1 (+https://github.com/Michael-Uzan/beatswipe)`. MusicBrainz and Wikimedia ask for
+a contact URL.
+
+The first run on a fresh playlist takes about 30s. After that it's mostly cache: a found result is kept for good,
+a `notFound` gets retried after 7 days, a `failed` one on the next run. MusicBrainz has been answering "server
+busy" to everyone a lot lately, so a run where it fails can take a few seconds longer. The release year comes from
+Deezer and MusicBrainz; a later year somewhere else counts as a reissue, but an earlier one makes the year untrusted.
+
+Full lyrics never go to Mongo. They sit in Redis for an hour, and Mongo only keeps the chorus quote. To check
+what got stored for one track:
+
+```
+curl -s localhost:4000/api/debug/tracks/NOG841549010
+# { "track": { …, "enrichment": { … } }, "rawLyricsCached": false }   (true for an hour after enrich)
+```
+
 ## Where data goes
 
-| Store | What                                                                                 |
-| ----- | ------------------------------------------------------------------------------------ |
-| Mongo | `tracks` (one per ISRC), `playlists` (videos + matches, unique per YouTube playlist) |
-| Redis | `yt:playlist:*` 6h, `deezer:search:*` 30 days (empty results 1 day), keys are hashes |
+| Store | What                                                                                             |
+| ----- | ------------------------------------------------------------------------------------------------ |
+| Mongo | `tracks` (one per ISRC, plus `enrichment` and `releaseYear`), `playlists` (videos + matches)     |
+| Redis | `yt:playlist:*` 6h, `deezer:search:*` 30 days (empty 1 day), `wiki:*` 30 days, `lyrics:raw:*` 1h |
 
 Redis down just means no cache; the import still works.
 
 ## Scripts
 
-| Script           | What it does                                 |
-| ---------------- | -------------------------------------------- |
-| `pnpm lint`      | ESLint, zero warnings                        |
-| `pnpm typecheck` | `tsc --noEmit` in every package              |
-| `pnpm test`      | unit tests, offline                          |
-| `pnpm test:int`  | integration tests against real Mongo + Redis |
-| `pnpm knip`      | unused files, exports and deps               |
-| `pnpm format`    | Prettier                                     |
-| `pnpm eval:free` | import + match eval on recordings, offline   |
+| Script                             | What it does                                 |
+| ---------------------------------- | -------------------------------------------- |
+| `pnpm lint`                        | ESLint, zero warnings                        |
+| `pnpm typecheck`                   | `tsc --noEmit` in every package              |
+| `pnpm test`                        | unit tests, offline                          |
+| `pnpm test:int`                    | integration tests against real Mongo + Redis |
+| `pnpm knip`                        | unused files, exports and deps               |
+| `pnpm format`                      | Prettier                                     |
+| `pnpm eval:free`                   | import + match eval on recordings, offline   |
+| `pnpm --filter server eval:enrich` | enrichment coverage, live network, manual    |
 
 ## Layout
 
@@ -128,6 +170,22 @@ song isn't on Deezer; a false match is a wrong track picked.
 The one tuning fix: Deezer sometimes leaves `(feat. …)` in its short title, which dragged good matches under the
 cutoff. Misses now are mostly junk the parser left in the title, songs Deezer lists under another artist, and
 KPop Demon Hunters lyric videos that never name the singer. Parse accuracy over all 7 is 92.9%.
+
+**Enrichment coverage.** `eval:enrich` replays the same 7 playlists through import and enriches each one's 15
+quiz tracks against the real sources. It's live network, so it's not in CI and there's no baseline, just numbers.
+Wiki picks are checked against 32 hand-labelled songs.
+
+| Source      | Found | Not found | Failed |
+| ----------- | ----- | --------- | ------ |
+| MusicBrainz | 71%   | 11%       | 15%    |
+| Deezer      | 95%   | 0%        | 0%     |
+| GetSongBPM  | 39%   | 56%       | 0%     |
+| Wikipedia   | 71%   | 24%       | 0%     |
+| LRCLIB      | 90%   | 5%        | 0%     |
+
+105 tracks. Wiki precision 100% (33/34 labels right, one miss, no wrong article). A chorus quote came out for 96% of
+the songs with lyrics. The release year is trusted for 97%. All MusicBrainz failures were its "server busy" 503s.
+GetSongBPM just doesn't know most of these songs, so BPM cards will be rarer than planned.
 
 ## Design
 

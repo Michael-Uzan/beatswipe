@@ -89,7 +89,7 @@ frontend/src/   portfolio-style layout (phase 8)
 - `rules/workflow.md` — never commit to or push `main`; branch `feat/…`/`fix/…` + PR; **never commit or push before Michael approves**; never merge; every PR updates the README (or says why not) and has `.claude:` / `README:` / `Verified:` lines; one phase per PR with a review gate (explain files, proof, check questions, wait for "gate passed"); stage files explicitly, never `git add -A`.
 - `rules/testing.md` — TDD for pure logic, offline suite, fakes not mocks, each test names the bug it catches.
 - `rules/ai-agent.md` — system prompt + tool list are frozen (prompt cache); any prompt/tool change bumps `promptVersion` and needs an eval run before the PR; no model swap without an eval; never send personal data to external APIs.
-- `rules/data-privacy.md` — full lyrics never persisted; secrets only in `.env` (never read or printed by Claude); generic MusicBrainz User-Agent.
+- `rules/data-privacy.md` — full lyrics never persisted; secrets only in `.env` (never read or printed by Claude); User-Agent = app name + public repo url, no personal info.
 - `skills/pr-ready/` — checks + rules/README review + PR draft (adapted from portfolio); never commits.
 - `skills/phase-gate/` — gate output: files built, what/why, proof command run, 3 check questions, then stop.
 - `skills/run-evals/` — runs the eval suite, compares with the last saved baseline, **asks before any paid run** and states expected cost.
@@ -104,7 +104,7 @@ frontend/src/   portfolio-style layout (phase 8)
 | BPM + musical key | **GetSongBPM** API; fallback FreqBlog by ISRC | API key | GetSongBPM needs a visible "data by GetSongBPM" link in the frontend footer. Tracks without data simply skip BPM/key cards. |
 | Lyrics | **LRCLIB** | none | Full text kept only in Redis (TTL 1h). Code extracts chorus; only chorus + short excerpts reach Claude; Mongo stores only ≤25-word quotes and theme tags. |
 | Facts / stories | **Wikipedia** REST summary + Action API search | none | English only. Extract trimmed to ~1400 chars. |
-| Credits (writers, producers, covers) | **MusicBrainz** | none (User-Agent required, 1 req/s) | Generic app User-Agent, no personal info. |
+| Credits (writers, producers, covers) | **MusicBrainz** | none (User-Agent required, 1 req/s) | App User-Agent with the public repo url as contact (decided 2026-12-20), no personal info. |
 
 **Why not Spotify:** since Feb 2026, dev-mode apps get playlist items only for the logged-in user's own playlists, the app owner needs Premium, and max 5 users. `audio-features` (BPM/key) has been closed to new apps since Nov 2024. Spotify OAuth may come later as a second input adapter (§10).
 

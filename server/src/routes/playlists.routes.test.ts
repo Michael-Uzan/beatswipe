@@ -2,11 +2,15 @@ import { apiErrorBodySchema, importPlaylistResponseSchema } from '@beatswipe/sha
 import request from 'supertest';
 import { describe, expect, it } from 'vitest';
 
+import { fakeAppDeps } from '../app/fakeAppDeps';
 import { createApp } from '../app/createApp';
+import { FakeKeyValueStore } from '../cache/FakeKeyValueStore';
 import { type FakeImportDeps, fakeImportDeps, strictReplies } from '../import/fakeImportDeps';
 import { DeezerError } from '../sources/deezer/DeezerError';
 import { FakeDeezerClient, fakeDeezerTrack } from '../sources/deezer/FakeDeezerClient';
+import { withDeezerCache } from '../sources/deezer/withDeezerCache';
 import { FakeYoutubeClient, fakePlaylistVideo } from '../sources/youtube/FakeYoutubeClient';
+import { withYoutubeCache } from '../sources/youtube/withYoutubeCache';
 import { YoutubeError } from '../sources/youtube/YoutubeError';
 
 const route = '/api/playlists/import';
@@ -15,7 +19,7 @@ const playlistUrl = 'https://music.youtube.com/playlist?list=PL1';
 function appWith(youtube: FakeYoutubeClient, deps: Partial<FakeImportDeps> = {}) {
   const importDeps = fakeImportDeps({ youtube, ...deps });
 
-  return createApp({ healthChecks: [], pingTimeoutMs: 50, importDeps });
+  return createApp(fakeAppDeps({ importDeps }));
 }
 
 const cash = fakePlaylistVideo();
@@ -115,7 +119,7 @@ describe('POST /api/playlists/import', () => {
   it('imports, matches and saves the playlist', async () => {
     const youtube = new FakeYoutubeClient({ videos: [cash, dean, unknown], unavailableIds: [] });
     const deps = fakeImportDeps({ youtube, deezer: catalog() });
-    const app = createApp({ healthChecks: [], pingTimeoutMs: 50, importDeps: deps });
+    const app = createApp(fakeAppDeps({ importDeps: deps }));
     const response = await request(app).post(route).send({ url: playlistUrl });
 
     expect(response.status).toBe(200);
@@ -135,6 +139,22 @@ describe('POST /api/playlists/import', () => {
     });
     expect([...deps.tracks.records.keys()].sort()).toEqual(['GBUM72500001', 'USDJ20200650']);
     expect(deps.playlists.playlists.size).toBe(1);
+  });
+
+  it('imports when every cache call fails', async () => {
+    const store = new FakeKeyValueStore();
+    store.failing = true;
+    const youtube = new FakeYoutubeClient({ videos: [cash, dean], unavailableIds: [] });
+    const deps = {
+      ...fakeImportDeps(),
+      youtube: withYoutubeCache(youtube, store),
+      deezer: withDeezerCache(catalog(), store),
+    };
+    const app = createApp(fakeAppDeps({ importDeps: deps }));
+    const response = await request(app).post(route).send({ url: playlistUrl });
+
+    expect(response.status).toBe(200);
+    expect(importPlaylistResponseSchema.parse(response.body).summary.matched).toBe(2);
   });
 
   it('a second import of the same playlist returns the same playlistId', async () => {
@@ -174,7 +194,7 @@ describe('POST /api/playlists/import', () => {
       youtube: new FakeYoutubeClient({ videos: [cash, dean], unavailableIds: [] }),
       deezer,
     });
-    const app = createApp({ healthChecks: [], pingTimeoutMs: 50, importDeps: deps });
+    const app = createApp(fakeAppDeps({ importDeps: deps }));
     const response = await request(app).post(route).send({ url: playlistUrl });
 
     expect(response.status).toBe(502);

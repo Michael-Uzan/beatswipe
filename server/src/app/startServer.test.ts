@@ -14,6 +14,7 @@ const env: Env = {
   mongoUrl: 'mongodb://admin:hunter2@db:27017/x',
   redisUrl: 'redis://cache:6379',
   youtubeApiKey: 'test-key',
+  getsongbpmApiKey: null,
 };
 
 function unusedFetch(): Promise<Response> {

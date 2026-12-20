@@ -1,16 +1,16 @@
 import request from 'supertest';
 import { describe, expect, it } from 'vitest';
 
+import { fakeAppDeps } from '../app/fakeAppDeps';
 import { createApp } from '../app/createApp';
 import type { HealthCheck, HealthReport } from '../types/health.types';
-import { fakeImportDeps } from '../import/fakeImportDeps';
 
 function upCheck(name: HealthCheck['name']): HealthCheck {
   return { name, ping: () => Promise.resolve() };
 }
 
 function buildApp(healthChecks: HealthCheck[]) {
-  return createApp({ healthChecks, pingTimeoutMs: 50, importDeps: fakeImportDeps() });
+  return createApp(fakeAppDeps({ healthChecks }));
 }
 
 describe('GET /health', () => {
