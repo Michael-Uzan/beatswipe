@@ -2,6 +2,7 @@ import { apiErrorBodySchema, manualMatchResponseSchema } from '@beatswipe/shared
 import request from 'supertest';
 import { describe, expect, it } from 'vitest';
 
+import { fakeAppDeps } from '../app/fakeAppDeps';
 import { createApp } from '../app/createApp';
 import { type FakeImportDeps, fakeImportDeps, strictReplies } from '../import/fakeImportDeps';
 import { FakeDeezerClient, fakeDeezerTrack } from '../sources/deezer/FakeDeezerClient';
@@ -29,7 +30,7 @@ function catalog() {
 }
 
 async function importedApp(deps: FakeImportDeps) {
-  const app = createApp({ healthChecks: [], pingTimeoutMs: 50, importDeps: deps });
+  const app = createApp(fakeAppDeps({ importDeps: deps }));
   const imported = await request(app).post('/api/playlists/import').send({ url: playlistUrl });
   const { playlistId } = imported.body as { playlistId: string };
 
@@ -76,9 +77,7 @@ describe('POST /api/playlists/:id/tracks/manual', () => {
     deps.deezer = new FakeDeezerClient(
       strictReplies([{ artist: 'Johnny Cash', title: 'Hurt', reply: [fakeDeezerTrack()] }]),
     );
-    const again = await request(
-      createApp({ healthChecks: [], pingTimeoutMs: 50, importDeps: deps }),
-    )
+    const again = await request(createApp(fakeAppDeps({ importDeps: deps })))
       .post('/api/playlists/import')
       .send({ url: playlistUrl });
 

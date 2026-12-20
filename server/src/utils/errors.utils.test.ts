@@ -26,6 +26,14 @@ describe('describeError', () => {
     expect(describeError(error)).toBe('boom [TypeError]');
   });
 
+  it('walks the whole cause chain so a wrapped http status still shows', () => {
+    const status = Object.assign(new Error('status 503'), { name: 'HttpStatusError', code: 503 });
+    const fetchFailed = new Error('MusicBrainz failed', { cause: status });
+    const error = new Error('musicbrainz lookup failed', { cause: fetchFailed });
+
+    expect(describeError(error)).toBe('musicbrainz lookup failed [Error] [HttpStatusError: 503]');
+  });
+
   it('stringifies a non-error value instead of crashing', () => {
     expect(describeError('plain')).toBe('plain');
   });

@@ -11,7 +11,10 @@ export function describeError(error: unknown): string {
   if (!(error instanceof Error)) {
     return String(error);
   }
-  const causeText = error.cause instanceof Error ? describeCause(error.cause) : '';
+  let causeText = '';
+  for (let cause = error.cause; cause instanceof Error; cause = cause.cause) {
+    causeText += describeCause(cause);
+  }
 
   return `${error.message}${causeText}`;
 }
