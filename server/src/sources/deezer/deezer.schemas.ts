@@ -1,0 +1,34 @@
+import { z } from 'zod';
+
+// Not strict: Deezer adds fields over time.
+export const deezerSearchResponseSchema = z.object({
+  data: z.array(
+    z.object({
+      id: z.number().int(),
+      title: z.string(),
+      title_short: z.string(),
+      duration: z.number().int().min(0),
+      rank: z.number().int(),
+      isrc: z.string().optional(),
+      readable: z.boolean().optional(),
+      artist: z.object({ name: z.string() }),
+      album: z.object({ title: z.string() }),
+    }),
+  ),
+});
+
+export const deezerErrorBodySchema = z.object({ error: z.object({ code: z.number() }) });
+
+// The cached shape of a search result (what withDeezerCache stores).
+export const deezerTracksSchema = z.array(
+  z.object({
+    deezerId: z.number().int(),
+    title: z.string(),
+    titleShort: z.string(),
+    artist: z.string(),
+    album: z.string(),
+    durationSec: z.number().int().min(0),
+    isrc: z.string().min(1),
+    rank: z.number().int(),
+  }),
+);
