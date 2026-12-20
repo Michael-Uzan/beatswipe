@@ -1,0 +1,2397 @@
+[
+  {
+    "case": "exact hit",
+    "wanted": {
+      "artist": "Johnny Cash",
+      "title": "Hurt",
+      "durationSec": 218
+    },
+    "strict": [
+      {
+        "deezerId": 128846783,
+        "title": "Hurt",
+        "titleShort": "Hurt",
+        "artist": "Johnny Cash",
+        "album": "American IV: The Man Comes Around",
+        "durationSec": 216,
+        "isrc": "USDJ20200650",
+        "rank": 806548
+      },
+      {
+        "deezerId": 3063200,
+        "title": "Hurt",
+        "titleShort": "Hurt",
+        "artist": "Johnny Cash",
+        "album": "Unearthed",
+        "durationSec": 216,
+        "isrc": "USDJ20200650",
+        "rank": 416765
+      }
+    ],
+    "loose": [
+      {
+        "deezerId": 128846783,
+        "title": "Hurt",
+        "titleShort": "Hurt",
+        "artist": "Johnny Cash",
+        "album": "American IV: The Man Comes Around",
+        "durationSec": 216,
+        "isrc": "USDJ20200650",
+        "rank": 806548
+      },
+      {
+        "deezerId": 3063200,
+        "title": "Hurt",
+        "titleShort": "Hurt",
+        "artist": "Johnny Cash",
+        "album": "Unearthed",
+        "durationSec": 216,
+        "isrc": "USDJ20200650",
+        "rank": 416765
+      },
+      {
+        "deezerId": 4123332341,
+        "title": "Johnny cash hurt type beat",
+        "titleShort": "Johnny cash hurt type beat",
+        "artist": "Dean Blunt",
+        "album": "Smile Please",
+        "durationSec": 159,
+        "isrc": "UKQNV2300066",
+        "rank": 114275
+      },
+      {
+        "deezerId": 75388828,
+        "title": "Hurt so Bad",
+        "titleShort": "Hurt so Bad",
+        "artist": "Johnny Cash",
+        "album": "I Would Like to See You Again",
+        "durationSec": 152,
+        "isrc": "USSM19902013",
+        "rank": 25087
+      },
+      {
+        "deezerId": 65690370,
+        "title": "Further On Up The Road (Album Version)",
+        "titleShort": "Further On Up The Road",
+        "artist": "Johnny Cash",
+        "album": "American V: A Hundred Highways",
+        "durationSec": 205,
+        "isrc": "USUM70603345",
+        "rank": 530336
+      },
+      {
+        "deezerId": 3063146,
+        "title": "Heart Of Gold",
+        "titleShort": "Heart Of Gold",
+        "artist": "Johnny Cash",
+        "album": "Unearthed",
+        "durationSec": 181,
+        "isrc": "USDJ20301182",
+        "rank": 486091
+      },
+      {
+        "deezerId": 14990882,
+        "title": "Hurt",
+        "titleShort": "Hurt",
+        "artist": "Johnny Crash",
+        "album": "Beyond the Highway to Hell",
+        "durationSec": 267,
+        "isrc": "ATR981126347",
+        "rank": 75459
+      },
+      {
+        "deezerId": 13816184,
+        "title": "Hit the Road and Go",
+        "titleShort": "Hit the Road and Go",
+        "artist": "Johnny Cash",
+        "album": "Pure... Drive",
+        "durationSec": 161,
+        "isrc": "USSM17700363",
+        "rank": 242887
+      },
+      {
+        "deezerId": 3063124,
+        "title": "Just The Other Side Of Nowhere",
+        "titleShort": "Just The Other Side Of Nowhere",
+        "artist": "Johnny Cash",
+        "album": "Unearthed",
+        "durationSec": 197,
+        "isrc": "USDJ20301154",
+        "rank": 177533
+      },
+      {
+        "deezerId": 75962807,
+        "title": "Put the Sugar to Bed",
+        "titleShort": "Put the Sugar to Bed",
+        "artist": "Johnny Cash",
+        "album": "Singles Plus",
+        "durationSec": 140,
+        "isrc": "USSM10413368",
+        "rank": 31798
+      }
+    ],
+    "expected": {
+      "deezerId": 128846783,
+      "via": "strict"
+    }
+  },
+  {
+    "case": "covers and piano versions in the results",
+    "wanted": {
+      "artist": "Adele",
+      "title": "Someone Like You",
+      "durationSec": 285
+    },
+    "strict": [
+      {
+        "deezerId": 8086136,
+        "title": "Someone Like You",
+        "titleShort": "Someone Like You",
+        "artist": "Adele",
+        "album": "21",
+        "durationSec": 285,
+        "isrc": "GBBKS1000351",
+        "rank": 954878
+      },
+      {
+        "deezerId": 107915534,
+        "title": "Someone Like You",
+        "titleShort": "Someone Like You",
+        "artist": "Judson Mancebo",
+        "album": "Babies Love Adele",
+        "durationSec": 276,
+        "isrc": "BRITK1200002",
+        "rank": 640263
+      },
+      {
+        "deezerId": 14835108,
+        "title": "Rumour Has It / Someone Like You (Cover of Adele)",
+        "titleShort": "Rumour Has It / Someone Like You",
+        "artist": "Glee Cast",
+        "album": "Glee: The Music, Volume 7",
+        "durationSec": 207,
+        "isrc": "USQX91101606",
+        "rank": 487819
+      },
+      {
+        "deezerId": 66539370,
+        "title": "Someone Like You",
+        "titleShort": "Someone Like You",
+        "artist": "Adele",
+        "album": "Someone Like You",
+        "durationSec": 285,
+        "isrc": "GBBKS1000351",
+        "rank": 458559
+      },
+      {
+        "deezerId": 24148071,
+        "title": "Someone Like You (Piano Version)",
+        "titleShort": "Someone Like You (Piano Version)",
+        "artist": "Piano Superstar",
+        "album": "Adele Piano Hits",
+        "durationSec": 274,
+        "isrc": "ES7931200271",
+        "rank": 294509
+      }
+    ],
+    "loose": [
+      {
+        "deezerId": 8086136,
+        "title": "Someone Like You",
+        "titleShort": "Someone Like You",
+        "artist": "Adele",
+        "album": "21",
+        "durationSec": 285,
+        "isrc": "GBBKS1000351",
+        "rank": 954878
+      },
+      {
+        "deezerId": 66539370,
+        "title": "Someone Like You",
+        "titleShort": "Someone Like You",
+        "artist": "Adele",
+        "album": "Someone Like You",
+        "durationSec": 285,
+        "isrc": "GBBKS1000351",
+        "rank": 458559
+      },
+      {
+        "deezerId": 16921430,
+        "title": "Adele - Someone Like You",
+        "titleShort": "Adele - Someone Like You",
+        "artist": "Joana Garcia",
+        "album": "Adele - Someone Like You",
+        "durationSec": 284,
+        "isrc": "PTUM71200044",
+        "rank": 32730
+      },
+      {
+        "deezerId": 1230390742,
+        "title": "Rumour Has It / Someone Like You (Cover of Adele)",
+        "titleShort": "Rumour Has It / Someone Like You",
+        "artist": "Glee Cast",
+        "album": "Glee Love Songs",
+        "durationSec": 207,
+        "isrc": "USQX91101606",
+        "rank": 133475
+      },
+      {
+        "deezerId": 4281694752,
+        "title": "Adele Someone Like You",
+        "titleShort": "Adele Someone Like You",
+        "artist": "Astiyan",
+        "album": "Acoustic Afterglow",
+        "durationSec": 287,
+        "isrc": "QZVEM0285640",
+        "rank": 100000
+      },
+      {
+        "deezerId": 17901956,
+        "title": "Someone Like You",
+        "titleShort": "Someone Like You",
+        "artist": "Lullaby Baby Ensemble",
+        "album": "Lullaby Renditions of Adele",
+        "durationSec": 224,
+        "isrc": "USA561080048",
+        "rank": 62127
+      },
+      {
+        "deezerId": 466339892,
+        "title": "Someone Like You",
+        "titleShort": "Someone Like You",
+        "artist": "Acoustic Heartstrings",
+        "album": "Acoustic Guitar Renditions of Adele",
+        "durationSec": 281,
+        "isrc": "USA2P1812080",
+        "rank": 75826
+      },
+      {
+        "deezerId": 82585724,
+        "title": "Someone Like You ('Adele' Piano Accompaniment) [Professional Karaoke Backing Track]",
+        "titleShort": "Someone Like You ('Adele' Piano Accompaniment) [Professional Karaoke Backing Track]",
+        "artist": "London Vocal Academy",
+        "album": "Someone Like You ('Adele' Piano Accompaniment) [Professional Karaoke Backing Track]",
+        "durationSec": 285,
+        "isrc": "GBJSS1415365",
+        "rank": 73568
+      },
+      {
+        "deezerId": 26871971,
+        "title": "Someone Like You (Instrumental)",
+        "titleShort": "Someone Like You (Instrumental)",
+        "artist": "Gavin Mikhail",
+        "album": "Someone Like You (ADELE Covers, Etc)",
+        "durationSec": 382,
+        "isrc": "TCABC1171711",
+        "rank": 73320
+      },
+      {
+        "deezerId": 26871891,
+        "title": "Every Teardrop Is A Waterfall (Instrumental)",
+        "titleShort": "Every Teardrop Is A Waterfall (Instrumental)",
+        "artist": "Gavin Mikhail",
+        "album": "Someone Like You (ADELE Covers, Etc)",
+        "durationSec": 196,
+        "isrc": "TCABC1171699",
+        "rank": 17742
+      }
+    ],
+    "expected": {
+      "deezerId": 8086136,
+      "via": "strict"
+    }
+  },
+  {
+    "case": "several releases of the same song",
+    "wanted": {
+      "artist": "Nine Inch Nails",
+      "title": "Hurt",
+      "durationSec": 373
+    },
+    "strict": [
+      {
+        "deezerId": 1173969,
+        "title": "Hurt",
+        "titleShort": "Hurt",
+        "artist": "Nine Inch Nails",
+        "album": "The Downward Spiral",
+        "durationSec": 375,
+        "isrc": "USIR19400538",
+        "rank": 579269
+      }
+    ],
+    "loose": [
+      {
+        "deezerId": 1173969,
+        "title": "Hurt",
+        "titleShort": "Hurt",
+        "artist": "Nine Inch Nails",
+        "album": "The Downward Spiral",
+        "durationSec": 375,
+        "isrc": "USIR19400538",
+        "rank": 579269
+      },
+      {
+        "deezerId": 1152084,
+        "title": "Hurt",
+        "titleShort": "Hurt",
+        "artist": "Nine Inch Nails",
+        "album": "Live: And All That Could Have Been",
+        "durationSec": 299,
+        "isrc": "USIR10120530",
+        "rank": 289132
+      },
+      {
+        "deezerId": 533630972,
+        "title": "Hurt",
+        "titleShort": "Hurt",
+        "artist": "Nine Inch Nails",
+        "album": "The Downward Spiral (Deluxe Edition)",
+        "durationSec": 375,
+        "isrc": "USIR19400538",
+        "rank": 196481
+      },
+      {
+        "deezerId": 2161538,
+        "title": "Hurt",
+        "titleShort": "Hurt",
+        "artist": "Nine Inch Nails",
+        "album": "And All That Could Have Been/Still",
+        "durationSec": 299,
+        "isrc": "USIR10120530",
+        "rank": 197711
+      },
+      {
+        "deezerId": 533631032,
+        "title": "Hurt (Quiet)",
+        "titleShort": "Hurt (Quiet)",
+        "artist": "Nine Inch Nails",
+        "album": "The Downward Spiral (Deluxe Edition)",
+        "durationSec": 309,
+        "isrc": "USIR19500150",
+        "rank": 233655
+      },
+      {
+        "deezerId": 1182257562,
+        "title": "Hurt (Quiet)",
+        "titleShort": "Hurt (Quiet)",
+        "artist": "Nine Inch Nails",
+        "album": "Further Down The Spiral",
+        "durationSec": 308,
+        "isrc": "USIR19500150",
+        "rank": 212707
+      },
+      {
+        "deezerId": 2310033,
+        "title": "Hurt (Quiet)",
+        "titleShort": "Hurt (Quiet)",
+        "artist": "Nine Inch Nails",
+        "album": "Further Down The Spiral",
+        "durationSec": 308,
+        "isrc": "USIR19500150",
+        "rank": 194331
+      },
+      {
+        "deezerId": 78693485,
+        "title": "Hurt (Lullaby Version)",
+        "titleShort": "Hurt (Lullaby Version)",
+        "artist": "First Teeth",
+        "album": "NIN Lullabies - A Tribute to Nine Inch Nails",
+        "durationSec": 260,
+        "isrc": "QMFMF1412858",
+        "rank": 32587
+      },
+      {
+        "deezerId": 133509458,
+        "title": "Hurt",
+        "titleShort": "Hurt",
+        "artist": "Midnite String Quartet",
+        "album": "MSQ Performs Nine Inch Nails",
+        "durationSec": 284,
+        "isrc": "USA2P1698417",
+        "rank": 32519
+      },
+      {
+        "deezerId": 412973702,
+        "title": "Hurt",
+        "titleShort": "Hurt",
+        "artist": "8-Bit Arcade",
+        "album": "The Ultimate Nine Inch Nails",
+        "durationSec": 263,
+        "isrc": "AUXN21729454",
+        "rank": 25154
+      }
+    ],
+    "expected": {
+      "deezerId": 1173969,
+      "via": "strict"
+    }
+  },
+  {
+    "case": "live vs studio",
+    "wanted": {
+      "artist": "Eagles",
+      "title": "Hotel California",
+      "durationSec": 391
+    },
+    "strict": [
+      {
+        "deezerId": 426703682,
+        "title": "Hotel California (2013 Remaster)",
+        "titleShort": "Hotel California",
+        "artist": "Eagles",
+        "album": "Hotel California (40th Anniversary Expanded Edition)",
+        "durationSec": 391,
+        "isrc": "USEE11300353",
+        "rank": 977590
+      },
+      {
+        "deezerId": 642692332,
+        "title": "Hotel California (Live On MTV, 1994)",
+        "titleShort": "Hotel California",
+        "artist": "Eagles",
+        "album": "Hell Freezes Over (Remaster 2018)",
+        "durationSec": 432,
+        "isrc": "USWWW0202466",
+        "rank": 752501
+      },
+      {
+        "deezerId": 68097787,
+        "title": "Hotel California (2013 Remaster)",
+        "titleShort": "Hotel California",
+        "artist": "Eagles",
+        "album": "Hotel California (2013 Remaster)",
+        "durationSec": 391,
+        "isrc": "USEE11300353",
+        "rank": 731468
+      },
+      {
+        "deezerId": 68116163,
+        "title": "Hotel California (2013 Remaster)",
+        "titleShort": "Hotel California",
+        "artist": "Eagles",
+        "album": "The Complete Greatest Hits (2013 Remaster)",
+        "durationSec": 391,
+        "isrc": "USEE11300353",
+        "rank": 563471
+      },
+      {
+        "deezerId": 1107316982,
+        "title": "Hotel California (Live From The Forum, Inglewood, CA, 9/12, 14, 15/2018)",
+        "titleShort": "Hotel California",
+        "artist": "Eagles",
+        "album": "Live From The Forum MMXVIII",
+        "durationSec": 507,
+        "isrc": "USRH12000102",
+        "rank": 411202
+      },
+      {
+        "deezerId": 426703852,
+        "title": "Hotel California (Live at The Forum, Los Angeles, CA, 10/20-22/1976)",
+        "titleShort": "Hotel California",
+        "artist": "Eagles",
+        "album": "Hotel California (40th Anniversary Expanded Edition)",
+        "durationSec": 409,
+        "isrc": "USRH11703166",
+        "rank": 581262
+      },
+      {
+        "deezerId": 14611326,
+        "title": "Hotel California (Live; 1999 Remaster)",
+        "titleShort": "Hotel California",
+        "artist": "Eagles",
+        "album": "Eagles Live",
+        "durationSec": 420,
+        "isrc": "USEE19900349",
+        "rank": 471238
+      },
+      {
+        "deezerId": 11542007,
+        "title": "Hotel California (Originally By Eagles)",
+        "titleShort": "Hotel California (Originally By Eagles)",
+        "artist": "Various Musique",
+        "album": "I Live For The 1970's Vol. 2",
+        "durationSec": 316,
+        "isrc": "USA371277797",
+        "rank": 321561
+      }
+    ],
+    "loose": [
+      {
+        "deezerId": 426703682,
+        "title": "Hotel California (2013 Remaster)",
+        "titleShort": "Hotel California",
+        "artist": "Eagles",
+        "album": "Hotel California (40th Anniversary Expanded Edition)",
+        "durationSec": 391,
+        "isrc": "USEE11300353",
+        "rank": 977590
+      },
+      {
+        "deezerId": 642692332,
+        "title": "Hotel California (Live On MTV, 1994)",
+        "titleShort": "Hotel California",
+        "artist": "Eagles",
+        "album": "Hell Freezes Over (Remaster 2018)",
+        "durationSec": 432,
+        "isrc": "USWWW0202466",
+        "rank": 752501
+      },
+      {
+        "deezerId": 68116163,
+        "title": "Hotel California (2013 Remaster)",
+        "titleShort": "Hotel California",
+        "artist": "Eagles",
+        "album": "The Complete Greatest Hits (2013 Remaster)",
+        "durationSec": 391,
+        "isrc": "USEE11300353",
+        "rank": 563471
+      },
+      {
+        "deezerId": 68097787,
+        "title": "Hotel California (2013 Remaster)",
+        "titleShort": "Hotel California",
+        "artist": "Eagles",
+        "album": "Hotel California (2013 Remaster)",
+        "durationSec": 391,
+        "isrc": "USEE11300353",
+        "rank": 731468
+      },
+      {
+        "deezerId": 570035512,
+        "title": "Hotel California (2013 Remaster)",
+        "titleShort": "Hotel California",
+        "artist": "Eagles",
+        "album": "Legacy",
+        "durationSec": 391,
+        "isrc": "USEE11300353",
+        "rank": 245046
+      },
+      {
+        "deezerId": 1107316982,
+        "title": "Hotel California (Live From The Forum, Inglewood, CA, 9/12, 14, 15/2018)",
+        "titleShort": "Hotel California",
+        "artist": "Eagles",
+        "album": "Live From The Forum MMXVIII",
+        "durationSec": 507,
+        "isrc": "USRH12000102",
+        "rank": 411202
+      },
+      {
+        "deezerId": 2647645812,
+        "title": "Hotel California (2013 Remaster)",
+        "titleShort": "Hotel California",
+        "artist": "Eagles",
+        "album": "To the Limit: The Essential Collection",
+        "durationSec": 391,
+        "isrc": "USEE11300353",
+        "rank": 255102
+      },
+      {
+        "deezerId": 14611326,
+        "title": "Hotel California (Live; 1999 Remaster)",
+        "titleShort": "Hotel California",
+        "artist": "Eagles",
+        "album": "Eagles Live",
+        "durationSec": 420,
+        "isrc": "USEE19900349",
+        "rank": 471238
+      },
+      {
+        "deezerId": 426703852,
+        "title": "Hotel California (Live at The Forum, Los Angeles, CA, 10/20-22/1976)",
+        "titleShort": "Hotel California",
+        "artist": "Eagles",
+        "album": "Hotel California (40th Anniversary Expanded Edition)",
+        "durationSec": 409,
+        "isrc": "USRH11703166",
+        "rank": 581262
+      },
+      {
+        "deezerId": 68098972,
+        "title": "Hotel California (2013 Remaster)",
+        "titleShort": "Hotel California",
+        "artist": "Eagles",
+        "album": "Eagles Greatest Hits Vol. 2 (2013 Remaster)",
+        "durationSec": 391,
+        "isrc": "USEE11300353",
+        "rank": 292520
+      }
+    ],
+    "expected": {
+      "deezerId": 426703682,
+      "via": "strict"
+    }
+  },
+  {
+    "case": "live takes of the same song in the results",
+    "wanted": {
+      "artist": "Queen",
+      "title": "Bohemian Rhapsody",
+      "durationSec": 359
+    },
+    "strict": [
+      {
+        "deezerId": 4091937401,
+        "title": "Bohemian Rhapsody",
+        "titleShort": "Bohemian Rhapsody",
+        "artist": "Queen",
+        "album": "A Night At The Opera",
+        "durationSec": 354,
+        "isrc": "GBUM71029604",
+        "rank": 958949
+      },
+      {
+        "deezerId": 4091936671,
+        "title": "Bohemian Rhapsody",
+        "titleShort": "Bohemian Rhapsody",
+        "artist": "Queen",
+        "album": "Bohemian Rhapsody (The Original Soundtrack)",
+        "durationSec": 354,
+        "isrc": "GBUM71029604",
+        "rank": 702227
+      },
+      {
+        "deezerId": 4092314011,
+        "title": "Bohemian Rhapsody (Live At Milton Keynes Bowl / June 1982)",
+        "titleShort": "Bohemian Rhapsody",
+        "artist": "Queen",
+        "album": "On Fire: Live At The Bowl",
+        "durationSec": 338,
+        "isrc": "GBCEE0400076",
+        "rank": 414440
+      },
+      {
+        "deezerId": 4091936771,
+        "title": "Bohemian Rhapsody (Live Aid)",
+        "titleShort": "Bohemian Rhapsody",
+        "artist": "Queen",
+        "album": "Bohemian Rhapsody (The Original Soundtrack)",
+        "durationSec": 148,
+        "isrc": "GBUM71805979",
+        "rank": 590497
+      },
+      {
+        "deezerId": 4092342471,
+        "title": "Bohemian Rhapsody (Live At Wembley Stadium / July 1986)",
+        "titleShort": "Bohemian Rhapsody",
+        "artist": "Queen",
+        "album": "Live at Wembley Stadium",
+        "durationSec": 351,
+        "isrc": "GBCEE0300050",
+        "rank": 584064
+      },
+      {
+        "deezerId": 1306700592,
+        "title": "Bohemian Rhapsody / Radio Ga Ga (Live at Wembley Stadium, 13th July 1985)",
+        "titleShort": "Bohemian Rhapsody / Radio Ga Ga",
+        "artist": "Queen",
+        "album": "Queen at Live Aid (Live at Wembley Stadium, 13th July 1985)",
+        "durationSec": 390,
+        "isrc": "UK6821836636",
+        "rank": 463210
+      },
+      {
+        "deezerId": 4092336041,
+        "title": "Bohemian Rhapsody",
+        "titleShort": "Bohemian Rhapsody",
+        "artist": "Queen",
+        "album": "The Platinum Collection",
+        "durationSec": 358,
+        "isrc": "GBUM71029604",
+        "rank": 444776
+      },
+      {
+        "deezerId": 4092338861,
+        "title": "Bohemian Rhapsody",
+        "titleShort": "Bohemian Rhapsody",
+        "artist": "Queen",
+        "album": "Greatest Hits",
+        "durationSec": 355,
+        "isrc": "GBUM71029604",
+        "rank": 475358
+      },
+      {
+        "deezerId": 4091941621,
+        "title": "Bohemian Rhapsody",
+        "titleShort": "Bohemian Rhapsody",
+        "artist": "Queen",
+        "album": "A Night At The Opera (Deluxe Edition)",
+        "durationSec": 354,
+        "isrc": "GBUM71029604",
+        "rank": 415519
+      },
+      {
+        "deezerId": 343545021,
+        "title": "Bohemian Rhapsody",
+        "titleShort": "Bohemian Rhapsody",
+        "artist": "Pentatonix",
+        "album": "PTX Vol. IV - Classics",
+        "durationSec": 355,
+        "isrc": "USRC11700356",
+        "rank": 431207
+      }
+    ],
+    "loose": [
+      {
+        "deezerId": 4091937401,
+        "title": "Bohemian Rhapsody",
+        "titleShort": "Bohemian Rhapsody",
+        "artist": "Queen",
+        "album": "A Night At The Opera",
+        "durationSec": 354,
+        "isrc": "GBUM71029604",
+        "rank": 958949
+      },
+      {
+        "deezerId": 4091936641,
+        "title": "Killer Queen",
+        "titleShort": "Killer Queen",
+        "artist": "Queen",
+        "album": "Bohemian Rhapsody (The Original Soundtrack)",
+        "durationSec": 182,
+        "isrc": "GBUM71029606",
+        "rank": 828086
+      },
+      {
+        "deezerId": 4091936671,
+        "title": "Bohemian Rhapsody",
+        "titleShort": "Bohemian Rhapsody",
+        "artist": "Queen",
+        "album": "Bohemian Rhapsody (The Original Soundtrack)",
+        "durationSec": 354,
+        "isrc": "GBUM71029604",
+        "rank": 702227
+      },
+      {
+        "deezerId": 4092314011,
+        "title": "Bohemian Rhapsody (Live At Milton Keynes Bowl / June 1982)",
+        "titleShort": "Bohemian Rhapsody",
+        "artist": "Queen",
+        "album": "On Fire: Live At The Bowl",
+        "durationSec": 338,
+        "isrc": "GBCEE0400076",
+        "rank": 414440
+      },
+      {
+        "deezerId": 4092336041,
+        "title": "Bohemian Rhapsody",
+        "titleShort": "Bohemian Rhapsody",
+        "artist": "Queen",
+        "album": "The Platinum Collection",
+        "durationSec": 358,
+        "isrc": "GBUM71029604",
+        "rank": 444776
+      },
+      {
+        "deezerId": 1306700592,
+        "title": "Bohemian Rhapsody / Radio Ga Ga (Live at Wembley Stadium, 13th July 1985)",
+        "titleShort": "Bohemian Rhapsody / Radio Ga Ga",
+        "artist": "Queen",
+        "album": "Queen at Live Aid (Live at Wembley Stadium, 13th July 1985)",
+        "durationSec": 390,
+        "isrc": "UK6821836636",
+        "rank": 463210
+      },
+      {
+        "deezerId": 4091936611,
+        "title": "Somebody To Love",
+        "titleShort": "Somebody To Love",
+        "artist": "Queen",
+        "album": "Bohemian Rhapsody (The Original Soundtrack)",
+        "durationSec": 298,
+        "isrc": "GBUM71029613",
+        "rank": 832516
+      },
+      {
+        "deezerId": 4092342471,
+        "title": "Bohemian Rhapsody (Live At Wembley Stadium / July 1986)",
+        "titleShort": "Bohemian Rhapsody",
+        "artist": "Queen",
+        "album": "Live at Wembley Stadium",
+        "durationSec": 351,
+        "isrc": "GBCEE0300050",
+        "rank": 584064
+      },
+      {
+        "deezerId": 4091936771,
+        "title": "Bohemian Rhapsody (Live Aid)",
+        "titleShort": "Bohemian Rhapsody",
+        "artist": "Queen",
+        "album": "Bohemian Rhapsody (The Original Soundtrack)",
+        "durationSec": 148,
+        "isrc": "GBUM71805979",
+        "rank": 590497
+      },
+      {
+        "deezerId": 4092338861,
+        "title": "Bohemian Rhapsody",
+        "titleShort": "Bohemian Rhapsody",
+        "artist": "Queen",
+        "album": "Greatest Hits",
+        "durationSec": 355,
+        "isrc": "GBUM71029604",
+        "rank": 475358
+      }
+    ],
+    "expected": {
+      "deezerId": 4091937401,
+      "via": "strict"
+    }
+  },
+  {
+    "case": "feat only on deezer title",
+    "wanted": {
+      "artist": "Mark Ronson",
+      "title": "Uptown Funk",
+      "durationSec": 271
+    },
+    "strict": [
+      {
+        "deezerId": 92734438,
+        "title": "Uptown Funk (feat. Bruno Mars)",
+        "titleShort": "Uptown Funk (feat. Bruno Mars)",
+        "artist": "Mark Ronson",
+        "album": "Uptown Special",
+        "durationSec": 270,
+        "isrc": "GBARL1401524",
+        "rank": 951385
+      },
+      {
+        "deezerId": 89779813,
+        "title": "Uptown Funk (feat. Bruno Mars)",
+        "titleShort": "Uptown Funk (feat. Bruno Mars)",
+        "artist": "Mark Ronson",
+        "album": "Uptown Funk (feat. Bruno Mars)",
+        "durationSec": 270,
+        "isrc": "GBARL1401524",
+        "rank": 536801
+      },
+      {
+        "deezerId": 98327832,
+        "title": "Uptown Funk (feat. Bruno Mars) (Will Sparks Remix)",
+        "titleShort": "Uptown Funk (feat. Bruno Mars)",
+        "artist": "Mark Ronson",
+        "album": "Uptown Funk (Remixes) (feat. Bruno Mars)",
+        "durationSec": 274,
+        "isrc": "GBARL1500475",
+        "rank": 364409
+      },
+      {
+        "deezerId": 102883546,
+        "title": "Uptown Funk (feat. Bruno Mars) (Trinidad James Remix)",
+        "titleShort": "Uptown Funk (feat. Bruno Mars)",
+        "artist": "Mark Ronson",
+        "album": "Uptown Funk (feat. Bruno Mars) (Trinidad James Remix)",
+        "durationSec": 262,
+        "isrc": "GBARL1500477",
+        "rank": 320580
+      },
+      {
+        "deezerId": 98327826,
+        "title": "Uptown Funk (feat. Bruno Mars)",
+        "titleShort": "Uptown Funk (feat. Bruno Mars)",
+        "artist": "Mark Ronson",
+        "album": "Uptown Funk (Remixes) (feat. Bruno Mars)",
+        "durationSec": 270,
+        "isrc": "GBARL1401524",
+        "rank": 345420
+      }
+    ],
+    "loose": [
+      {
+        "deezerId": 92734438,
+        "title": "Uptown Funk (feat. Bruno Mars)",
+        "titleShort": "Uptown Funk (feat. Bruno Mars)",
+        "artist": "Mark Ronson",
+        "album": "Uptown Special",
+        "durationSec": 270,
+        "isrc": "GBARL1401524",
+        "rank": 951385
+      },
+      {
+        "deezerId": 89779813,
+        "title": "Uptown Funk (feat. Bruno Mars)",
+        "titleShort": "Uptown Funk (feat. Bruno Mars)",
+        "artist": "Mark Ronson",
+        "album": "Uptown Funk (feat. Bruno Mars)",
+        "durationSec": 270,
+        "isrc": "GBARL1401524",
+        "rank": 536801
+      },
+      {
+        "deezerId": 102883546,
+        "title": "Uptown Funk (feat. Bruno Mars) (Trinidad James Remix)",
+        "titleShort": "Uptown Funk (feat. Bruno Mars)",
+        "artist": "Mark Ronson",
+        "album": "Uptown Funk (feat. Bruno Mars) (Trinidad James Remix)",
+        "durationSec": 262,
+        "isrc": "GBARL1500477",
+        "rank": 320580
+      },
+      {
+        "deezerId": 98327832,
+        "title": "Uptown Funk (feat. Bruno Mars) (Will Sparks Remix)",
+        "titleShort": "Uptown Funk (feat. Bruno Mars)",
+        "artist": "Mark Ronson",
+        "album": "Uptown Funk (Remixes) (feat. Bruno Mars)",
+        "durationSec": 274,
+        "isrc": "GBARL1500475",
+        "rank": 364409
+      },
+      {
+        "deezerId": 98327826,
+        "title": "Uptown Funk (feat. Bruno Mars)",
+        "titleShort": "Uptown Funk (feat. Bruno Mars)",
+        "artist": "Mark Ronson",
+        "album": "Uptown Funk (Remixes) (feat. Bruno Mars)",
+        "durationSec": 270,
+        "isrc": "GBARL1401524",
+        "rank": 345420
+      },
+      {
+        "deezerId": 98327830,
+        "title": "Uptown Funk (feat. Bruno Mars) (Wideboys VIP Remix)",
+        "titleShort": "Uptown Funk (feat. Bruno Mars)",
+        "artist": "Mark Ronson",
+        "album": "Uptown Funk (Remixes) (feat. Bruno Mars)",
+        "durationSec": 198,
+        "isrc": "GBARL1500476",
+        "rank": 303926
+      },
+      {
+        "deezerId": 98327828,
+        "title": "Uptown Funk (feat. Bruno Mars) (Dave Audé Remix)",
+        "titleShort": "Uptown Funk (feat. Bruno Mars)",
+        "artist": "Mark Ronson",
+        "album": "Uptown Funk (Remixes) (feat. Bruno Mars)",
+        "durationSec": 237,
+        "isrc": "GBARL1500474",
+        "rank": 308381
+      },
+      {
+        "deezerId": 114393530,
+        "title": "Uptown Funk (feat. Bruno Mars) (Radio Edit)",
+        "titleShort": "Uptown Funk (feat. Bruno Mars)",
+        "artist": "Mark Ronson",
+        "album": "Party Mixtape",
+        "durationSec": 237,
+        "isrc": "GBARL1401540",
+        "rank": 406949
+      },
+      {
+        "deezerId": 96957684,
+        "title": "Uptown Funk (Premium Karaoke Version with Background Vocals) (Originally Performed By Mark Ronson & Bruno Mars)",
+        "titleShort": "Uptown Funk (Premium Karaoke Version with Background Vocals)",
+        "artist": "Clara Oaks",
+        "album": "Uptown Funk (Premium Karaoke Version with Background Vocals) (Originally Performed By Mark Ronson & Bruno Mars)",
+        "durationSec": 274,
+        "isrc": "DEHB51305589",
+        "rank": 62466
+      },
+      {
+        "deezerId": 90574533,
+        "title": "Uptown Funk - Tribute to Mark Ronson and Bruno Mars (Instrumental Version)",
+        "titleShort": "Uptown Funk - Tribute to Mark Ronson and Bruno Mars (Instrumental Version)",
+        "artist": "Chart Hitz",
+        "album": "Uptown Funk - Tribute to Mark Ronson and Bruno Mars",
+        "durationSec": 271,
+        "isrc": "FR2X41429660",
+        "rank": 76532
+      }
+    ],
+    "expected": {
+      "deezerId": 92734438,
+      "via": "strict"
+    }
+  },
+  {
+    "case": "feat credit inside deezer title_short",
+    "wanted": {
+      "artist": "LISA",
+      "title": "BORN AGAIN",
+      "durationSec": 245
+    },
+    "strict": [
+      {
+        "deezerId": 3215956841,
+        "title": "Born Again (feat. Doja Cat & RAYE)",
+        "titleShort": "Born Again (feat. Doja Cat & RAYE)",
+        "artist": "LISA",
+        "album": "Born Again (feat. Doja Cat & RAYE)",
+        "durationSec": 231,
+        "isrc": "USRC12403763",
+        "rank": 692657
+      },
+      {
+        "deezerId": 4376939971,
+        "title": "Born Again (Bonus Track)",
+        "titleShort": "Born Again",
+        "artist": "Star Moles",
+        "album": "Highway to Hell",
+        "durationSec": 217,
+        "isrc": "USJ5G2641301",
+        "rank": 476151
+      },
+      {
+        "deezerId": 3251065531,
+        "title": "Born Again (feat. Doja Cat & RAYE)",
+        "titleShort": "Born Again (feat. Doja Cat & RAYE)",
+        "artist": "LISA",
+        "album": "Alter Ego",
+        "durationSec": 231,
+        "isrc": "USRC12403763",
+        "rank": 455232
+      },
+      {
+        "deezerId": 3260658961,
+        "title": "Born Again (feat. Doja Cat & RAYE) (Purple Disco Machine Remix)",
+        "titleShort": "Born Again (feat. Doja Cat & RAYE)",
+        "artist": "LISA",
+        "album": "Born Again (Purple Disco Machine Remix) (feat. Doja Cat & RAYE)",
+        "durationSec": 212,
+        "isrc": "USRC12500279",
+        "rank": 348982
+      }
+    ],
+    "loose": [
+      {
+        "deezerId": 3215956841,
+        "title": "Born Again (feat. Doja Cat & RAYE)",
+        "titleShort": "Born Again (feat. Doja Cat & RAYE)",
+        "artist": "LISA",
+        "album": "Born Again (feat. Doja Cat & RAYE)",
+        "durationSec": 231,
+        "isrc": "USRC12403763",
+        "rank": 692657
+      },
+      {
+        "deezerId": 3251065531,
+        "title": "Born Again (feat. Doja Cat & RAYE)",
+        "titleShort": "Born Again (feat. Doja Cat & RAYE)",
+        "artist": "LISA",
+        "album": "Alter Ego",
+        "durationSec": 231,
+        "isrc": "USRC12403763",
+        "rank": 455232
+      },
+      {
+        "deezerId": 3256988631,
+        "title": "Born Again (feat. Doja Cat & RAYE)",
+        "titleShort": "Born Again (feat. Doja Cat & RAYE)",
+        "artist": "LISA",
+        "album": "Alter Ego",
+        "durationSec": 231,
+        "isrc": "USRC12500358",
+        "rank": 217600
+      },
+      {
+        "deezerId": 3260658961,
+        "title": "Born Again (feat. Doja Cat & RAYE) (Purple Disco Machine Remix)",
+        "titleShort": "Born Again (feat. Doja Cat & RAYE)",
+        "artist": "LISA",
+        "album": "Born Again (Purple Disco Machine Remix) (feat. Doja Cat & RAYE)",
+        "durationSec": 212,
+        "isrc": "USRC12500279",
+        "rank": 348982
+      },
+      {
+        "deezerId": 3260658971,
+        "title": "Born Again (feat. Doja Cat & RAYE) (Purple Disco Machine Extended Mix)",
+        "titleShort": "Born Again (feat. Doja Cat & RAYE)",
+        "artist": "LISA",
+        "album": "Born Again (Purple Disco Machine Remix) (feat. Doja Cat & RAYE)",
+        "durationSec": 308,
+        "isrc": "USRC12500355",
+        "rank": 265682
+      },
+      {
+        "deezerId": 3445023771,
+        "title": "Lisa ft Doja Cat ft RAYE- Born Again - Piano Cover",
+        "titleShort": "Lisa ft Doja Cat ft RAYE- Born Again - Piano Cover",
+        "artist": "Piano Covers",
+        "album": "Piano Covers of Popular Songs - Summer of 2025",
+        "durationSec": 231,
+        "isrc": "SE5XG2507691",
+        "rank": 53858
+      },
+      {
+        "deezerId": 129567946,
+        "title": "Hallelujah",
+        "titleShort": "Hallelujah",
+        "artist": "Fábio Lima",
+        "album": "Born Again",
+        "durationSec": 277,
+        "isrc": "USHM21632385",
+        "rank": 25323
+      },
+      {
+        "deezerId": 13343124,
+        "title": "What Goes Up (Album Version)",
+        "titleShort": "What Goes Up",
+        "artist": "Lisa Bund",
+        "album": "Born Again",
+        "durationSec": 181,
+        "isrc": "DEE860700831",
+        "rank": 22314
+      },
+      {
+        "deezerId": 13343125,
+        "title": "Live To Forget You",
+        "titleShort": "Live To Forget You",
+        "artist": "Lisa Bund",
+        "album": "Born Again",
+        "durationSec": 207,
+        "isrc": "DEE860700832",
+        "rank": 22115
+      },
+      {
+        "deezerId": 13343130,
+        "title": "I Turn To You",
+        "titleShort": "I Turn To You",
+        "artist": "Lisa Bund",
+        "album": "Born Again",
+        "durationSec": 230,
+        "isrc": "DEE860700835",
+        "rank": 16930
+      }
+    ],
+    "expected": {
+      "deezerId": 3215956841,
+      "via": "strict"
+    }
+  },
+  {
+    "case": "parser swap olivia dean",
+    "wanted": {
+      "artist": "Man I Need",
+      "title": "Olivia Dean",
+      "durationSec": 184
+    },
+    "strict": [
+      {
+        "deezerId": 3503857201,
+        "title": "Man I Need",
+        "titleShort": "Man I Need",
+        "artist": "Olivia Dean",
+        "album": "Man I Need",
+        "durationSec": 184,
+        "isrc": "GBUM72503089",
+        "rank": 991622
+      },
+      {
+        "deezerId": 3562948091,
+        "title": "Man I Need",
+        "titleShort": "Man I Need",
+        "artist": "Olivia Dean",
+        "album": "The Art of Loving",
+        "durationSec": 184,
+        "isrc": "GBUM72503089",
+        "rank": 688150
+      }
+    ],
+    "loose": [
+      {
+        "deezerId": 3503857201,
+        "title": "Man I Need",
+        "titleShort": "Man I Need",
+        "artist": "Olivia Dean",
+        "album": "Man I Need",
+        "durationSec": 184,
+        "isrc": "GBUM72503089",
+        "rank": 991622
+      },
+      {
+        "deezerId": 3562948091,
+        "title": "Man I Need",
+        "titleShort": "Man I Need",
+        "artist": "Olivia Dean",
+        "album": "The Art of Loving",
+        "durationSec": 184,
+        "isrc": "GBUM72503089",
+        "rank": 688150
+      },
+      {
+        "deezerId": 3921312971,
+        "title": "Man I Need",
+        "titleShort": "Man I Need",
+        "artist": "Olivia Dean",
+        "album": "Summer Hits 2026",
+        "durationSec": 184,
+        "isrc": "GBUM72503089",
+        "rank": 302545
+      },
+      {
+        "deezerId": 4217110972,
+        "title": "Man I Need",
+        "titleShort": "Man I Need",
+        "artist": "Olivia Dean",
+        "album": "Back to School 2026",
+        "durationSec": 184,
+        "isrc": "GBUM72503089",
+        "rank": 233334
+      },
+      {
+        "deezerId": 3958658021,
+        "title": "Man I Need",
+        "titleShort": "Man I Need",
+        "artist": "Olivia Dean",
+        "album": "Morning Glow",
+        "durationSec": 184,
+        "isrc": "GBUM72503089",
+        "rank": 129918
+      },
+      {
+        "deezerId": 4134867451,
+        "title": "Man I Need",
+        "titleShort": "Man I Need",
+        "artist": "Acoustic Heartstrings",
+        "album": "Acoustic Guitar Renditions of Olivia Dean",
+        "durationSec": 230,
+        "isrc": "USA2P2644576",
+        "rank": 47841
+      },
+      {
+        "deezerId": 3944006111,
+        "title": "Man I Need",
+        "titleShort": "Man I Need",
+        "artist": "Twinkle Twinkle Little Rock Star",
+        "album": "Lullaby Versions of Olivia Dean",
+        "durationSec": 291,
+        "isrc": "USA2P2621200",
+        "rank": 53465
+      },
+      {
+        "deezerId": 3890771621,
+        "title": "Man I Need (Originally Performed by Olivia Dean) (Acoustic Guitar Karaoke)",
+        "titleShort": "Man I Need (Originally Performed by Olivia Dean)",
+        "artist": "Sing2Guitar",
+        "album": "Man I Need (Originally Performed by Olivia Dean) (Acoustic Guitar Karaoke)",
+        "durationSec": 194,
+        "isrc": "AURFF2503983",
+        "rank": 7788
+      },
+      {
+        "deezerId": 3785046442,
+        "title": "Man I Need (By Olivia Dean) (Instrumental Karaoke Version)",
+        "titleShort": "Man I Need (By Olivia Dean)",
+        "artist": "ZZang KARAOKE",
+        "album": "ZZang KARAOKE 2025 POP Vol.262",
+        "durationSec": 189,
+        "isrc": "KSB012346156",
+        "rank": 100000
+      },
+      {
+        "deezerId": 4399147961,
+        "title": "Man I Need (Marimba Phone Tone Cover) [Olivia Dean]",
+        "titleShort": "Man I Need (Marimba Phone Tone Cover) [Olivia Dean]",
+        "artist": "Viral Trend Tunz",
+        "album": "Man I Need (Marimba Phone Tone Cover) [Olivia Dean]",
+        "durationSec": 68,
+        "isrc": "QT66V2694498",
+        "rank": 100000
+      }
+    ],
+    "expected": {
+      "deezerId": 3503857201,
+      "via": "swapped"
+    }
+  },
+  {
+    "case": "parser swap she and him",
+    "wanted": {
+      "artist": "I Thought I Saw Your Face Today",
+      "title": "She And Him",
+      "durationSec": 175
+    },
+    "strict": [
+      {
+        "deezerId": 3551769431,
+        "title": "I Thought I Saw Your Face Today",
+        "titleShort": "I Thought I Saw Your Face Today",
+        "artist": "She & Him",
+        "album": "Volume One",
+        "durationSec": 170,
+        "isrc": "USMRG0832405",
+        "rank": 815516
+      }
+    ],
+    "loose": [
+      {
+        "deezerId": 3551769431,
+        "title": "I Thought I Saw Your Face Today",
+        "titleShort": "I Thought I Saw Your Face Today",
+        "artist": "She & Him",
+        "album": "Volume One",
+        "durationSec": 170,
+        "isrc": "USMRG0832405",
+        "rank": 815516
+      },
+      {
+        "deezerId": 3773141982,
+        "title": "i thought i saw your face today she and him",
+        "titleShort": "i thought i saw your face today she and him",
+        "artist": "GauraW",
+        "album": "i thought i saw your face today she and him",
+        "durationSec": 130,
+        "isrc": "QZDA52695006",
+        "rank": 31520
+      },
+      {
+        "deezerId": 3729681452,
+        "title": "i thought i saw your face today she and him",
+        "titleShort": "i thought i saw your face today she and him",
+        "artist": "GauravV",
+        "album": "i thought i saw your face today she and him",
+        "durationSec": 131,
+        "isrc": "QT6G32598313",
+        "rank": 73713
+      },
+      {
+        "deezerId": 3890775441,
+        "title": "I Thought I Saw Your Face Today (Originally Performed by She & Him) (Acoustic Guitar Karaoke)",
+        "titleShort": "I Thought I Saw Your Face Today (Originally Performed by She & Him)",
+        "artist": "Sing2Guitar",
+        "album": "I Thought I Saw Your Face Today (Originally Performed by She & Him) (Acoustic Guitar Karaoke)",
+        "durationSec": 188,
+        "isrc": "AURFF2604148",
+        "rank": 17961
+      },
+      {
+        "deezerId": 3890778371,
+        "title": "I Thought I Saw Your Face Today (Originally Performed by She & Him) (Piano Karaoke Version)",
+        "titleShort": "I Thought I Saw Your Face Today (Originally Performed by She & Him)",
+        "artist": "Sing2Piano",
+        "album": "I Thought I Saw Your Face Today (Originally Performed by She & Him) (Piano Karaoke Version)",
+        "durationSec": 163,
+        "isrc": "AURFF2604144",
+        "rank": 17905
+      },
+      {
+        "deezerId": 3836928381,
+        "title": "I Thought I Saw Your Face Today (Originally Performed by She & Him) (Karaoke Instrumental)",
+        "titleShort": "I Thought I Saw Your Face Today (Originally Performed by She & Him)",
+        "artist": "Hit The Button Karaoke",
+        "album": "Hot Karaoke Instrumentals, Vol. 3",
+        "durationSec": 173,
+        "isrc": "GBRBE2610030",
+        "rank": 67004
+      },
+      {
+        "deezerId": 4477739782,
+        "title": "I Thought I Saw Your Face Today (8D Audio)",
+        "titleShort": "I Thought I Saw Your Face Today",
+        "artist": "8waves",
+        "album": "I Thought I Saw Your Face Today (8D Audio)",
+        "durationSec": 165,
+        "isrc": "GX3HH2601869",
+        "rank": 100000
+      }
+    ],
+    "expected": {
+      "deezerId": 3551769431,
+      "via": "swapped"
+    }
+  },
+  {
+    "case": "and vs ampersand",
+    "wanted": {
+      "artist": "Simon and Garfunkel",
+      "title": "The Sound of Silence",
+      "durationSec": 185
+    },
+    "strict": [
+      {
+        "deezerId": 2468570,
+        "title": "The Sound Of Silence",
+        "titleShort": "The Sound Of Silence",
+        "artist": "Simon & Garfunkel",
+        "album": "Sounds Of Silence",
+        "durationSec": 183,
+        "isrc": "USSM16401131",
+        "rank": 844727
+      },
+      {
+        "deezerId": 15275985,
+        "title": "The Sound of Silence (Acoustic Version)",
+        "titleShort": "The Sound of Silence",
+        "artist": "Simon & Garfunkel",
+        "album": "Wednesday Morning, 3 A.M.",
+        "durationSec": 185,
+        "isrc": "USSM16401419",
+        "rank": 628164
+      },
+      {
+        "deezerId": 607843,
+        "title": "The Sound of Silence (Live at Madison Square Garden, New York, NY - December 2003)",
+        "titleShort": "The Sound of Silence",
+        "artist": "Simon & Garfunkel",
+        "album": "Old Friends Live On Stage",
+        "durationSec": 300,
+        "isrc": "NLB630400338",
+        "rank": 383340
+      },
+      {
+        "deezerId": 679967372,
+        "title": "The Sound of Silence (Reprise)",
+        "titleShort": "The Sound of Silence",
+        "artist": "Simon & Garfunkel",
+        "album": "The Graduate",
+        "durationSec": 188,
+        "isrc": "USSM19918649",
+        "rank": 469088
+      },
+      {
+        "deezerId": 90409411,
+        "title": "The Sounds of Silence (Live at Central Park, New York, NY - September 19, 1981)",
+        "titleShort": "The Sounds of Silence",
+        "artist": "Simon & Garfunkel",
+        "album": "The Concert in Central Park (Live)",
+        "durationSec": 256,
+        "isrc": "USQX91402206",
+        "rank": 487344
+      },
+      {
+        "deezerId": 680015062,
+        "title": "The Sound of Silence (Acoustic Version)",
+        "titleShort": "The Sound of Silence",
+        "artist": "Simon & Garfunkel",
+        "album": "Old Friends",
+        "durationSec": 185,
+        "isrc": "USSM16401419",
+        "rank": 561435
+      },
+      {
+        "deezerId": 15275788,
+        "title": "The Sound of Silence (Electric Version)",
+        "titleShort": "The Sound of Silence",
+        "artist": "Simon & Garfunkel",
+        "album": "Sounds Of Silence",
+        "durationSec": 183,
+        "isrc": "USSM16401131",
+        "rank": 514884
+      },
+      {
+        "deezerId": 679958772,
+        "title": "The Sounds of Silence",
+        "titleShort": "The Sounds of Silence",
+        "artist": "Simon & Garfunkel",
+        "album": "Greatest Hits",
+        "durationSec": 182,
+        "isrc": "USSM16401426",
+        "rank": 448087
+      },
+      {
+        "deezerId": 679965522,
+        "title": "The Sound of Silence (Electric Version)",
+        "titleShort": "The Sound of Silence",
+        "artist": "Simon & Garfunkel",
+        "album": "The Best Of Simon & Garfunkel",
+        "durationSec": 183,
+        "isrc": "USSM16401131",
+        "rank": 375677
+      },
+      {
+        "deezerId": 680009732,
+        "title": "The Sound of Silence (Electric Version)",
+        "titleShort": "The Sound of Silence",
+        "artist": "Simon & Garfunkel",
+        "album": "The Essential Simon & Garfunkel",
+        "durationSec": 183,
+        "isrc": "USSM16401131",
+        "rank": 366031
+      }
+    ],
+    "loose": [
+      {
+        "deezerId": 2468570,
+        "title": "The Sound Of Silence",
+        "titleShort": "The Sound Of Silence",
+        "artist": "Simon & Garfunkel",
+        "album": "Sounds Of Silence",
+        "durationSec": 183,
+        "isrc": "USSM16401131",
+        "rank": 844727
+      },
+      {
+        "deezerId": 15275985,
+        "title": "The Sound of Silence (Acoustic Version)",
+        "titleShort": "The Sound of Silence",
+        "artist": "Simon & Garfunkel",
+        "album": "Wednesday Morning, 3 A.M.",
+        "durationSec": 185,
+        "isrc": "USSM16401419",
+        "rank": 628164
+      },
+      {
+        "deezerId": 607843,
+        "title": "The Sound of Silence (Live at Madison Square Garden, New York, NY - December 2003)",
+        "titleShort": "The Sound of Silence",
+        "artist": "Simon & Garfunkel",
+        "album": "Old Friends Live On Stage",
+        "durationSec": 300,
+        "isrc": "NLB630400338",
+        "rank": 383340
+      },
+      {
+        "deezerId": 679967372,
+        "title": "The Sound of Silence (Reprise)",
+        "titleShort": "The Sound of Silence",
+        "artist": "Simon & Garfunkel",
+        "album": "The Graduate",
+        "durationSec": 188,
+        "isrc": "USSM19918649",
+        "rank": 469088
+      },
+      {
+        "deezerId": 680015062,
+        "title": "The Sound of Silence (Acoustic Version)",
+        "titleShort": "The Sound of Silence",
+        "artist": "Simon & Garfunkel",
+        "album": "Old Friends",
+        "durationSec": 185,
+        "isrc": "USSM16401419",
+        "rank": 561435
+      },
+      {
+        "deezerId": 70099780,
+        "title": "The Sound of Silence (Live at Southern Illinois University, Carbondale, IL - November 1969)",
+        "titleShort": "The Sound of Silence",
+        "artist": "Simon & Garfunkel",
+        "album": "Live 1969",
+        "durationSec": 233,
+        "isrc": "USSM10703133",
+        "rank": 254122
+      },
+      {
+        "deezerId": 15275788,
+        "title": "The Sound of Silence (Electric Version)",
+        "titleShort": "The Sound of Silence",
+        "artist": "Simon & Garfunkel",
+        "album": "Sounds Of Silence",
+        "durationSec": 183,
+        "isrc": "USSM16401131",
+        "rank": 514884
+      },
+      {
+        "deezerId": 679965522,
+        "title": "The Sound of Silence (Electric Version)",
+        "titleShort": "The Sound of Silence",
+        "artist": "Simon & Garfunkel",
+        "album": "The Best Of Simon & Garfunkel",
+        "durationSec": 183,
+        "isrc": "USSM16401131",
+        "rank": 375677
+      },
+      {
+        "deezerId": 680009732,
+        "title": "The Sound of Silence (Electric Version)",
+        "titleShort": "The Sound of Silence",
+        "artist": "Simon & Garfunkel",
+        "album": "The Essential Simon & Garfunkel",
+        "durationSec": 183,
+        "isrc": "USSM16401131",
+        "rank": 366031
+      },
+      {
+        "deezerId": 7035437,
+        "title": "The Sound of Silence",
+        "titleShort": "The Sound of Silence",
+        "artist": "Simon & Garfunkel",
+        "album": "Essential - Chill Out",
+        "durationSec": 185,
+        "isrc": "USSM16401137",
+        "rank": 325309
+      }
+    ],
+    "expected": {
+      "deezerId": 2468570,
+      "via": "strict"
+    }
+  },
+  {
+    "case": "official video 40s longer still matches the song (closest-length release wins)",
+    "wanted": {
+      "artist": "Avicii",
+      "title": "Wake Me Up",
+      "durationSec": 287
+    },
+    "strict": [
+      {
+        "deezerId": 70266756,
+        "title": "Wake Me Up",
+        "titleShort": "Wake Me Up",
+        "artist": "Avicii",
+        "album": "True",
+        "durationSec": 249,
+        "isrc": "SEUM71301326",
+        "rank": 882455
+      },
+      {
+        "deezerId": 75717115,
+        "title": "Wake Me Up (Avicii By Avicii)",
+        "titleShort": "Wake Me Up",
+        "artist": "Avicii",
+        "album": "True: Avicii By Avicii",
+        "durationSec": 424,
+        "isrc": "CH3131340325",
+        "rank": 531951
+      },
+      {
+        "deezerId": 2980155621,
+        "title": "Wake Me Up",
+        "titleShort": "Wake Me Up",
+        "artist": "Avicii",
+        "album": "hopecore songs",
+        "durationSec": 269,
+        "isrc": "CH3131340063",
+        "rank": 455009
+      },
+      {
+        "deezerId": 73192485,
+        "title": "Wake Me Up (PANG! Slowing Things Down Remix)",
+        "titleShort": "Wake Me Up",
+        "artist": "Avicii",
+        "album": "Wake Me Up (Remixes II)",
+        "durationSec": 372,
+        "isrc": "CH3131340283",
+        "rank": 283259
+      }
+    ],
+    "loose": [
+      {
+        "deezerId": 70266756,
+        "title": "Wake Me Up",
+        "titleShort": "Wake Me Up",
+        "artist": "Avicii",
+        "album": "True",
+        "durationSec": 249,
+        "isrc": "SEUM71301326",
+        "rank": 882455
+      },
+      {
+        "deezerId": 1074810682,
+        "title": "Wake Me Up",
+        "titleShort": "Wake Me Up",
+        "artist": "Avicii",
+        "album": "True (Bonus Edition)",
+        "durationSec": 249,
+        "isrc": "SEUM71301326",
+        "rank": 251666
+      },
+      {
+        "deezerId": 75717115,
+        "title": "Wake Me Up (Avicii By Avicii)",
+        "titleShort": "Wake Me Up",
+        "artist": "Avicii",
+        "album": "True: Avicii By Avicii",
+        "durationSec": 424,
+        "isrc": "CH3131340325",
+        "rank": 531951
+      },
+      {
+        "deezerId": 3318189231,
+        "title": "Wake Me Up",
+        "titleShort": "Wake Me Up",
+        "artist": "Avicii",
+        "album": "Avicii Forever",
+        "durationSec": 249,
+        "isrc": "SEUM71301326",
+        "rank": 319668
+      },
+      {
+        "deezerId": 1000999382,
+        "title": "Wake Me Up (Radio Edit)",
+        "titleShort": "Wake Me Up",
+        "artist": "Avicii",
+        "album": "Workout With Weights",
+        "durationSec": 249,
+        "isrc": "SEUM71301326",
+        "rank": 219971
+      },
+      {
+        "deezerId": 1360307742,
+        "title": "Wake Me Up (Radio Edit)",
+        "titleShort": "Wake Me Up",
+        "artist": "Avicii",
+        "album": "Live A Life You Will Remember",
+        "durationSec": 249,
+        "isrc": "SEUM71301326",
+        "rank": 167556
+      },
+      {
+        "deezerId": 3896967291,
+        "title": "Avicii - Wake Me Up (Guitar Version)",
+        "titleShort": "Avicii - Wake Me Up (Guitar Version)",
+        "artist": "Muhammad Medhat",
+        "album": "Avicii - Wake Me Up (Guitar Version)",
+        "durationSec": 112,
+        "isrc": "QZPLR2681806",
+        "rank": 95560
+      },
+      {
+        "deezerId": 2980155621,
+        "title": "Wake Me Up",
+        "titleShort": "Wake Me Up",
+        "artist": "Avicii",
+        "album": "hopecore songs",
+        "durationSec": 269,
+        "isrc": "CH3131340063",
+        "rank": 455009
+      },
+      {
+        "deezerId": 73192485,
+        "title": "Wake Me Up (PANG! Slowing Things Down Remix)",
+        "titleShort": "Wake Me Up",
+        "artist": "Avicii",
+        "album": "Wake Me Up (Remixes II)",
+        "durationSec": 372,
+        "isrc": "CH3131340283",
+        "rank": 283259
+      },
+      {
+        "deezerId": 73192486,
+        "title": "Wake Me Up (EDX Miami Sunset Remix)",
+        "titleShort": "Wake Me Up",
+        "artist": "Avicii",
+        "album": "Wake Me Up (Remixes II)",
+        "durationSec": 392,
+        "isrc": "CH3131340284",
+        "rank": 114694
+      }
+    ],
+    "expected": {
+      "deezerId": 2980155621,
+      "via": "strict"
+    }
+  },
+  {
+    "case": "apostrophes missing in the query",
+    "wanted": {
+      "artist": "Guns N Roses",
+      "title": "Sweet Child O Mine",
+      "durationSec": 356
+    },
+    "strict": [
+      {
+        "deezerId": 518458172,
+        "title": "Sweet Child O' Mine",
+        "titleShort": "Sweet Child O' Mine",
+        "artist": "Guns N' Roses",
+        "album": "Appetite For Destruction (Super Deluxe Edition)",
+        "durationSec": 355,
+        "isrc": "USGF18714809",
+        "rank": 934281
+      },
+      {
+        "deezerId": 518457332,
+        "title": "Sweet Child O' Mine",
+        "titleShort": "Sweet Child O' Mine",
+        "artist": "Guns N' Roses",
+        "album": "Appetite For Destruction",
+        "durationSec": 355,
+        "isrc": "USGF18714809",
+        "rank": 610788
+      },
+      {
+        "deezerId": 4437616021,
+        "title": "Sweet Child O' Mine",
+        "titleShort": "Sweet Child O' Mine",
+        "artist": "Guns N' Roses",
+        "album": "GNR: The Epics",
+        "durationSec": 356,
+        "isrc": "USGF18714809",
+        "rank": 434677
+      },
+      {
+        "deezerId": 1091041512,
+        "title": "Sweet Child O' Mine",
+        "titleShort": "Sweet Child O' Mine",
+        "artist": "Guns N' Roses",
+        "album": "Greatest Hits",
+        "durationSec": 355,
+        "isrc": "USGF18714809",
+        "rank": 453024
+      },
+      {
+        "deezerId": 1045832232,
+        "title": "Sweet Child O' Mine",
+        "titleShort": "Sweet Child O' Mine",
+        "artist": "Guns N' Roses",
+        "album": "Discover More Classic Rock",
+        "durationSec": 355,
+        "isrc": "USGF18714809",
+        "rank": 292867
+      }
+    ],
+    "loose": [
+      {
+        "deezerId": 518458172,
+        "title": "Sweet Child O' Mine",
+        "titleShort": "Sweet Child O' Mine",
+        "artist": "Guns N' Roses",
+        "album": "Appetite For Destruction (Super Deluxe Edition)",
+        "durationSec": 355,
+        "isrc": "USGF18714809",
+        "rank": 934281
+      },
+      {
+        "deezerId": 518457332,
+        "title": "Sweet Child O' Mine",
+        "titleShort": "Sweet Child O' Mine",
+        "artist": "Guns N' Roses",
+        "album": "Appetite For Destruction",
+        "durationSec": 355,
+        "isrc": "USGF18714809",
+        "rank": 610788
+      },
+      {
+        "deezerId": 4437616021,
+        "title": "Sweet Child O' Mine",
+        "titleShort": "Sweet Child O' Mine",
+        "artist": "Guns N' Roses",
+        "album": "GNR: The Epics",
+        "durationSec": 356,
+        "isrc": "USGF18714809",
+        "rank": 434677
+      },
+      {
+        "deezerId": 1152042,
+        "title": "Sweet Child O' Mine (Live In Paris / 1992)",
+        "titleShort": "Sweet Child O' Mine",
+        "artist": "Guns N' Roses",
+        "album": "Live Era '87-'93",
+        "durationSec": 445,
+        "isrc": "USIR19915143",
+        "rank": 435846
+      },
+      {
+        "deezerId": 1091041512,
+        "title": "Sweet Child O' Mine",
+        "titleShort": "Sweet Child O' Mine",
+        "artist": "Guns N' Roses",
+        "album": "Greatest Hits",
+        "durationSec": 355,
+        "isrc": "USGF18714809",
+        "rank": 453024
+      },
+      {
+        "deezerId": 136212672,
+        "title": "Sweet Child O' Mine (Live at the Ritz, New York)",
+        "titleShort": "Sweet Child O' Mine (Live at the Ritz, New York)",
+        "artist": "Guns N' Roses",
+        "album": "Greatest Hits Live on Air 1989-'91, Vol. 1",
+        "durationSec": 423,
+        "isrc": "UK9FS1610530",
+        "rank": 288096
+      },
+      {
+        "deezerId": 1045832232,
+        "title": "Sweet Child O' Mine",
+        "titleShort": "Sweet Child O' Mine",
+        "artist": "Guns N' Roses",
+        "album": "Discover More Classic Rock",
+        "durationSec": 355,
+        "isrc": "USGF18714809",
+        "rank": 292867
+      },
+      {
+        "deezerId": 2681795362,
+        "title": "Sweet Child O' Mine (Live 1988)",
+        "titleShort": "Sweet Child O' Mine",
+        "artist": "Guns N' Roses",
+        "album": "Take Me Down (Live)",
+        "durationSec": 349,
+        "isrc": "GX8KD2473948",
+        "rank": 202094
+      },
+      {
+        "deezerId": 3655259372,
+        "title": "Sweet Child O' Mine (Live)",
+        "titleShort": "Sweet Child O' Mine",
+        "artist": "Guns N' Roses",
+        "album": "Live Era '87-'93",
+        "durationSec": 445,
+        "isrc": "USIR19915143",
+        "rank": 168058
+      },
+      {
+        "deezerId": 1999303997,
+        "title": "Sweet Child O' Mine (Live In Las Vegas, Thomas & Mack Center - January 25, 1992)",
+        "titleShort": "Sweet Child O' Mine",
+        "artist": "Guns N' Roses",
+        "album": "Use Your Illusion (Super Deluxe)",
+        "durationSec": 442,
+        "isrc": "USUG12200411",
+        "rank": 199425
+      }
+    ],
+    "expected": {
+      "deezerId": 518458172,
+      "via": "strict"
+    }
+  },
+  {
+    "case": "junk genre tail on the title",
+    "wanted": {
+      "artist": "sma$her & MC DA$ILVA",
+      "title": "BAILA LENTO BRAZILIAN FUNK PHONK",
+      "durationSec": 150
+    },
+    "strict": [],
+    "loose": [],
+    "expected": null
+  },
+  {
+    "case": "duo credit matches one artist",
+    "wanted": {
+      "artist": "Calvin Harris & Dua Lipa",
+      "title": "One Kiss",
+      "durationSec": 215
+    },
+    "strict": [
+      {
+        "deezerId": 482990352,
+        "title": "One Kiss",
+        "titleShort": "One Kiss",
+        "artist": "Calvin Harris",
+        "album": "One Kiss",
+        "durationSec": 214,
+        "isrc": "GBARL1800368",
+        "rank": 887462
+      },
+      {
+        "deezerId": 527118672,
+        "title": "One Kiss (Oliver Heldens Remix)",
+        "titleShort": "One Kiss",
+        "artist": "Calvin Harris",
+        "album": "One Kiss (Remixes)",
+        "durationSec": 281,
+        "isrc": "GBARL1800724",
+        "rank": 436941
+      },
+      {
+        "deezerId": 527118652,
+        "title": "One Kiss (R3HAB Remix)",
+        "titleShort": "One Kiss",
+        "artist": "Calvin Harris",
+        "album": "One Kiss (Remixes)",
+        "durationSec": 190,
+        "isrc": "GBARL1800759",
+        "rank": 380096
+      },
+      {
+        "deezerId": 2926964401,
+        "title": "One Kiss",
+        "titleShort": "One Kiss",
+        "artist": "Calvin Harris",
+        "album": "96 Months",
+        "durationSec": 214,
+        "isrc": "GBARL1800368",
+        "rank": 355647
+      }
+    ],
+    "loose": [
+      {
+        "deezerId": 482990352,
+        "title": "One Kiss",
+        "titleShort": "One Kiss",
+        "artist": "Calvin Harris",
+        "album": "One Kiss",
+        "durationSec": 214,
+        "isrc": "GBARL1800368",
+        "rank": 887462
+      },
+      {
+        "deezerId": 2926964401,
+        "title": "One Kiss",
+        "titleShort": "One Kiss",
+        "artist": "Calvin Harris",
+        "album": "96 Months",
+        "durationSec": 214,
+        "isrc": "GBARL1800368",
+        "rank": 355647
+      },
+      {
+        "deezerId": 556162422,
+        "title": "One Kiss",
+        "titleShort": "One Kiss",
+        "artist": "Natalie Summer",
+        "album": "One Kiss",
+        "durationSec": 213,
+        "isrc": "GBMA21818950",
+        "rank": 115177
+      },
+      {
+        "deezerId": 1052941842,
+        "title": "One Kiss",
+        "titleShort": "One Kiss",
+        "artist": "Ashley Craig",
+        "album": "Gym Motivation and Workout Music",
+        "durationSec": 213,
+        "isrc": "QMEZE1775552",
+        "rank": 184048
+      },
+      {
+        "deezerId": 1440972122,
+        "title": "One Kiss (Made Popular By Calvin Harris & Dua Lipa) [Instrumental Version]",
+        "titleShort": "One Kiss (Made Popular By Calvin Harris & Dua Lipa) [Instrumental Version]",
+        "artist": "Party Tyme Karaoke",
+        "album": "Party Tyme Karaoke - Instrumentals 20",
+        "durationSec": 219,
+        "isrc": "USSYS2002858",
+        "rank": 38035
+      },
+      {
+        "deezerId": 3890803711,
+        "title": "One Kiss (Shortened - Originally Performed by Calvin Harris & Dua Lipa) (Piano Karaoke Version)",
+        "titleShort": "One Kiss (Shortened - Originally Performed by Calvin Harris & Dua Lipa)",
+        "artist": "Sing2Piano",
+        "album": "One Kiss (Shortened - Originally Performed by Calvin Harris & Dua Lipa) (Piano Karaoke Version)",
+        "durationSec": 187,
+        "isrc": "AURFF1700383",
+        "rank": 32350
+      },
+      {
+        "deezerId": 512401722,
+        "title": "One Kiss (Originally Performed by Dua Lipa & Calvin Harris) (Karaoke Version)",
+        "titleShort": "One Kiss (Originally Performed by Dua Lipa & Calvin Harris)",
+        "artist": "Karaoketop",
+        "album": "One Kiss (Originally Performed by Dua Lipa & Calvin Harris) (Karaoke Version)",
+        "durationSec": 213,
+        "isrc": "DEAR41866294",
+        "rank": 1460
+      },
+      {
+        "deezerId": 1507910532,
+        "title": "Powindah (One Kiss Between Harris Dua & Calvin Lipa)",
+        "titleShort": "Powindah (One Kiss Between Harris Dua & Calvin Lipa)",
+        "artist": "Ambien T",
+        "album": "Sandworms",
+        "durationSec": 164,
+        "isrc": "USYSD2100039",
+        "rank": 26148
+      },
+      {
+        "deezerId": 525049462,
+        "title": "One Kiss (In the Style of Dua Lipa & Calvin Harris) [Instrumental Version]",
+        "titleShort": "One Kiss (In the Style of Dua Lipa & Calvin Harris) [Instrumental Version]",
+        "artist": "The Karaoke Studio",
+        "album": "Greatest Karaoke Pop Hits (June.2018)",
+        "durationSec": 225,
+        "isrc": "US7TG1203577",
+        "rank": 26063
+      },
+      {
+        "deezerId": 527118672,
+        "title": "One Kiss (Oliver Heldens Remix)",
+        "titleShort": "One Kiss",
+        "artist": "Calvin Harris",
+        "album": "One Kiss (Remixes)",
+        "durationSec": 281,
+        "isrc": "GBARL1800724",
+        "rank": 436941
+      }
+    ],
+    "expected": {
+      "deezerId": 482990352,
+      "via": "strict"
+    }
+  },
+  {
+    "case": "song not on deezer",
+    "wanted": {
+      "artist": "Zxqv Mlorp",
+      "title": "Nonexistent Song Qwzx",
+      "durationSec": 200
+    },
+    "strict": [],
+    "loose": [],
+    "expected": null
+  },
+  {
+    "case": "strict miss then loose hit (accent missing)",
+    "wanted": {
+      "artist": "Beyonce",
+      "title": "Halo",
+      "durationSec": 265
+    },
+    "strict": [],
+    "loose": [
+      {
+        "deezerId": 2485108,
+        "title": "Halo",
+        "titleShort": "Halo",
+        "artist": "Beyoncé",
+        "album": "I AM...SASHA FIERCE",
+        "durationSec": 262,
+        "isrc": "USSM10804556",
+        "rank": 714502
+      },
+      {
+        "deezerId": 4311360,
+        "title": "Halo",
+        "titleShort": "Halo",
+        "artist": "Beyoncé",
+        "album": "I AM...SASHA FIERCE - Platinum Edition",
+        "durationSec": 262,
+        "isrc": "USSM10804556",
+        "rank": 671439
+      },
+      {
+        "deezerId": 2924859,
+        "title": "Halo",
+        "titleShort": "Halo",
+        "artist": "Beyoncé",
+        "album": "Halo",
+        "durationSec": 262,
+        "isrc": "USSM10804556",
+        "rank": 429086
+      },
+      {
+        "deezerId": 90428573,
+        "title": "Halo",
+        "titleShort": "Halo",
+        "artist": "Beyoncé",
+        "album": "I AM...SASHA FIERCE",
+        "durationSec": 262,
+        "isrc": "USSM10804556",
+        "rank": 341795
+      },
+      {
+        "deezerId": 454853132,
+        "title": "Halo",
+        "titleShort": "Halo",
+        "artist": "Beyoncé",
+        "album": "Love Songs - 100 Hits: Ballads, sad songs and tear jerkers inc. Beyonce, Michael Jackson and John Legend",
+        "durationSec": 262,
+        "isrc": "USSM10804556",
+        "rank": 268604
+      },
+      {
+        "deezerId": 2556879,
+        "title": "Halo",
+        "titleShort": "Halo",
+        "artist": "Beyoncé",
+        "album": "I AM...SASHA FIERCE",
+        "durationSec": 262,
+        "isrc": "USSM10804556",
+        "rank": 190571
+      },
+      {
+        "deezerId": 72220525,
+        "title": "Halo",
+        "titleShort": "Halo",
+        "artist": "Beyoncé",
+        "album": "I AM...SASHA FIERCE",
+        "durationSec": 262,
+        "isrc": "USSM10804556",
+        "rank": 194485
+      },
+      {
+        "deezerId": 16921423,
+        "title": "Beyoncé - Halo",
+        "titleShort": "Beyoncé - Halo",
+        "artist": "Deborah Gonçalves",
+        "album": "Beyoncé - Halo",
+        "durationSec": 263,
+        "isrc": "PTUM71200042",
+        "rank": 101870
+      },
+      {
+        "deezerId": 15593283,
+        "title": "Halo (Radio Edit)",
+        "titleShort": "Halo",
+        "artist": "Beyoncé",
+        "album": "Halo - Single & Remixes",
+        "durationSec": 224,
+        "isrc": "USSM10806020",
+        "rank": 382963
+      },
+      {
+        "deezerId": 7512203,
+        "title": "Halo (Live)",
+        "titleShort": "Halo",
+        "artist": "Beyoncé",
+        "album": "I Am...World Tour",
+        "durationSec": 392,
+        "isrc": "USSM11004441",
+        "rank": 359208
+      }
+    ],
+    "expected": {
+      "deezerId": 2485108,
+      "via": "loose"
+    }
+  },
+  {
+    "case": "stylized artist name",
+    "wanted": {
+      "artist": "Huntrix",
+      "title": "Golden",
+      "durationSec": 194
+    },
+    "strict": [],
+    "loose": [
+      {
+        "deezerId": 3412534581,
+        "title": "Golden",
+        "titleShort": "Golden",
+        "artist": "HUNTR/X",
+        "album": "KPop Demon Hunters (Soundtrack from the Netflix Film)",
+        "durationSec": 192,
+        "isrc": "QZ8BZ2513510",
+        "rank": 979012
+      },
+      {
+        "deezerId": 3541756661,
+        "title": "Golden",
+        "titleShort": "Golden",
+        "artist": "HUNTR/X",
+        "album": "KPop Demon Hunters (Soundtrack from the Netflix Film / Deluxe Version)",
+        "durationSec": 192,
+        "isrc": "QZ8BZ2513510",
+        "rank": 525373
+      },
+      {
+        "deezerId": 3442403751,
+        "title": "Golden",
+        "titleShort": "Golden",
+        "artist": "HUNTR/X",
+        "album": "Golden (from the Netflix film KPop Demon Hunters)",
+        "durationSec": 192,
+        "isrc": "QZ8BZ2513510",
+        "rank": 434994
+      },
+      {
+        "deezerId": 3763006332,
+        "title": "Golden",
+        "titleShort": "Golden",
+        "artist": "HUNTR/X",
+        "album": "Golden (from the Netflix film KPop Demon Hunters)",
+        "durationSec": 192,
+        "isrc": "QZ8BZ2513510",
+        "rank": 403750
+      },
+      {
+        "deezerId": 3492204891,
+        "title": "Golden",
+        "titleShort": "Golden",
+        "artist": "HUNTR/X",
+        "album": "Golden (from the Netflix film KPop Demon Hunters)",
+        "durationSec": 192,
+        "isrc": "QZ8BZ2513510",
+        "rank": 266290
+      },
+      {
+        "deezerId": 4015045931,
+        "title": "Golden",
+        "titleShort": "Golden",
+        "artist": "HUNTR/X",
+        "album": "Beyond K-Pop: Hidden Heat",
+        "durationSec": 192,
+        "isrc": "QZ8BZ2513510",
+        "rank": 282709
+      },
+      {
+        "deezerId": 3954246861,
+        "title": "Golden",
+        "titleShort": "Golden",
+        "artist": "HUNTR/X",
+        "album": "Beaux jours : pop feel good",
+        "durationSec": 192,
+        "isrc": "QZ8BZ2513510",
+        "rank": 186121
+      },
+      {
+        "deezerId": 3466049311,
+        "title": "Golden (David Guetta REM/X)",
+        "titleShort": "Golden",
+        "artist": "HUNTR/X",
+        "album": "Golden (David Guetta REM/X from the Netflix film KPop Demon Hunters)",
+        "durationSec": 176,
+        "isrc": "USUG12506398",
+        "rank": 768885
+      },
+      {
+        "deezerId": 3442403771,
+        "title": "Golden (Acapella)",
+        "titleShort": "Golden",
+        "artist": "HUNTR/X",
+        "album": "Golden (from the Netflix film KPop Demon Hunters)",
+        "durationSec": 192,
+        "isrc": "QZ8BZ2513988",
+        "rank": 600716
+      },
+      {
+        "deezerId": 3492204901,
+        "title": "Golden (Sing-Along)",
+        "titleShort": "Golden",
+        "artist": "HUNTR/X",
+        "album": "Golden (from the Netflix film KPop Demon Hunters)",
+        "durationSec": 192,
+        "isrc": "QZ8BZ2514273",
+        "rank": 402987
+      }
+    ],
+    "expected": {
+      "deezerId": 3412534581,
+      "via": "loose"
+    }
+  },
+  {
+    "case": "slowed version listed above the original",
+    "wanted": {
+      "artist": "sma$her & MC DA$ILVA",
+      "title": "BAILA LENTO",
+      "durationSec": 85
+    },
+    "strict": [],
+    "loose": [
+      {
+        "deezerId": 4035654111,
+        "title": "BAILA LENTO (Slowed)",
+        "titleShort": "BAILA LENTO",
+        "artist": "sma$her",
+        "album": "BAILA LENTO",
+        "durationSec": 95,
+        "isrc": "QT8BV2648832",
+        "rank": 664237
+      },
+      {
+        "deezerId": 4035654121,
+        "title": "BAILA LENTO (Super Slowed)",
+        "titleShort": "BAILA LENTO",
+        "artist": "sma$her",
+        "album": "BAILA LENTO",
+        "durationSec": 106,
+        "isrc": "QT8BV2603194",
+        "rank": 545172
+      },
+      {
+        "deezerId": 4035654101,
+        "title": "BAILA LENTO",
+        "titleShort": "BAILA LENTO",
+        "artist": "sma$her",
+        "album": "BAILA LENTO",
+        "durationSec": 84,
+        "isrc": "QT8BV2625303",
+        "rank": 543333
+      },
+      {
+        "deezerId": 4035654131,
+        "title": "BAILA LENTO (Sped Up)",
+        "titleShort": "BAILA LENTO",
+        "artist": "sma$her",
+        "album": "BAILA LENTO",
+        "durationSec": 75,
+        "isrc": "QT8BV2675194",
+        "rank": 334846
+      }
+    ],
+    "expected": {
+      "deezerId": 4035654101,
+      "via": "loose"
+    }
+  }
+]

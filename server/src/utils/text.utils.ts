@@ -14,3 +14,10 @@ export function normalizeForCompare(text: string): string {
 
   return collapseWhitespace(lettersAndDigits);
 }
+
+// "Hurt - Remastered" and "Hurt (Remastered 2011)" are both "hurt".
+export function baseTitle(title: string): string {
+  const withoutBrackets = title.replace(/[([][^)\]]*[)\]]/g, ' ');
+
+  return normalizeForCompare(withoutBrackets.split(' - ')[0] ?? '');
+}
