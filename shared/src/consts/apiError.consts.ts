@@ -4,6 +4,8 @@ export const API_ERROR_CODE = {
   badRequest: 'BAD_REQUEST',
   validation: 'VALIDATION',
   playlistNotFound: 'PLAYLIST_NOT_FOUND',
+  videoNotFound: 'VIDEO_NOT_FOUND',
+  noMatch: 'NO_MATCH',
   upstream: 'UPSTREAM_ERROR',
   internal: 'INTERNAL',
 } as const;
