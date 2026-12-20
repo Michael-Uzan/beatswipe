@@ -1,0 +1,1724 @@
+{
+  "date": "2026-12-20",
+  "coverage": {
+    "tracks": 105,
+    "bySource": {
+      "musicbrainz": {
+        "found": 0.714,
+        "notFound": 0.105,
+        "failed": 0.152
+      },
+      "deezerRelease": {
+        "found": 0.952,
+        "notFound": 0,
+        "failed": 0
+      },
+      "tempo": {
+        "found": 0.39,
+        "notFound": 0.562,
+        "failed": 0
+      },
+      "wikipedia": {
+        "found": 0.714,
+        "notFound": 0.238,
+        "failed": 0
+      },
+      "lyrics": {
+        "found": 0.905,
+        "notFound": 0.048,
+        "failed": 0
+      }
+    },
+    "trustedYearRate": 0.971,
+    "chorusFoundRate": 0.958,
+    "wiki": {
+      "labelled": 34,
+      "correct": 33,
+      "wrong": 0,
+      "missed": 1,
+      "precision": 1
+    }
+  },
+  "tracks": [
+    {
+      "isrc": "USIR29400443",
+      "artist": "The Cranberries",
+      "title": "Zombie",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "found",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Zombie (The Cranberries song)",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "USWB10002407",
+      "artist": "Linkin Park",
+      "title": "In the End",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "found",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "In the End",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "DEE861700250",
+      "artist": "Evanescence",
+      "title": "Bring Me to Life (Synthesis)",
+      "sources": {
+        "musicbrainz": "failed",
+        "deezerRelease": "found",
+        "tempo": "found",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Bring Me to Life",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "GBAAA9710468",
+      "artist": "The Verve",
+      "title": "Bitter Sweet Symphony (Radio Edit)",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "found",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Bitter Sweet Symphony",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "USUM72206801",
+      "artist": "Christina Aguilera",
+      "title": "Lady Marmalade (Single Edit)",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Lady Marmalade",
+      "hasLyrics": true,
+      "chorusFound": false
+    },
+    {
+      "isrc": "USUM70503191",
+      "artist": "The Pussycat Dolls",
+      "title": "Don't Cha",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "found",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Don't Cha",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "USUM70603473",
+      "artist": "Nelly Furtado",
+      "title": "Promiscuous",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "found",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Promiscuous (song)",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "USUM70731242",
+      "artist": "Rihanna",
+      "title": "Umbrella (Radio Edit)",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "found",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Umbrella (song)",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "USWR60400390",
+      "artist": "Sixpence None The Richer",
+      "title": "Kiss Me (Radio Edit)",
+      "sources": {
+        "musicbrainz": "failed",
+        "deezerRelease": "found",
+        "tempo": "found",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Kiss Me (Sixpence None the Richer song)",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "USIR10211559",
+      "artist": "Eminem",
+      "title": "Lose Yourself",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Lose Yourself",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "GBAYE0100913",
+      "artist": "Kylie Minogue",
+      "title": "Can't Get You out of My Head",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "found",
+        "wikipedia": "notFound",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": null,
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "USSM10305425",
+      "artist": "Beyoncé",
+      "title": "Crazy In Love (feat. JAŸ-Z)",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Crazy in Love",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "USMC19989405",
+      "artist": "Shaggy",
+      "title": "Angel",
+      "sources": {
+        "musicbrainz": "failed",
+        "deezerRelease": "found",
+        "tempo": "found",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Angel (Shaggy song)",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "NLB630100324",
+      "artist": "Shakira",
+      "title": "Whenever, Wherever",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "found",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Whenever, Wherever",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "USMR19887508",
+      "artist": "Shania Twain",
+      "title": "Man! I Feel Like A Woman!",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "found",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Man! I Feel Like a Woman!",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "NOG841549010",
+      "artist": "Alan Walker",
+      "title": "Faded",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Faded (Alan Walker song)",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "QMUY41500008",
+      "artist": "Major Lazer",
+      "title": "Lean On",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "found",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Lean On",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "USRC11201328",
+      "artist": "Pitbull",
+      "title": "Feel This Moment (feat. Christina Aguilera)",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Feel This Moment",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "USUM71515784",
+      "artist": "DJ Snake",
+      "title": "Middle",
+      "sources": {
+        "musicbrainz": "failed",
+        "deezerRelease": "found",
+        "tempo": "found",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Middle (song)",
+      "hasLyrics": false,
+      "chorusFound": false
+    },
+    {
+      "isrc": "USJAY1100071",
+      "artist": "Pitbull",
+      "title": "Rain Over Me (feat. Marc Anthony)",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Rain Over Me",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "GBUM71504503",
+      "artist": "Duke Dumont",
+      "title": "Ocean Drive",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": false,
+      "wikiPage": "Ocean Drive (Duke Dumont song)",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "USAT21500384",
+      "artist": "Flo Rida",
+      "title": "My House",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "My House (Flo Rida song)",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "DEHK91257101",
+      "artist": "R.I.O.",
+      "title": "Party Shaker (Video Edit)",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Party Shaker",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "NOG841611010",
+      "artist": "Alan Walker",
+      "title": "Sing Me to Sleep",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Sing Me to Sleep",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "SEBGA1500364",
+      "artist": "Kygo",
+      "title": "Stay (feat. Maty Noyes)",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Stay (Kygo song)",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "GB28K1100036",
+      "artist": "David Guetta",
+      "title": "Titanium (feat. Sia)",
+      "sources": {
+        "musicbrainz": "failed",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Titanium (David Guetta song)",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "CHB701400134",
+      "artist": "Avicii",
+      "title": "Waiting For Love",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "found",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Waiting for Love (Avicii song)",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "GBDUW0000053",
+      "artist": "Daft Punk",
+      "title": "One More Time",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "found",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "One More Time (Daft Punk song)",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "GBUM71507621",
+      "artist": "Jonas Blue",
+      "title": "Fast Car",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "found",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Fast Car",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "DEUM71500425",
+      "artist": "felix jaehn",
+      "title": "Ain't Nobody (Loves Me Better)",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "notFound",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": null,
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "USAT22500463",
+      "artist": "Alex Warren",
+      "title": "Ordinary",
+      "sources": {
+        "musicbrainz": "failed",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Ordinary (Alex Warren song)",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "USUG12506438",
+      "artist": "Taylor Swift",
+      "title": "Opalite",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Opalite (song)",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "GBUM72506029",
+      "artist": "Dave",
+      "title": "Raindance",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Raindance (song)",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "SEWEE1500509",
+      "artist": "Zara Larsson",
+      "title": "Lush Life",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "found",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Lush Life (Zara Larsson song)",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "USAT22604492",
+      "artist": "Ashe",
+      "title": "Stop The Wedding!",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Stop the Wedding!",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "USSM12503648",
+      "artist": "Tyla",
+      "title": "CHANEL",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Chanel (Tyla song)",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "USUG12508560",
+      "artist": "SIENNA SPIRO",
+      "title": "Die On This Hill",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Die on This Hill",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "USUG12506436",
+      "artist": "Taylor Swift",
+      "title": "The Fate of Ophelia",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "The Fate of Ophelia",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "GBKPL2205058",
+      "artist": "Djo",
+      "title": "End of Beginning",
+      "sources": {
+        "musicbrainz": "failed",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "End of Beginning",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "DK4YA0904101",
+      "artist": "KATO",
+      "title": "Turn The Lights Off (Radio Edit)",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "found",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Turn the Lights Off",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "USSM12504190",
+      "artist": "Ella Langley",
+      "title": "Choosin' Texas",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Choosin' Texas",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "USC4R2670388",
+      "artist": "Gabriel Jacoby",
+      "title": "be alright",
+      "sources": {
+        "musicbrainz": "notFound",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "notFound",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": null,
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "CA5KR2603887",
+      "artist": "HAVEN.",
+      "title": "I Run",
+      "sources": {
+        "musicbrainz": "failed",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "I Run",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "USUM72608481",
+      "artist": "Jamie Miller",
+      "title": "Babydoll",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Babydoll (Jamie Miller song)",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "QTA9T2672396",
+      "artist": "SUM SUN",
+      "title": "Worth The Wait",
+      "sources": {
+        "musicbrainz": "notFound",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "notFound",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": null,
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "DEE861700250",
+      "artist": "Evanescence",
+      "title": "Bring Me to Life (Synthesis)",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "cached",
+        "tempo": "cached",
+        "wikipedia": "cached",
+        "lyrics": "cached"
+      },
+      "trustedYear": true,
+      "wikiPage": "Bring Me to Life",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "USWB10002407",
+      "artist": "Linkin Park",
+      "title": "In the End",
+      "sources": {
+        "musicbrainz": "cached",
+        "deezerRelease": "cached",
+        "tempo": "cached",
+        "wikipedia": "cached",
+        "lyrics": "cached"
+      },
+      "trustedYear": true,
+      "wikiPage": "In the End",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "USSM10107256",
+      "artist": "System of A Down",
+      "title": "Chop Suey!",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "found",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Chop Suey!",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "GBAAA9710468",
+      "artist": "The Verve",
+      "title": "Bitter Sweet Symphony (Radio Edit)",
+      "sources": {
+        "musicbrainz": "cached",
+        "deezerRelease": "cached",
+        "tempo": "cached",
+        "wikipedia": "cached",
+        "lyrics": "cached"
+      },
+      "trustedYear": true,
+      "wikiPage": "Bitter Sweet Symphony",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "USWU30107505",
+      "artist": "Creed",
+      "title": "One Last Breath",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "found",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "One Last Breath (Creed song)",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "NLA321393034",
+      "artist": "Nickelback",
+      "title": "How You Remind Me",
+      "sources": {
+        "musicbrainz": "failed",
+        "deezerRelease": "found",
+        "tempo": "found",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "How You Remind Me",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "USRC10001047",
+      "artist": "The Calling",
+      "title": "Wherever You Will Go",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "found",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Wherever You Will Go",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "USWU30300059",
+      "artist": "Evanescence",
+      "title": "My Immortal (Band Version)",
+      "sources": {
+        "musicbrainz": "failed",
+        "deezerRelease": "found",
+        "tempo": "found",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "My Immortal (song)",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "USUR19980187",
+      "artist": "3 Doors Down",
+      "title": "Kryptonite",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "found",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Kryptonite (3 Doors Down song)",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "USIR19902309",
+      "artist": "Limp Bizkit",
+      "title": "Break Stuff",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "found",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Break Stuff",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "AEA4D2611285",
+      "artist": "Bera",
+      "title": "IF I NEED TO BEG",
+      "sources": {
+        "musicbrainz": "notFound",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "notFound",
+        "lyrics": "notFound"
+      },
+      "trustedYear": true,
+      "wikiPage": null,
+      "hasLyrics": false,
+      "chorusFound": false
+    },
+    {
+      "isrc": "USWB10300470",
+      "artist": "Linkin Park",
+      "title": "Breaking the Habit",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "found",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Breaking the Habit (song)",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "USSM19911429",
+      "artist": "Crazy Town",
+      "title": "Butterfly",
+      "sources": {
+        "musicbrainz": "failed",
+        "deezerRelease": "found",
+        "tempo": "found",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Butterfly (Crazy Town song)",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "USDW10022224",
+      "artist": "Alien Ant Farm",
+      "title": "Smooth Criminal",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "found",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": false,
+      "wikiPage": "Smooth Criminal",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "NL1A82500001",
+      "artist": "Non-Divine",
+      "title": "Eyeball",
+      "sources": {
+        "musicbrainz": "notFound",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "notFound",
+        "lyrics": "notFound"
+      },
+      "trustedYear": true,
+      "wikiPage": null,
+      "hasLyrics": false,
+      "chorusFound": false
+    },
+    {
+      "isrc": "USUM71418088",
+      "artist": "Chris Stapleton",
+      "title": "Tennessee Whiskey",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "found",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Tennessee Whiskey (song)",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "QZK6N2673295",
+      "artist": "Daniel Castro",
+      "title": "I'll play the blues for you",
+      "sources": {
+        "musicbrainz": "notFound",
+        "deezerRelease": "found",
+        "tempo": "found",
+        "wikipedia": "notFound",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": null,
+      "hasLyrics": true,
+      "chorusFound": false
+    },
+    {
+      "isrc": "USEM38500069",
+      "artist": "George Thorogood & The Destroyers",
+      "title": "Bad To The Bone",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "found",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Bad to the Bone",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "USSM10603628",
+      "artist": "John Mayer",
+      "title": "Gravity",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "found",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Gravity (John Mayer song)",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "AEA4D2611285",
+      "artist": "Bera",
+      "title": "IF I NEED TO BEG",
+      "sources": {
+        "musicbrainz": "cached",
+        "deezerRelease": "cached",
+        "tempo": "cached",
+        "wikipedia": "cached",
+        "lyrics": "cached"
+      },
+      "trustedYear": true,
+      "wikiPage": null,
+      "hasLyrics": false,
+      "chorusFound": false
+    },
+    {
+      "isrc": "NLF057790024",
+      "artist": "Eric Clapton",
+      "title": "Cocaine",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "found",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": false,
+      "wikiPage": "Cocaine (song)",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "GBAHS1900683",
+      "artist": "Foy Vance",
+      "title": "Make It Rain",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "found",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Make It Rain (Foy Vance song)",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "USSM19932782",
+      "artist": "Stevie Ray Vaughan & Double Trouble",
+      "title": "Little Wing",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "notFound",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": null,
+      "hasLyrics": false,
+      "chorusFound": false
+    },
+    {
+      "isrc": "USBQU1100085",
+      "artist": "Heartless Bastards",
+      "title": "Only for You",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "found",
+        "wikipedia": "notFound",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": null,
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "USMC16946144",
+      "artist": "B.B. King",
+      "title": "The Thrill Is Gone",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "found",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "The Thrill Is Gone",
+      "hasLyrics": true,
+      "chorusFound": false
+    },
+    {
+      "isrc": "GBMA22414958",
+      "artist": "Mira",
+      "title": "Love Again",
+      "sources": {
+        "musicbrainz": "failed",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "notFound",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": null,
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "NLB931200573",
+      "artist": "Beth Hart",
+      "title": "Caught Out In The Rain",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "found",
+        "wikipedia": "notFound",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": null,
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "USEM39400161",
+      "artist": "Canned Heat",
+      "title": "On The Road Again",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "found",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "On the Road Again (Canned Heat song)",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "USSM10008869",
+      "artist": "Stevie Ray Vaughan & Double Trouble",
+      "title": "Pride and Joy",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Pride and Joy (Stevie Ray Vaughan song)",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "QZHN71935068",
+      "artist": "Cam Cole",
+      "title": "New Age Blues",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "notFound",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": null,
+      "hasLyrics": true,
+      "chorusFound": false
+    },
+    {
+      "isrc": "USAT22409172",
+      "artist": "ROSÉ",
+      "title": "APT.",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "APT. (song)",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "GBUM72401610",
+      "artist": "Lola Young",
+      "title": "Messy",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Messy (Lola Young song)",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "USUM72409273",
+      "artist": "Lady Gaga",
+      "title": "Die With A Smile",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Die with a Smile",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "USAT22500463",
+      "artist": "Alex Warren",
+      "title": "Ordinary",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "cached",
+        "tempo": "cached",
+        "wikipedia": "cached",
+        "lyrics": "cached"
+      },
+      "trustedYear": true,
+      "wikiPage": "Ordinary (Alex Warren song)",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "USUM72503465",
+      "artist": "KATSEYE",
+      "title": "Gabriela",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Gabriela (song)",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "GBAHS2500177",
+      "artist": "Ed Sheeran",
+      "title": "Sapphire",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Sapphire (song)",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "USUM72503410",
+      "artist": "KATSEYE",
+      "title": "Gnarly",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Gnarly (song)",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "QMFME2535037",
+      "artist": "RAYE",
+      "title": "WHERE IS MY HUSBAND!",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Where Is My Husband!",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "USWB12403749",
+      "artist": "Teddy Swims",
+      "title": "Bad Dreams",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Bad Dreams (song)",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "USAT22503496",
+      "artist": "Tate McRae",
+      "title": "Just Keep Watching (From F1® The Movie)",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Just Keep Watching",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "USUG12504304",
+      "artist": "Justin Bieber",
+      "title": "DAISIES",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Daisies (Justin Bieber song)",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "USUM71702220",
+      "artist": "Halsey",
+      "title": "Bad At Love",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "found",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Bad at Love",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "DE1FB2500005",
+      "artist": "WizTheMc",
+      "title": "Show Me Love",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Show Me Love (WizTheMc and Bees & Honey song)",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "GBAHS2500081",
+      "artist": "Ed Sheeran",
+      "title": "Azizam",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Azizam (song)",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "GBAHS2000219",
+      "artist": "Charli xcx",
+      "title": "party 4 u",
+      "sources": {
+        "musicbrainz": "failed",
+        "deezerRelease": "found",
+        "tempo": "found",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Party 4 U",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "AUMEV2448907",
+      "artist": "ATLXS",
+      "title": "PASSO BEM SOLTO (Slowed)",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "Passo Bem Solto",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "QM6N22544636",
+      "artist": "Repsaj",
+      "title": "MONTAGEM BAILÃO",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "notFound",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": null,
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "QMFME2517989",
+      "artist": "ZXKAI",
+      "title": "NO BATIDÃO",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "found",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": "No Batidão",
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "QZK6P2448498",
+      "artist": "GLXXMSTRIDER",
+      "title": "DON`T STOP - Slowed",
+      "sources": {
+        "musicbrainz": "failed",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "notFound",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": null,
+      "hasLyrics": false,
+      "chorusFound": false
+    },
+    {
+      "isrc": "TRUM72500504",
+      "artist": "Lvbel C5",
+      "title": "COOOK PARDON",
+      "sources": {
+        "musicbrainz": "notFound",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "notFound",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": null,
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "CH7812534814",
+      "artist": "Nakama",
+      "title": "DIA DELÍCIA",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "notFound",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": null,
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "QMRSZ2600562",
+      "artist": "Rubikdice",
+      "title": "MONTAGEM PEGADORA (Slowed)",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "notFound",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": null,
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "ITBD62600974",
+      "artist": "Montagem",
+      "title": "MONTAGEM NEON",
+      "sources": {
+        "musicbrainz": "notFound",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "notFound",
+        "lyrics": "notFound"
+      },
+      "trustedYear": true,
+      "wikiPage": null,
+      "hasLyrics": false,
+      "chorusFound": false
+    },
+    {
+      "isrc": "FRX452627772",
+      "artist": "sayuruxt",
+      "title": "DE LA NOCHE",
+      "sources": {
+        "musicbrainz": "notFound",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "notFound",
+        "lyrics": "notFound"
+      },
+      "trustedYear": true,
+      "wikiPage": null,
+      "hasLyrics": false,
+      "chorusFound": false
+    },
+    {
+      "isrc": "FR59R2622025",
+      "artist": "LONOWN",
+      "title": "worry (ultra slowed)",
+      "sources": {
+        "musicbrainz": "notFound",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "notFound",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": null,
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "QMFMG2577120",
+      "artist": "bxkq",
+      "title": "LUZ ROJA (Slowed)",
+      "sources": {
+        "musicbrainz": "failed",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "notFound",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": null,
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "DGA062559541",
+      "artist": "UdieNnx",
+      "title": "ACIDO III (Super Slowed)",
+      "sources": {
+        "musicbrainz": "found",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "notFound",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": null,
+      "hasLyrics": false,
+      "chorusFound": false
+    },
+    {
+      "isrc": "QMDA62460503",
+      "artist": "Nateki",
+      "title": "Funk de Beleza (Slowed)",
+      "sources": {
+        "musicbrainz": "failed",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "notFound",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": null,
+      "hasLyrics": true,
+      "chorusFound": true
+    },
+    {
+      "isrc": "QT5M62632335",
+      "artist": "Zaylo",
+      "title": "WA WA WA FUNK",
+      "sources": {
+        "musicbrainz": "notFound",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "notFound",
+        "lyrics": "notFound"
+      },
+      "trustedYear": true,
+      "wikiPage": null,
+      "hasLyrics": false,
+      "chorusFound": false
+    },
+    {
+      "isrc": "QZZ662413549",
+      "artist": "Dyan Dxddy",
+      "title": "CUTE DEPRESSED",
+      "sources": {
+        "musicbrainz": "notFound",
+        "deezerRelease": "found",
+        "tempo": "notFound",
+        "wikipedia": "notFound",
+        "lyrics": "found"
+      },
+      "trustedYear": true,
+      "wikiPage": null,
+      "hasLyrics": true,
+      "chorusFound": true
+    }
+  ]
+}

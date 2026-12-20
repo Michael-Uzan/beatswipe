@@ -8,7 +8,8 @@
     "typecheck": "tsc --noEmit",
     "eval:record": "tsx --env-file-if-exists=../.env evals/import/recordPlaylist.ts",
     "eval:import": "tsx evals/import/runImportEval.ts",
-    "eval:record-deezer": "tsx evals/import/recordDeezer.ts"
+    "eval:record-deezer": "tsx evals/import/recordDeezer.ts",
+    "eval:enrich": "tsx --env-file-if-exists=../.env evals/enrich/runEnrichEval.ts"
   },
   "dependencies": {
     "@beatswipe/shared": "workspace:^",
