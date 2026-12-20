@@ -45,3 +45,10 @@ export function searchBody(items: ReturnType<typeof deezerItem>[]) {
 export function deezerErrorBody(code: number) {
   return { error: { type: 'Exception', message: 'Quota limit exceeded', code } };
 }
+
+// Real /track/{id} reply (Dec 2026), trimmed: this compilation's date, not the 2002 original.
+export function trackBody(releaseDate: string | null = '2013-01-15') {
+  const base = { id: 128846783, isrc: 'USDJ20200650', title: 'Hurt', bpm: 0, rank: 806548 };
+
+  return releaseDate === null ? base : { ...base, release_date: releaseDate };
+}

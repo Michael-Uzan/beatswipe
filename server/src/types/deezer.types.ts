@@ -13,6 +13,7 @@ export interface DeezerTrack {
 
 export interface DeezerClient {
   search: (query: string) => Promise<DeezerTrack[]>;
+  getTrack: (deezerId: number) => Promise<{ releaseDate: string | null }>;
 }
 
 export interface DeezerClientConfig {

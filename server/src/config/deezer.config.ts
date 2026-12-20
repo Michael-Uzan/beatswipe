@@ -4,5 +4,6 @@ export const DEEZER = {
   searchLimit: 10,
   minIntervalMs: 110,
   quotaErrorCode: 4,
+  noDataErrorCode: 800,
   quotaRetryDelayMs: 5000,
 } as const;
