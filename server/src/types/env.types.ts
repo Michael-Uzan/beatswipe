@@ -8,4 +8,5 @@ export interface Env {
   mongoUrl: string;
   redisUrl: string;
   youtubeApiKey: string;
+  getsongbpmApiKey: string | null;
 }

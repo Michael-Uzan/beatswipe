@@ -16,6 +16,12 @@ export const envSchema = z
     MONGO_URL: z.string().regex(mongoUrlPattern),
     REDIS_URL: z.string().regex(redisUrlPattern),
     YOUTUBE_API_KEY: z.string().trim().min(1),
+    // Optional: without it the BPM/key source is skipped.
+    GETSONGBPM_API_KEY: z
+      .string()
+      .trim()
+      .optional()
+      .transform((value) => (value ? value : null)),
   })
   .transform((raw) => ({
     nodeEnv: raw.NODE_ENV,
@@ -23,4 +29,5 @@ export const envSchema = z
     mongoUrl: raw.MONGO_URL,
     redisUrl: raw.REDIS_URL,
     youtubeApiKey: raw.YOUTUBE_API_KEY,
+    getsongbpmApiKey: raw.GETSONGBPM_API_KEY,
   }));

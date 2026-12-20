@@ -33,6 +33,7 @@ describe('loadEnv', () => {
       mongoUrl: validSource.MONGO_URL,
       redisUrl: validSource.REDIS_URL,
       youtubeApiKey: 'test-key',
+      getsongbpmApiKey: null,
     });
   });
 
@@ -79,5 +80,14 @@ describe('loadEnv', () => {
     const error = catchEnvError({ ...validSource, PORT: 'abc', YOUTUBE_API_KEY: 'SECRET' });
 
     expect(error.message).not.toContain('SECRET');
+  });
+
+  it('tempo key is optional', () => {
+    expect(loadEnv({ ...validSource, GETSONGBPM_API_KEY: 'gsb' }).getsongbpmApiKey).toBe('gsb');
+    expect(loadEnv(validSource).getsongbpmApiKey).toBeNull();
+  });
+
+  it('blank tempo key counts as missing', () => {
+    expect(loadEnv({ ...validSource, GETSONGBPM_API_KEY: '  ' }).getsongbpmApiKey).toBeNull();
   });
 });
