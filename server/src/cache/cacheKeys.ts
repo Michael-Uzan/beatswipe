@@ -8,3 +8,11 @@ export function youtubePlaylistKey(playlistId: string): string {
 export function deezerSearchKey(query: string): string {
   return `deezer:search:${hashKey(query)}`;
 }
+
+export function wikiSearchKey(query: string): string {
+  return `wiki:${hashKey(query)}`;
+}
+
+export function rawLyricsKey(isrc: string): string {
+  return `lyrics:raw:${isrc}`;
+}

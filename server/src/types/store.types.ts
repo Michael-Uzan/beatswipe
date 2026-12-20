@@ -1,4 +1,6 @@
-import type { ImportedVideo, PlaylistSource } from '@beatswipe/shared';
+import type { ImportedVideo, PlaylistSource, ReleaseYear, VideoMatch } from '@beatswipe/shared';
+
+import type { EnrichmentPatch, TrackEnrichment } from './enrich.types';
 
 export interface TrackRecord {
   isrc: string;
@@ -10,6 +12,8 @@ export interface TrackRecord {
   durationSec: number;
   rank: number;
   matchedAt: Date;
+  enrichment?: TrackEnrichment;
+  releaseYear?: ReleaseYear;
 }
 
 export interface StoredPlaylist {
@@ -27,10 +31,13 @@ export interface PlaylistStore {
   findById: (id: string) => Promise<StoredPlaylist | null>;
   findBySource: (source: PlaylistSource, sourceId: string) => Promise<StoredPlaylist | null>;
   upsert: (playlist: NewPlaylist) => Promise<StoredPlaylist>;
+  setVideoMatch: (id: string, videoId: string, match: VideoMatch) => Promise<StoredPlaylist | null>;
 }
 
 export interface TrackStore {
   upsertMany: (tracks: TrackRecord[]) => Promise<void>;
+  findMany: (isrcs: string[]) => Promise<TrackRecord[]>;
+  saveEnrichment: (isrc: string, patch: EnrichmentPatch) => Promise<void>;
 }
 
 export interface MongoStores {
