@@ -1,0 +1,503 @@
+{
+  "date": "2026-12-20",
+  "score": {
+    "songs": 340,
+    "nonSongs": 0,
+    "unlabeled": 0,
+    "artistAccuracy": 0.956,
+    "titleAccuracy": 0.941,
+    "bothCorrect": 0.929,
+    "yearCoverage": 0.112,
+    "byRule": {
+      "topic": {
+        "count": 0,
+        "bothCorrect": 0
+      },
+      "providedTo": {
+        "count": 38,
+        "bothCorrect": 38
+      },
+      "separator": {
+        "count": 289,
+        "bothCorrect": 272
+      },
+      "quoted": {
+        "count": 4,
+        "bothCorrect": 3
+      },
+      "channelHint": {
+        "count": 9,
+        "bothCorrect": 3
+      }
+    },
+    "misses": [
+      {
+        "videoId": "6fBZBntjEOA",
+        "got": {
+          "artist": "RedOne",
+          "title": "Don't You Need Somebody [Friends of RedOne's Version]"
+        },
+        "expected": {
+          "artist": "RedOne",
+          "title": "Don't You Need Somebody"
+        }
+      },
+      {
+        "videoId": "31IUfFDgtMs",
+        "got": {
+          "artist": "I Thought I Saw Your Face Today",
+          "title": "She And Him"
+        },
+        "expected": {
+          "artist": "She & Him",
+          "title": "I Thought I Saw Your Face Today"
+        }
+      },
+      {
+        "videoId": "htk6MRjmcnQ",
+        "got": {
+          "artist": "Huntrix",
+          "title": "Golden KPop Demon Hunters"
+        },
+        "expected": {
+          "artist": "Huntrix",
+          "title": "Golden"
+        }
+      },
+      {
+        "videoId": "x1o2NuPWRCg",
+        "got": {
+          "artist": "Man I Need",
+          "title": "Olivia Dean"
+        },
+        "expected": {
+          "artist": "Olivia Dean",
+          "title": "Man I Need"
+        }
+      },
+      {
+        "videoId": "SgXSomPE_FY",
+        "got": {
+          "artist": "B.B. King",
+          "title": "The Thrill Is Gone [Crossroads 2010]"
+        },
+        "expected": {
+          "artist": "B.B. King",
+          "title": "The Thrill Is Gone"
+        }
+      },
+      {
+        "videoId": "jRMzVMe18cA",
+        "got": {
+          "artist": "Santana, John Lee Hooker and Etta James",
+          "title": "Blues Boogie Jam"
+        },
+        "expected": {
+          "artist": "Santana, John Lee Hooker, Etta James",
+          "title": "Blues Boogie Jam"
+        }
+      },
+      {
+        "videoId": "Q_L-0Ryhmic",
+        "got": {
+          "artist": "Eric Clapton",
+          "title": "Layla (acoustic)"
+        },
+        "expected": {
+          "artist": "Eric Clapton",
+          "title": "Layla"
+        }
+      },
+      {
+        "videoId": "dm1opP8x3Qo",
+        "got": {
+          "artist": "Musicvegan01",
+          "title": "Johnnie Taylor ~ Last Two Dollars"
+        },
+        "expected": {
+          "artist": "Johnnie Taylor",
+          "title": "Last Two Dollars"
+        }
+      },
+      {
+        "videoId": "dwc7ZEYfWYc",
+        "got": {
+          "artist": "John Mayall & The Bluesbreakers with Gary Moore",
+          "title": "So Many Roads"
+        },
+        "expected": {
+          "artist": "John Mayall & The Bluesbreakers",
+          "title": "So Many Roads"
+        }
+      },
+      {
+        "videoId": "vvUZhAZTdOk",
+        "got": {
+          "artist": "Craig Anthony Nicholas",
+          "title": "Smokestack Lightning Howlin Wolf"
+        },
+        "expected": {
+          "artist": "Howlin' Wolf",
+          "title": "Smokestack Lightning"
+        }
+      },
+      {
+        "videoId": "A-5O-vSHfuc",
+        "got": {
+          "artist": "strictly Oldies",
+          "title": "Ray Charles Night Time is the Right Time lyrics"
+        },
+        "expected": {
+          "artist": "Ray Charles",
+          "title": "Night Time is the Right Time"
+        }
+      },
+      {
+        "videoId": "9_Iq9CWuqMM",
+        "got": {
+          "artist": "When a Blind Man Cries",
+          "title": "Deep Purple"
+        },
+        "expected": {
+          "artist": "Deep Purple",
+          "title": "When a Blind Man Cries"
+        }
+      },
+      {
+        "videoId": "yebNIHKAC4A",
+        "got": {
+          "artist": "“Golden” Official Lyric Video",
+          "title": "KPop Demon Hunters"
+        },
+        "expected": {
+          "artist": "HUNTR/X",
+          "title": "Golden"
+        }
+      },
+      {
+        "videoId": "983bBbJx0Mk",
+        "got": {
+          "artist": "\"Soda Pop\" Official Lyric Video",
+          "title": "KPop Demon Hunters"
+        },
+        "expected": {
+          "artist": "Saja Boys",
+          "title": "Soda Pop"
+        }
+      },
+      {
+        "videoId": "QGsevnbItdU",
+        "got": {
+          "artist": "\"How It's Done\" Official Lyric Video",
+          "title": "KPop Demon Hunters"
+        },
+        "expected": {
+          "artist": "HUNTR/X",
+          "title": "How It's Done"
+        }
+      },
+      {
+        "videoId": "Q1EANY0ANmE",
+        "got": {
+          "artist": "KATSEYE (캣츠아이)",
+          "title": "Gameboy"
+        },
+        "expected": {
+          "artist": "KATSEYE",
+          "title": "Gameboy"
+        }
+      },
+      {
+        "videoId": "yY1jUs7-jDc",
+        "got": {
+          "artist": "DJ BRATT",
+          "title": "Odnogo (legendaris ultrafunk remix, Single 2025)"
+        },
+        "expected": {
+          "artist": "DJ BRATT",
+          "title": "Odnogo (legendaris ultrafunk remix)"
+        }
+      },
+      {
+        "videoId": "pUklUX8ITeo",
+        "got": {
+          "artist": "Dj Samir",
+          "title": "MONTAGEM XONADA (Brazilian Funk + Phonk) MXZI, DJ SAMIR, DJ JAVI26"
+        },
+        "expected": {
+          "artist": "MXZI, DJ SAMIR, DJ JAVI26",
+          "title": "MONTAGEM XONADA"
+        }
+      },
+      {
+        "videoId": "ScMkywEH5JM",
+        "got": {
+          "artist": "QMIIR",
+          "title": "QMIIR ~ TIKI TIKI [slowed]"
+        },
+        "expected": {
+          "artist": "QMIIR",
+          "title": "TIKI TIKI [slowed]"
+        }
+      },
+      {
+        "videoId": "uzHgK4kgZSk",
+        "got": {
+          "artist": "sma$her & MC DA$ILVA",
+          "title": "BAILA LENTO BRAZILIAN FUNK PHONK"
+        },
+        "expected": {
+          "artist": "sma$her & MC DA$ILVA",
+          "title": "BAILA LENTO"
+        }
+      },
+      {
+        "videoId": "f_JuLbcJtYo",
+        "got": {
+          "artist": "HEAVENLY JUMPSTYLE (SLOWED)",
+          "title": "CHEL x KOKUSHIBO"
+        },
+        "expected": {
+          "artist": "CHEL x KOKUSHIBO",
+          "title": "HEAVENLY JUMPSTYLE (SLOWED)"
+        }
+      },
+      {
+        "videoId": "7sGWS8IjpEY",
+        "got": {
+          "artist": "satirin",
+          "title": "MATUSHKA ULTRAFUNK (OUT ON SPOTIFY)"
+        },
+        "expected": {
+          "artist": "satirin",
+          "title": "MATUSHKA ULTRAFUNK"
+        }
+      },
+      {
+        "videoId": "neOQ8s60sHU",
+        "got": {
+          "artist": "TWISTED",
+          "title": "WORTH NOTHING from the Fast & Furious Phonk Mixtape"
+        },
+        "expected": {
+          "artist": "TWISTED",
+          "title": "WORTH NOTHING"
+        }
+      },
+      {
+        "videoId": "CgvqeLvk0l0",
+        "got": {
+          "artist": "PHONK 47",
+          "title": "ELA PEIDA FUNK (Mega Slowed)"
+        },
+        "expected": {
+          "artist": "Dj v2be",
+          "title": "ELA PEIDA FUNK (Mega Slowed)"
+        }
+      }
+    ]
+  },
+  "match": {
+    "songsOnDeezer": 334,
+    "matchAccuracy": 0.934,
+    "falseMatchRate": 0,
+    "unmatchedRate": 0.066,
+    "offCatalogMatched": 0,
+    "byVia": {
+      "strict": {
+        "count": 265,
+        "correct": 265
+      },
+      "loose": {
+        "count": 44,
+        "correct": 44
+      },
+      "swapped": {
+        "count": 3,
+        "correct": 3
+      },
+      "manual": {
+        "count": 0,
+        "correct": 0
+      }
+    },
+    "misses": [
+      {
+        "videoId": "IRvGZffXhfk",
+        "got": null,
+        "expected": {
+          "artist": "ATC",
+          "title": "All Around The World (La La La La La La La La)"
+        }
+      },
+      {
+        "videoId": "g_uoH6hJilc",
+        "got": null,
+        "expected": {
+          "artist": "Years & Years",
+          "title": "King"
+        }
+      },
+      {
+        "videoId": "6fBZBntjEOA",
+        "got": null,
+        "expected": {
+          "artist": "RedOne",
+          "title": "Don't You Need Somebody"
+        }
+      },
+      {
+        "videoId": "htk6MRjmcnQ",
+        "got": null,
+        "expected": {
+          "artist": "Huntrix",
+          "title": "Golden"
+        }
+      },
+      {
+        "videoId": "SgXSomPE_FY",
+        "got": null,
+        "expected": {
+          "artist": "B.B. King",
+          "title": "The Thrill Is Gone"
+        }
+      },
+      {
+        "videoId": "Q_L-0Ryhmic",
+        "got": null,
+        "expected": {
+          "artist": "Eric Clapton",
+          "title": "Layla"
+        }
+      },
+      {
+        "videoId": "dm1opP8x3Qo",
+        "got": null,
+        "expected": {
+          "artist": "Johnnie Taylor",
+          "title": "Last Two Dollars"
+        }
+      },
+      {
+        "videoId": "dwc7ZEYfWYc",
+        "got": null,
+        "expected": {
+          "artist": "John Mayall & The Bluesbreakers",
+          "title": "So Many Roads"
+        }
+      },
+      {
+        "videoId": "vvUZhAZTdOk",
+        "got": null,
+        "expected": {
+          "artist": "Howlin' Wolf",
+          "title": "Smokestack Lightning"
+        }
+      },
+      {
+        "videoId": "A-5O-vSHfuc",
+        "got": null,
+        "expected": {
+          "artist": "Ray Charles",
+          "title": "Night Time is the Right Time"
+        }
+      },
+      {
+        "videoId": "yebNIHKAC4A",
+        "got": null,
+        "expected": {
+          "artist": "HUNTR/X",
+          "title": "Golden"
+        }
+      },
+      {
+        "videoId": "983bBbJx0Mk",
+        "got": null,
+        "expected": {
+          "artist": "Saja Boys",
+          "title": "Soda Pop"
+        }
+      },
+      {
+        "videoId": "QGsevnbItdU",
+        "got": null,
+        "expected": {
+          "artist": "HUNTR/X",
+          "title": "How It's Done"
+        }
+      },
+      {
+        "videoId": "CgCVZdcKcqY",
+        "got": null,
+        "expected": {
+          "artist": "BLACKPINK",
+          "title": "뛰어(JUMP)"
+        }
+      },
+      {
+        "videoId": "Zp-Jhuhq0bQ",
+        "got": null,
+        "expected": {
+          "artist": "BABYMONSTER",
+          "title": "DRIP"
+        }
+      },
+      {
+        "videoId": "pUklUX8ITeo",
+        "got": null,
+        "expected": {
+          "artist": "MXZI, DJ SAMIR, DJ JAVI26",
+          "title": "MONTAGEM XONADA"
+        }
+      },
+      {
+        "videoId": "uzHgK4kgZSk",
+        "got": null,
+        "expected": {
+          "artist": "sma$her & MC DA$ILVA",
+          "title": "BAILA LENTO"
+        }
+      },
+      {
+        "videoId": "f_JuLbcJtYo",
+        "got": null,
+        "expected": {
+          "artist": "CHEL x KOKUSHIBO",
+          "title": "HEAVENLY JUMPSTYLE (SLOWED)"
+        }
+      },
+      {
+        "videoId": "7sGWS8IjpEY",
+        "got": null,
+        "expected": {
+          "artist": "satirin",
+          "title": "MATUSHKA ULTRAFUNK"
+        }
+      },
+      {
+        "videoId": "QXyMQMECo2E",
+        "got": null,
+        "expected": {
+          "artist": "Incredibox Sprunki",
+          "title": "LOUDER"
+        }
+      },
+      {
+        "videoId": "neOQ8s60sHU",
+        "got": null,
+        "expected": {
+          "artist": "TWISTED",
+          "title": "WORTH NOTHING"
+        }
+      },
+      {
+        "videoId": "CgvqeLvk0l0",
+        "got": null,
+        "expected": {
+          "artist": "Dj v2be",
+          "title": "ELA PEIDA FUNK (Mega Slowed)"
+        }
+      }
+    ]
+  }
+}

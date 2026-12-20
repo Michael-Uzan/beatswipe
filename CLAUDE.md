@@ -17,11 +17,11 @@ shared/src/     schemas/ types/ consts/ — used by server and (later) frontend
 server/src/
   app/          express app, startup, error middleware
   routes/       *.routes.ts
-  sources/      one folder per external API: http/ (fetchJson), youtube/
-  import/       playlist url + deterministic title parsing, importPlaylist
+  sources/      one folder per external API: http/ (fetchJson, throttle), youtube/, deezer/ (+ cache decorators)
+  import/       playlist url, title parsing, Deezer matcher, importPlaylist, manualMatch
   enrich/ prescan/ templates/ agent/ verify/ pool/ quiz/   (later phases)
-  cache/        redis wrapper + key builders
-  db/           mongo collections + indexes
+  cache/        redis key-value store, readThrough, key builders
+  db/           mongo stores (tracks, playlists) behind interfaces + fakes, indexes
   config/       *.config.ts — tuning (timeouts, ratios, TTLs)
   consts/       *.consts.ts — fixed value sets
   types/        *.types.ts
@@ -44,6 +44,7 @@ pnpm knip                  unused files, exports, deps
 pnpm format                Prettier write (format:check in CI)
 pnpm eval:free             offline import eval vs baseline (-- --save writes results)
 pnpm --filter server eval:record -- <url>   record a playlist (Michael, needs the key)
+pnpm --filter server eval:record-deezer      record Deezer searches the eval needs (public, no key)
 ```
 
 ## Rules

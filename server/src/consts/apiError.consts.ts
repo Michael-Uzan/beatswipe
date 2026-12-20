@@ -5,5 +5,8 @@ export const API_ERROR_MESSAGE = {
   validation: 'Request body is invalid',
   invalidPlaylistUrl: 'Paste a public YouTube or YouTube Music playlist link',
   playlistNotFound: 'Playlist not found or not public',
-  upstream: 'YouTube is not answering right now, try again',
+  youtubeUpstream: 'YouTube is not answering right now, try again',
+  deezerUpstream: 'Deezer is not answering right now, try again',
+  videoNotFound: 'That video is not in this playlist',
+  noMatch: 'No Deezer track found for that artist and title',
 } as const;

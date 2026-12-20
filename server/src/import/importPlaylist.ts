@@ -1,21 +1,23 @@
 import {
-  API_ERROR_CODE,
   type ImportedVideo,
   type ImportPlaylistResponse,
+  MATCH_STATUS,
+  MATCH_VIA,
   PLAYLIST_SOURCE,
+  type VideoMatch,
 } from '@beatswipe/shared';
 
-import { AppError } from '../app/AppError';
-import { API_ERROR_MESSAGE } from '../consts/apiError.consts';
-import { HTTP_STATUS } from '../consts/http.consts';
-import { YOUTUBE_ERROR_KIND } from '../consts/youtube.consts';
-import { YoutubeError } from '../sources/youtube/YoutubeError';
-import type { ImportDeps } from '../types/import.types';
+import type { ImportDeps, ParsedVideo } from '../types/import.types';
+import type { StoredPlaylist } from '../types/store.types';
 import type { PlaylistVideo, PlaylistVideos } from '../types/youtube.types';
+import { deezerDownError, invalidUrlError, youtubeToAppError } from './importErrors';
+import { matchVideos } from './matchVideos';
 import { parsePlaylistUrl } from './parsePlaylistUrl';
 import { parseVideoTitle } from './parseVideoTitle';
+import { summarizeMatches } from './summarizeMatches';
+import { toTrackRecord } from './toTrackRecord';
 
-function toImportedVideo(video: PlaylistVideo): ImportedVideo {
+function toParsedVideo(video: PlaylistVideo): ParsedVideo {
   const parsed = parseVideoTitle(video);
 
   return {
@@ -28,22 +30,41 @@ function toImportedVideo(video: PlaylistVideo): ImportedVideo {
   };
 }
 
-function toAppError(error: unknown): unknown {
-  if (!(error instanceof YoutubeError)) {
-    return error;
-  }
-  if (error.kind === YOUTUBE_ERROR_KIND.playlistNotFound) {
-    return new AppError(
-      API_ERROR_CODE.playlistNotFound,
-      HTTP_STATUS.notFound,
-      API_ERROR_MESSAGE.playlistNotFound,
-    );
-  }
+// Manual fixes outlive re-imports: those videos are never searched again.
+function keptManualMatches(existing: StoredPlaylist | null): Map<string, VideoMatch> {
+  const manual = (existing?.videos ?? []).filter((video) => video.match.via === MATCH_VIA.manual);
 
-  return new AppError(API_ERROR_CODE.upstream, HTTP_STATUS.badGateway, API_ERROR_MESSAGE.upstream, {
-    cause: error,
-    logDetail: error.message,
-  });
+  return new Map(manual.map((video) => [video.videoId, video.match]));
+}
+
+function everySearchFailed(videos: ImportedVideo[], kept: Map<string, VideoMatch>): boolean {
+  const searched = videos.filter((video) => !kept.has(video.videoId));
+
+  return (
+    searched.length > 0 &&
+    searched.every((video) => video.match.status === MATCH_STATUS.lookupFailed)
+  );
+}
+
+export function toImportResponse(playlist: StoredPlaylist): ImportPlaylistResponse {
+  const response = {
+    playlistId: playlist.id,
+    source: playlist.source,
+    sourceId: playlist.sourceId,
+    videos: playlist.videos,
+    unavailable: playlist.unavailable,
+    summary: summarizeMatches(playlist.videos),
+  };
+
+  return response;
+}
+
+async function fetchPlaylist(deps: ImportDeps, playlistId: string): Promise<PlaylistVideos> {
+  try {
+    return await deps.youtube.getPlaylistVideos(playlistId);
+  } catch (error) {
+    throw youtubeToAppError(error);
+  }
 }
 
 export async function importPlaylist(
@@ -52,24 +73,25 @@ export async function importPlaylist(
 ): Promise<ImportPlaylistResponse> {
   const playlistId = parsePlaylistUrl(url);
   if (!playlistId) {
-    throw new AppError(
-      API_ERROR_CODE.validation,
-      HTTP_STATUS.badRequest,
-      API_ERROR_MESSAGE.invalidPlaylistUrl,
-    );
+    throw invalidUrlError();
   }
-  let fetched: PlaylistVideos;
-  try {
-    fetched = await deps.youtube.getPlaylistVideos(playlistId);
-  } catch (error) {
-    throw toAppError(error);
+  const fetched = await fetchPlaylist(deps, playlistId);
+  const existing = await deps.playlists.findBySource(PLAYLIST_SOURCE.youtube, playlistId);
+  const kept = keptManualMatches(existing);
+  const parsed = fetched.videos.map(toParsedVideo);
+  const { videos, tracks } = await matchVideos(parsed, deps.deezer, kept);
+  if (everySearchFailed(videos, kept)) {
+    throw deezerDownError(`every Deezer lookup failed (${videos.length} videos)`);
   }
-  const videos = fetched.videos.map(toImportedVideo);
-
-  return {
+  const now = deps.now();
+  await deps.tracks.upsertMany(tracks.map((track) => toTrackRecord(track, now)));
+  const stored = await deps.playlists.upsert({
     source: PLAYLIST_SOURCE.youtube,
     sourceId: playlistId,
+    importedAt: now,
     videos,
     unavailable: fetched.unavailableIds,
-  };
+  });
+
+  return toImportResponse(stored);
 }

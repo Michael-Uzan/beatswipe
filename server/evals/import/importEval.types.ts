@@ -1,4 +1,4 @@
-import type { ImportedVideo, ParseRule } from '@beatswipe/shared';
+import type { ImportedVideo, MatchedTrack, MatchVia, ParseRule } from '@beatswipe/shared';
 
 // Raw YouTube response bodies only: no urls, no api key.
 export interface Recording {
@@ -15,6 +15,10 @@ export interface Label {
   releaseYear: number | null;
   isSong: boolean;
   note?: string;
+  // Default true. false = the song is not on Deezer, so any match is a false match.
+  onDeezer?: boolean;
+  // Only where comparing names would grade the match wrongly.
+  acceptIsrcs?: string[];
 }
 
 export interface ArtistTitlePair {
@@ -45,8 +49,27 @@ export interface ImportScore {
   misses: Miss[];
 }
 
+export interface MatchMiss {
+  videoId: string;
+  got: MatchedTrack | null;
+  expected: ArtistTitlePair;
+}
+
+export interface MatchScore {
+  songsOnDeezer: number;
+  matchAccuracy: number;
+  falseMatchRate: number;
+  unmatchedRate: number;
+  offCatalogMatched: number;
+  byVia: Record<MatchVia, { count: number; correct: number }>;
+  misses: MatchMiss[];
+}
+
 export interface ImportBaseline {
   bothCorrect: number;
+  // matchAccuracy is a floor, falseMatchRate a ceiling.
+  matchAccuracy?: number;
+  falseMatchRate?: number;
 }
 
 export interface Verdict {

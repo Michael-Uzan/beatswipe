@@ -22,3 +22,18 @@ export const videosResponseSchema = z.object({
 export const youtubeErrorBodySchema = z.object({
   error: z.object({ errors: z.array(z.object({ reason: z.string() })).default([]) }),
 });
+
+// The cached shape of getPlaylistVideos (what withYoutubeCache stores).
+export const playlistVideosSchema = z.object({
+  videos: z.array(
+    z.object({
+      position: z.number().int().min(1),
+      videoId: z.string().min(1),
+      title: z.string(),
+      channelTitle: z.string(),
+      description: z.string(),
+      durationSec: z.number().int().min(0),
+    }),
+  ),
+  unavailableIds: z.array(z.string()),
+});

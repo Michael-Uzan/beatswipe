@@ -39,7 +39,9 @@
     "artist": "Goo Goo Dolls",
     "title": "Iris",
     "releaseYear": null,
-    "isSong": true
+    "isSong": true,
+    "acceptIsrcs": ["USWB12600244"],
+    "note": "Deezer credits The Goo Goo Dolls"
   },
   {
     "videoId": "YlUKcNNmywk",
@@ -568,7 +570,9 @@
     "artist": "Sienna Spiro",
     "title": "Great Expectations",
     "releaseYear": null,
-    "isSong": true
+    "isSong": true,
+    "acceptIsrcs": ["USUG12603505"],
+    "note": "Deezer title is Great Expectation"
   },
   {
     "videoId": "WafvNKk7Tco",
@@ -765,7 +769,9 @@
     "artist": "Sum 41",
     "title": "Fatlip",
     "releaseYear": null,
-    "isSong": true
+    "isSong": true,
+    "acceptIsrcs": ["USIR20110124"],
+    "note": "Deezer spells it Fat Lip"
   },
   {
     "videoId": "fV4DiAyExN0",
@@ -1687,7 +1693,9 @@
     "artist": "Lorde",
     "title": "What Was That",
     "releaseYear": null,
-    "isSong": true
+    "isSong": true,
+    "onDeezer": false,
+    "note": "only covers and karaoke on Deezer"
   },
   {
     "videoId": "0Wqr_pa4UlU",
@@ -1724,5 +1732,754 @@
     "title": "The Fate of Ophelia",
     "releaseYear": null,
     "isSong": true
+  },
+  {
+    "videoId": "4zAThXFOy2c",
+    "artist": "Chris Stapleton",
+    "title": "Tennessee Whiskey",
+    "releaseYear": null,
+    "isSong": true
+  },
+  {
+    "videoId": "71Gt46aX9Z4",
+    "artist": "Gary B.B. Coleman",
+    "title": "The Sky is Crying",
+    "releaseYear": null,
+    "isSong": true,
+    "onDeezer": false,
+    "note": "Deezer has only other Gary B.B. Coleman tracks"
+  },
+  {
+    "videoId": "SgXSomPE_FY",
+    "artist": "B.B. King",
+    "title": "The Thrill Is Gone",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "live at Crossroads 2010"
+  },
+  {
+    "videoId": "ioOzsi9aHQQ",
+    "artist": "Daniel Castro",
+    "title": "I'll Play The Blues For You",
+    "releaseYear": null,
+    "isSong": true
+  },
+  {
+    "videoId": "ELKbtFljucQ",
+    "artist": "Paolo Nutini",
+    "title": "Iron Sky",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "Abbey Road live session"
+  },
+  {
+    "videoId": "3TrSMaOZm3Y",
+    "artist": "Annie Lennox",
+    "title": "I Put A Spell On You",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "\"(Live)\" is a version tag"
+  },
+  {
+    "videoId": "nqgUG_JVzCs",
+    "artist": "George Thorogood & The Destroyers",
+    "title": "Bad To The Bone",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "Topic upload, bare title"
+  },
+  {
+    "videoId": "V6hQ9HSKlIE",
+    "artist": "Tracy Chapman",
+    "title": "Give Me One Reason",
+    "releaseYear": null,
+    "isSong": true
+  },
+  {
+    "videoId": "_iGOWk-r614",
+    "artist": "John Mayer",
+    "title": "Gravity",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "Topic upload, bare title"
+  },
+  {
+    "videoId": "UprwkbzUX6g",
+    "artist": "Eric Clapton",
+    "title": "Wonderful Tonight",
+    "releaseYear": null,
+    "isSong": true
+  },
+  {
+    "videoId": "jRMzVMe18cA",
+    "artist": "Santana, John Lee Hooker, Etta James",
+    "title": "Blues Boogie Jam",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "live jam, three-way credit; live jam, not on Deezer",
+    "onDeezer": false
+  },
+  {
+    "videoId": "zVOuRQPPdoo",
+    "artist": "Eric Clapton",
+    "title": "Cocaine",
+    "releaseYear": null,
+    "isSong": true
+  },
+  {
+    "videoId": "P62uduvbUfc",
+    "artist": "Foy Vance",
+    "title": "Make It Rain",
+    "releaseYear": null,
+    "isSong": true
+  },
+  {
+    "videoId": "Q_L-0Ryhmic",
+    "artist": "Eric Clapton",
+    "title": "Layla",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "\"(acoustic)\" is a version tag"
+  },
+  {
+    "videoId": "Rj_NUS9hwxA",
+    "artist": "Stevie Ray Vaughan & Double Trouble",
+    "title": "Little Wing",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "Topic channel drops \"& Double Trouble\", Provided-to line has it"
+  },
+  {
+    "videoId": "ousaiByU1ko",
+    "artist": "Blues Traveler",
+    "title": "Run-Around",
+    "releaseYear": null,
+    "isSong": true
+  },
+  {
+    "videoId": "2l4alp0De8Y",
+    "artist": "Heartless Bastards",
+    "title": "Only For You",
+    "releaseYear": null,
+    "isSong": true
+  },
+  {
+    "videoId": "bSfqNEvykv0",
+    "artist": "Muddy Waters",
+    "title": "Mannish Boy",
+    "releaseYear": null,
+    "isSong": true
+  },
+  {
+    "videoId": "kpC69qIe02E",
+    "artist": "B.B. King",
+    "title": "The Thrill Is Gone",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "Topic upload, bare title"
+  },
+  {
+    "videoId": "L9C9WiBBeRk",
+    "artist": "MIRA",
+    "title": "Love Again",
+    "releaseYear": null,
+    "isSong": true
+  },
+  {
+    "videoId": "z3Or7huOK7o",
+    "artist": "Muddy Waters & The Rolling Stones",
+    "title": "Baby Please Don't Go",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "live, trailing venue after second dash"
+  },
+  {
+    "videoId": "dm1opP8x3Qo",
+    "artist": "Johnnie Taylor",
+    "title": "Last Two Dollars",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "tilde as separator"
+  },
+  {
+    "videoId": "DuDhiHSksaA",
+    "artist": "Beth Hart",
+    "title": "Caught Out In The Rain",
+    "releaseYear": null,
+    "isSong": true
+  },
+  {
+    "videoId": "nin-fiNz50M",
+    "artist": "Alabama Shakes",
+    "title": "Don't Wanna Fight",
+    "releaseYear": null,
+    "isSong": true,
+    "onDeezer": false,
+    "note": "artist not on Deezer, only a ringtone tribute"
+  },
+  {
+    "videoId": "qRKNw477onU",
+    "artist": "Canned Heat",
+    "title": "On The Road Again",
+    "releaseYear": null,
+    "isSong": true
+  },
+  {
+    "videoId": "dwc7ZEYfWYc",
+    "artist": "John Mayall & The Bluesbreakers",
+    "title": "So Many Roads",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "\"with Gary Moore\" is a guest credit"
+  },
+  {
+    "videoId": "Jcb-h8z1uQo",
+    "artist": "Canned Heat",
+    "title": "On The Road Again",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "all caps"
+  },
+  {
+    "videoId": "Chk4tCMRBxk",
+    "artist": "Stevie Ray Vaughan & Double Trouble",
+    "title": "Pride and Joy",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "Topic channel drops \"& Double Trouble\""
+  },
+  {
+    "videoId": "hrwRAjCr_lA",
+    "artist": "Cam Cole",
+    "title": "New Age Blues",
+    "releaseYear": null,
+    "isSong": true
+  },
+  {
+    "videoId": "mkCaf6tuhGM",
+    "artist": "MIRA",
+    "title": "Ring, Ring",
+    "releaseYear": null,
+    "isSong": true
+  },
+  {
+    "videoId": "pQUpU8TMLZk",
+    "artist": "The Allman Brothers Band",
+    "title": "Soulshine",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "Topic upload, bare title"
+  },
+  {
+    "videoId": "iErNRBTPbEc",
+    "artist": "Jack White",
+    "title": "Love Interruption",
+    "releaseYear": null,
+    "isSong": true
+  },
+  {
+    "videoId": "N-KluFB9A8M",
+    "artist": "Sam Myers",
+    "title": "I Got The Blues",
+    "releaseYear": null,
+    "isSong": true
+  },
+  {
+    "videoId": "bb1SrngIufQ",
+    "artist": "Blues Delight",
+    "title": "If I Had Money",
+    "releaseYear": null,
+    "isSong": true,
+    "onDeezer": false,
+    "note": "Blues Delight on Deezer, not this song"
+  },
+  {
+    "videoId": "QAXQy123voE",
+    "artist": "Buddy Guy",
+    "title": "What Kind Of Woman Is This?",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "Topic upload, bare title"
+  },
+  {
+    "videoId": "bn5TNqjuHiU",
+    "artist": "Janis Joplin",
+    "title": "Summertime",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "quoted title, no dash"
+  },
+  {
+    "videoId": "gUm_VC3vBt4",
+    "artist": "Big Daddy Wilson",
+    "title": "Walk A Mile In My Shoes",
+    "releaseYear": null,
+    "isSong": true
+  },
+  {
+    "videoId": "_9IIDE_45Pc",
+    "artist": "Muddy Waters",
+    "title": "Mannish Boy",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "Topic upload, bare title"
+  },
+  {
+    "videoId": "vvUZhAZTdOk",
+    "artist": "Howlin' Wolf",
+    "title": "Smokestack Lightning",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "no separator, title first"
+  },
+  {
+    "videoId": "iXYroDymuMk",
+    "artist": "MIRA",
+    "title": "Ladida",
+    "releaseYear": null,
+    "isSong": true
+  },
+  {
+    "videoId": "zq7hltwb_yc",
+    "artist": "Blues Delight",
+    "title": "Slightly Hung Over",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "Topic upload, bare title"
+  },
+  {
+    "videoId": "rB6OlJqV1rQ",
+    "artist": "Alvin Lee",
+    "title": "The Bluest Blues",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "en dash separator"
+  },
+  {
+    "videoId": "A-5O-vSHfuc",
+    "artist": "Ray Charles",
+    "title": "Night Time is the Right Time",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "no separator, \"lyrics\" is noise"
+  },
+  {
+    "videoId": "-aRnzKDiIS0",
+    "artist": "Hubert Sumlin",
+    "title": "Sometimes I'm Right",
+    "releaseYear": null,
+    "isSong": true
+  },
+  {
+    "videoId": "WcF8Aos4XDA",
+    "artist": "Bobby \"Blue\" Bland",
+    "title": "Ain't No Love In The Heart Of The City",
+    "releaseYear": null,
+    "isSong": true
+  },
+  {
+    "videoId": "9_Iq9CWuqMM",
+    "artist": "Deep Purple",
+    "title": "When a Blind Man Cries",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "Title - Artist"
+  },
+  {
+    "videoId": "MCZbjClHc18",
+    "artist": "Luther Allison",
+    "title": "It's Been A Long Time",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "Topic upload, bare title"
+  },
+  {
+    "videoId": "HTDjD_UdJYs",
+    "artist": "Howlin' Wolf",
+    "title": "Smokestack Lightning",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "quoted title, no dash; Deezer title is Smokestack Lightnin'",
+    "acceptIsrcs": ["USMC15646854"]
+  },
+  {
+    "videoId": "g9YKRrnBt4A",
+    "artist": "The Teskey Brothers",
+    "title": "Crying Shame",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "\"Sofar NYC\" is the session; artist not on Deezer",
+    "onDeezer": false
+  },
+  {
+    "videoId": "foE1mO2yM04",
+    "artist": "Mike Posner",
+    "title": "I Took A Pill In Ibiza (Seeb Remix)",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "remix kept in title"
+  },
+  {
+    "videoId": "60ItHLz5WEA",
+    "artist": "Alan Walker",
+    "title": "Faded",
+    "releaseYear": null,
+    "isSong": true
+  },
+  {
+    "videoId": "5dWeeUIZFgA",
+    "artist": "Khaled",
+    "title": "C'Est La Vie",
+    "releaseYear": null,
+    "isSong": true
+  },
+  {
+    "videoId": "9I9Ar6upx34",
+    "artist": "will.i.am",
+    "title": "This Is Love",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "\"ft. Eva Simons\" is a featured credit"
+  },
+  {
+    "videoId": "YqeW9_5kURI",
+    "artist": "Major Lazer & DJ Snake",
+    "title": "Lean On",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "\"(feat. MØ)\" is a featured credit"
+  },
+  {
+    "videoId": "kOkQ4T5WO9E",
+    "artist": "Calvin Harris, Rihanna",
+    "title": "This Is What You Came For",
+    "releaseYear": null,
+    "isSong": true
+  },
+  {
+    "videoId": "qj5zT4t7S6c",
+    "artist": "Sigala",
+    "title": "Sweet Lovin'",
+    "releaseYear": null,
+    "isSong": true
+  },
+  {
+    "videoId": "5jlI4uzZGjU",
+    "artist": "Pitbull",
+    "title": "Feel This Moment",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "\"ft. Christina Aguilera\" after the version tag"
+  },
+  {
+    "videoId": "GTyN-DB_v5M",
+    "artist": "Zara Larsson, MNEK",
+    "title": "Never Forget You",
+    "releaseYear": null,
+    "isSong": true
+  },
+  {
+    "videoId": "PVzljDmoPVs",
+    "artist": "David Guetta",
+    "title": "She Wolf (Falling To Pieces)",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "\"ft. Sia\" is a featured credit; bracket is part of the title"
+  },
+  {
+    "videoId": "bvC_0foemLY",
+    "artist": "Robin Schulz",
+    "title": "Sugar",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "\"(feat. Francesco Yates)\" is a featured credit"
+  },
+  {
+    "videoId": "mOKqNxN4jWM",
+    "artist": "DJ Snake",
+    "title": "Middle",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "\"ft. Bipolar Sunshine\" sits in the artist half"
+  },
+  {
+    "videoId": "5dbEhBKGOtY",
+    "artist": "David Guetta",
+    "title": "Play Hard",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "\"ft. Ne-Yo, Akon\" is a featured credit"
+  },
+  {
+    "videoId": "EgqUJOudrcM",
+    "artist": "Calvin Harris & Disciples",
+    "title": "How Deep Is Your Love",
+    "releaseYear": null,
+    "isSong": true
+  },
+  {
+    "videoId": "gCYcHz2k5x0",
+    "artist": "Martin Garrix",
+    "title": "Animals",
+    "releaseYear": null,
+    "isSong": true
+  },
+  {
+    "videoId": "SmM0653YvXU",
+    "artist": "Pitbull",
+    "title": "Rain Over Me",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "\"ft. Marc Anthony\" is a featured credit"
+  },
+  {
+    "videoId": "qqjVwAg5fK4",
+    "artist": "David Guetta",
+    "title": "Bang My Head",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "\"feat Sia & Fetty Wap\" after the version tag"
+  },
+  {
+    "videoId": "KDxJlW6cxRk",
+    "artist": "Duke Dumont",
+    "title": "Ocean Drive",
+    "releaseYear": null,
+    "isSong": true
+  },
+  {
+    "videoId": "xUVz4nRmxn4",
+    "artist": "Galantis",
+    "title": "No Money",
+    "releaseYear": null,
+    "isSong": true
+  },
+  {
+    "videoId": "9Sc-ir2UwGU",
+    "artist": "Kygo",
+    "title": "Firestone",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "\"ft. Conrad Sewell\" is a featured credit"
+  },
+  {
+    "videoId": "uo35R9zQsAI",
+    "artist": "Flo Rida",
+    "title": "My House",
+    "releaseYear": null,
+    "isSong": true
+  },
+  {
+    "videoId": "8sPj0Ic8KQ8",
+    "artist": "R.I.O.",
+    "title": "Party Shaker",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "\"feat. Nicco\" sits in the artist half"
+  },
+  {
+    "videoId": "2i2khp_npdE",
+    "artist": "Alan Walker",
+    "title": "Sing Me To Sleep",
+    "releaseYear": null,
+    "isSong": true
+  },
+  {
+    "videoId": "1y6smkh6c-0",
+    "artist": "Swedish House Mafia",
+    "title": "Don't You Worry Child",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "\"ft. John Martin\" is a featured credit"
+  },
+  {
+    "videoId": "WUG2guLUtuo",
+    "artist": "Kygo",
+    "title": "Stay",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "\"ft. Maty Noyes\" is a featured credit"
+  },
+  {
+    "videoId": "JRfuAukYTKg",
+    "artist": "David Guetta",
+    "title": "Titanium",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "\"ft. Sia\" is a featured credit"
+  },
+  {
+    "videoId": "ilw-qmqZ5zY",
+    "artist": "Lost Frequencies",
+    "title": "Reality",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "\"feat. Janieck Devy\" sits in the artist half"
+  },
+  {
+    "videoId": "VjHMDlAPMUw",
+    "artist": "Lost Frequencies",
+    "title": "Are You With Me",
+    "releaseYear": null,
+    "isSong": true
+  },
+  {
+    "videoId": "cHHLHGNpCSA",
+    "artist": "Avicii",
+    "title": "Waiting For Love",
+    "releaseYear": null,
+    "isSong": true
+  },
+  {
+    "videoId": "Bznxx12Ptl0",
+    "artist": "AronChupa, Little Sis Nora",
+    "title": "I'm an Albatraoz",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "pipe before the version tag"
+  },
+  {
+    "videoId": "BgfcToAjfdc",
+    "artist": "Kygo",
+    "title": "Stole The Show",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "\"feat. Parson James\" is a featured credit"
+  },
+  {
+    "videoId": "FGBhQbmPwH8",
+    "artist": "Daft Punk",
+    "title": "One More Time",
+    "releaseYear": null,
+    "isSong": true
+  },
+  {
+    "videoId": "GjnadPBMJGs",
+    "artist": "Jonas Blue",
+    "title": "Fast Car",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "\"ft. Dakota\" sits in the artist half"
+  },
+  {
+    "videoId": "KRAMNWzfjcg",
+    "artist": "Asaf Avidan & The Mojos",
+    "title": "One Day / Reckoning Song",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "uploader is Wankelmut (remixer channel); slash is part of the title"
+  },
+  {
+    "videoId": "5j1RCys4R0g",
+    "artist": "Felix Jaehn",
+    "title": "Ain't Nobody (Loves Me Better)",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "lowercase uploader spelling; bracket is part of the title"
+  },
+  {
+    "videoId": "dGghkjpNCQ8",
+    "artist": "Calvin Harris",
+    "title": "Feel So Close",
+    "releaseYear": null,
+    "isSong": true
+  },
+  {
+    "videoId": "g_uoH6hJilc",
+    "artist": "Years & Years",
+    "title": "King",
+    "releaseYear": null,
+    "isSong": true
+  },
+  {
+    "videoId": "6Cp6mKbRTQY",
+    "artist": "Avicii",
+    "title": "Hey Brother",
+    "releaseYear": null,
+    "isSong": true
+  },
+  {
+    "videoId": "p4kVWCSzfK4",
+    "artist": "David Guetta",
+    "title": "Where Them Girls At",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "\"ft. Nicki Minaj, Flo Rida\" is a featured credit"
+  },
+  {
+    "videoId": "o0citpYDaVg",
+    "artist": "The Chainsmokers",
+    "title": "Don't Let Me Down",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "\"(Lyric)\" is a version tag, \"ft. Daya\" featured"
+  },
+  {
+    "videoId": "aUWYDaVp92I",
+    "artist": "Kygo",
+    "title": "Stay",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "second upload, label channel"
+  },
+  {
+    "videoId": "ZlARJAmytnk",
+    "artist": "Zara Larsson & MNEK",
+    "title": "Never Forget You",
+    "releaseYear": null,
+    "isSong": true
+  },
+  {
+    "videoId": "2_wpOmM1d8w",
+    "artist": "Benny Benassi & Chris Brown",
+    "title": "Paradise",
+    "releaseYear": null,
+    "isSong": true
+  },
+  {
+    "videoId": "CFF0mV24WCY",
+    "artist": "Tiësto",
+    "title": "Red Lights",
+    "releaseYear": null,
+    "isSong": true
+  },
+  {
+    "videoId": "Zi9To04PO78",
+    "artist": "The Script",
+    "title": "Hall of Fame",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "\"(Vevo Presents: Live ...)\" is a version tag"
+  },
+  {
+    "videoId": "jWl6-EohX5E",
+    "artist": "OneRepublic",
+    "title": "Secrets",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "\"(Vevo Presents: Live ...)\" is a version tag"
+  },
+  {
+    "videoId": "DK_0jXPuIr0",
+    "artist": "Justin Bieber",
+    "title": "What Do You Mean?",
+    "releaseYear": null,
+    "isSong": true
+  },
+  {
+    "videoId": "6fBZBntjEOA",
+    "artist": "RedOne",
+    "title": "Don't You Need Somebody",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "\"[Friends of RedOne's Version]\" is a version tag"
+  },
+  {
+    "videoId": "J91uMhwU7jM",
+    "artist": "DJ Antoine",
+    "title": "Holiday",
+    "releaseYear": null,
+    "isSong": true,
+    "note": "\"feat. Akon\" sits in the artist half"
   }
 ]

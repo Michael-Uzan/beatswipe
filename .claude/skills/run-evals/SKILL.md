@@ -8,10 +8,25 @@ description: Use to run the eval suites in server/evals/ — after any prompt, t
 Suites live in `server/evals/`. Today only the free import suite exists; the paid ones arrive in phases 5–6.
 
 **Import (free, offline):** `pnpm eval:free` replays recorded playlists (`server/evals/datasets/import/recordings/`)
-through the real YouTube client + title parser and scores them against `labels.json`. Fails if `bothCorrect` drops
-below `server/evals/baselines/import.json`. `pnpm eval:free -- --save` also writes `server/evals/results/<date>-import.json`.
-New playlists: Michael runs `pnpm --filter server eval:record -- <url>` (needs his key), then label the new videos
-by hand from the raw title/channel/description — never copy the parser's output into labels.
+through the real import pipeline: YouTube client, title parser and Deezer matcher. Deezer answers are replayed from
+`server/evals/datasets/import/deezer-searches.json`. Two scores against `labels.json`:
+
+- parse: `bothCorrect` (artist and title right)
+- match: `matchAccuracy` (right Deezer track, or correctly unmatched) and `falseMatchRate` (wrong track picked)
+
+It fails if `bothCorrect` or `matchAccuracy` drops, or `falseMatchRate` rises, against
+`server/evals/baselines/import.json`. `pnpm eval:free -- --save` also writes `server/evals/results/<date>-import.json`.
+
+New playlists:
+
+1. Michael runs `pnpm --filter server eval:record -- '<url>'` (needs his key; quote the URL in zsh).
+2. Label the new videos by hand from the raw title/channel/description. Never copy the parser's output into labels.
+3. `pnpm --filter server eval:record-deezer` records the Deezer searches the new videos need (public API, no key).
+4. Check misses on Deezer with `curl`: `onDeezer: false` when the song isn't there, `acceptIsrcs` only when a
+   right match has a differently spelled name.
+
+Tune the matcher on the phase-1 playlists only. The two held-out playlists (`PLjzeyhEA84sQKuXp…`,
+`PL7wr9BYcCCyNb0Ihq…`) are for checking. A wrong match is worse than no match, so false-match rate comes first.
 
 ## 1. List
 
