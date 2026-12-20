@@ -1,3 +1,5 @@
 {
-  "bothCorrect": 0.938
+  "bothCorrect": 0.929,
+  "matchAccuracy": 0.934,
+  "falseMatchRate": 0
 }

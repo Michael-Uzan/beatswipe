@@ -15,6 +15,7 @@ function row(videoId: string, artist: string, title: string, rule: ImportedVideo
     title,
     releaseYear: null,
     rule,
+    match: { status: 'unmatched', via: null, score: null, track: null },
   };
 
   return video;
