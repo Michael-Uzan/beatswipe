@@ -17,9 +17,11 @@ shared/src/     schemas/ types/ consts/ — used by server and (later) frontend
 server/src/
   app/          express app, startup, error middleware
   routes/       *.routes.ts
-  sources/      one folder per external API: http/ (fetchJson, throttle), youtube/, deezer/ (+ cache decorators)
+  sources/      one folder per external API: http/ (fetchJson, throttle), youtube/, deezer/, musicbrainz/,
+                getsongbpm/, wikipedia/, lrclib/ (+ cache decorators)
   import/       playlist url, title parsing, Deezer matcher, importPlaylist, manualMatch
-  enrich/ prescan/ templates/ agent/ verify/ pool/ quiz/   (later phases)
+  enrich/       enrichTrack (per-source runners, Mongo as cache), quiz-track pick, wiki pick, chorus, year
+  prescan/ templates/ agent/ verify/ pool/ quiz/   (later phases)
   cache/        redis key-value store, readThrough, key builders
   db/           mongo stores (tracks, playlists) behind interfaces + fakes, indexes
   config/       *.config.ts — tuning (timeouts, ratios, TTLs)
@@ -27,7 +29,7 @@ server/src/
   types/        *.types.ts
   schemas/      *.schemas.ts — zod
   utils/        *.utils.ts — pure functions only
-server/evals/   import/ runners, datasets/ (recordings + labels), baselines/, results/
+server/evals/   import/ + enrich/ runners, datasets/ (recordings + labels), baselines/, results/
 docs/superpowers/  specs and plans
 ```
 
@@ -45,6 +47,7 @@ pnpm format                Prettier write (format:check in CI)
 pnpm eval:free             offline import eval vs baseline (-- --save writes results)
 pnpm --filter server eval:record -- <url>   record a playlist (Michael, needs the key)
 pnpm --filter server eval:record-deezer      record Deezer searches the eval needs (public, no key)
+pnpm --filter server eval:enrich             enrichment coverage, live sources, ~15 min, not in CI
 ```
 
 ## Rules

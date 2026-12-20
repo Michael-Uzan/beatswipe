@@ -6,4 +6,5 @@
 - Claude never reads, prints or edits `.env` — Michael creates it from `.env.example`.
 - Error messages and logs never include credentials: URLs go through `redactUrl`, env errors name the variable,
   never the value.
-- MusicBrainz gets a generic app User-Agent with no personal info.
+- Outbound User-Agent is the app name plus the public repo url (MusicBrainz and Wikimedia ask for a contact
+  url). No email, no other personal info.
