@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { AppError } from '../app/AppError';
 import { FakeYoutubeClient, fakePlaylistVideo } from '../sources/youtube/FakeYoutubeClient';
+import { fakeImportDeps } from './fakeImportDeps';
 import { YoutubeError } from '../sources/youtube/YoutubeError';
 import { importPlaylist } from './importPlaylist';
 
@@ -22,10 +23,11 @@ describe('importPlaylist', () => {
       videos: [fakePlaylistVideo({ position: 2 })],
       unavailableIds: ['gone'],
     });
-    const result = await importPlaylist(url, { youtube });
+    const result = await importPlaylist(url, fakeImportDeps({ youtube }));
 
     expect(youtube.calls).toEqual(['PL1']);
-    expect(result).toEqual({
+    expect(result).toMatchObject({
+      playlistId: 'pl1',
       source: 'youtube',
       sourceId: 'PL1',
       videos: [
@@ -48,7 +50,7 @@ describe('importPlaylist', () => {
   it('does not call YouTube for an unsupported link', async () => {
     const youtube = new FakeYoutubeClient();
     const error = await appErrorOf(
-      importPlaylist('https://www.youtube.com/watch?v=x', { youtube }),
+      importPlaylist('https://www.youtube.com/watch?v=x', fakeImportDeps({ youtube })),
     );
 
     expect(error).toMatchObject({ code: 'VALIDATION', status: 400 });
@@ -58,7 +60,7 @@ describe('importPlaylist', () => {
   it('turns a missing playlist into a 404 app error', async () => {
     const youtube = new FakeYoutubeClient(new YoutubeError('playlistNotFound', 'nope'));
 
-    expect(await appErrorOf(importPlaylist(url, { youtube }))).toMatchObject({
+    expect(await appErrorOf(importPlaylist(url, fakeImportDeps({ youtube })))).toMatchObject({
       code: 'PLAYLIST_NOT_FOUND',
       status: 404,
     });
@@ -67,7 +69,7 @@ describe('importPlaylist', () => {
   it('turns a YouTube outage into a 502 app error', async () => {
     const youtube = new FakeYoutubeClient(new YoutubeError('upstream', 'down'));
 
-    expect(await appErrorOf(importPlaylist(url, { youtube }))).toMatchObject({
+    expect(await appErrorOf(importPlaylist(url, fakeImportDeps({ youtube })))).toMatchObject({
       code: 'UPSTREAM_ERROR',
       status: 502,
     });
@@ -76,7 +78,7 @@ describe('importPlaylist', () => {
   it('keeps the YouTube status and reason for the server log, not the client', async () => {
     const reason = 'YouTube playlistItems returned 403 (quotaExceeded)';
     const youtube = new FakeYoutubeClient(new YoutubeError('upstream', reason));
-    const error = await appErrorOf(importPlaylist(url, { youtube }));
+    const error = await appErrorOf(importPlaylist(url, fakeImportDeps({ youtube })));
 
     expect(error.logDetail).toBe(reason);
     expect(error.message).not.toContain('quotaExceeded');

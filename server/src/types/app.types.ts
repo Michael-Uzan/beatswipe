@@ -1,10 +1,10 @@
 import type { HealthCheck } from './health.types';
-import type { YoutubeClient } from './youtube.types';
+import type { ImportDeps } from './import.types';
 
 export interface AppDeps {
   healthChecks: HealthCheck[];
   pingTimeoutMs: number;
-  youtube: YoutubeClient;
+  importDeps: ImportDeps;
 }
 
 export interface ClientHttpError {

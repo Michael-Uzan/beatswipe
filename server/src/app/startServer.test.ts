@@ -30,7 +30,10 @@ class FakeMongo {
   closed = false;
 
   db() {
-    return { command: () => Promise.resolve({ ok: 1 }) };
+    return {
+      command: () => Promise.resolve({ ok: 1 }),
+      collection: () => ({ createIndex: () => Promise.resolve('index') }),
+    };
   }
 
   close(): Promise<void> {

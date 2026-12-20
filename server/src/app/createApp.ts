@@ -10,7 +10,7 @@ export function createApp(deps: AppDeps): Express {
   app.disable('x-powered-by');
   app.use(express.json());
   app.use(createHealthRouter(deps.healthChecks, deps.pingTimeoutMs));
-  app.use(createPlaylistsRouter({ youtube: deps.youtube }));
+  app.use(createPlaylistsRouter(deps.importDeps));
   app.use(notFoundHandler);
   app.use(errorHandler);
 
