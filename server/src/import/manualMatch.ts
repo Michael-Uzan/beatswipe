@@ -4,6 +4,7 @@ import {
   type ManualMatchResponse,
   MATCH_STATUS,
   MATCH_VIA,
+  type VideoMatch,
 } from '@beatswipe/shared';
 
 import { AppError } from '../app/AppError';
@@ -12,6 +13,7 @@ import { HTTP_STATUS } from '../consts/http.consts';
 import { DeezerError } from '../sources/deezer/DeezerError';
 import type { ImportDeps } from '../types/import.types';
 import type { TrackMatch } from '../types/match.types';
+import type { StoredPlaylist } from '../types/store.types';
 import { toImportResponse } from './importPlaylist';
 import { deezerDownError } from './importErrors';
 import { markDuplicates } from './markDuplicates';
@@ -53,6 +55,28 @@ async function findTrack(
   return found;
 }
 
+// Saves one video's match, then re-marks duplicates, video by video, on the fresh list.
+async function saveMatch(
+  deps: ImportDeps,
+  playlistId: string,
+  videoId: string,
+  match: VideoMatch,
+): Promise<StoredPlaylist> {
+  let stored = await deps.playlists.setVideoMatch(playlistId, videoId, match);
+  if (!stored) {
+    throw notFound(API_ERROR_CODE.videoNotFound);
+  }
+  const before = stored.videos;
+  const marked = markDuplicates(before);
+  for (const [i, item] of marked.entries()) {
+    if (item.match.status !== before[i]?.match.status) {
+      stored = (await deps.playlists.setVideoMatch(playlistId, item.videoId, item.match)) ?? stored;
+    }
+  }
+
+  return stored;
+}
+
 export async function manualMatch(
   playlistId: string,
   request: ManualMatchRequest,
@@ -68,18 +92,14 @@ export async function manualMatch(
   }
   const found = await findTrack({ ...request, durationSec: video.durationSec }, deps);
   const { isrc, deezerId, artist, title, durationSec } = found.track;
-  const match = {
+  const match: VideoMatch = {
     status: MATCH_STATUS.matched,
     via: MATCH_VIA.manual,
     score: found.score,
     track: { isrc, deezerId, artist, title, durationSec },
   };
-  const videos = markDuplicates(
-    playlist.videos.map((item) => (item.videoId === video.videoId ? { ...item, match } : item)),
-  );
   await deps.tracks.upsertMany([toTrackRecord(found.track, deps.now())]);
-  const { id: _id, ...unsaved } = playlist;
-  const stored = await deps.playlists.upsert({ ...unsaved, videos });
+  const stored = await saveMatch(deps, playlist.id, video.videoId, match);
   const { summary } = toImportResponse(stored);
   const updated = stored.videos.find((item) => item.videoId === video.videoId) ?? video;
 

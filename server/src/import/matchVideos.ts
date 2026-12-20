@@ -49,13 +49,28 @@ async function matchOne(video: ParsedVideo, deezer: DeezerClient): Promise<Video
   }
 }
 
+interface Earlier {
+  kept: Map<string, VideoMatch>;
+  previous: Map<string, VideoMatch>;
+}
+
+// A failed lookup on re-import is no reason to lose a match we already had.
+function keepPrevious(result: VideoResult, previous: VideoMatch | undefined): VideoResult {
+  const failed = result.match.status === MATCH_STATUS.lookupFailed;
+  const hadTrack = previous?.track != null;
+
+  return failed && previous && hadTrack ? { match: previous, track: null } : result;
+}
+
 async function resolveVideo(
   video: ParsedVideo,
   deezer: DeezerClient,
-  kept: Map<string, VideoMatch>,
+  earlier: Earlier,
 ): Promise<{ video: ImportedVideo; track: DeezerTrack | null }> {
-  const keptMatch = kept.get(video.videoId);
-  const result = keptMatch ? { match: keptMatch, track: null } : await matchOne(video, deezer);
+  const keptMatch = earlier.kept.get(video.videoId);
+  const result = keptMatch
+    ? { match: keptMatch, track: null }
+    : keepPrevious(await matchOne(video, deezer), earlier.previous.get(video.videoId));
 
   return { video: { ...video, match: result.match }, track: result.track };
 }
@@ -65,8 +80,10 @@ export async function matchVideos(
   videos: ParsedVideo[],
   deezer: DeezerClient,
   kept: Map<string, VideoMatch>,
+  previous = new Map<string, VideoMatch>(),
 ): Promise<MatchedVideos> {
-  const results = await Promise.all(videos.map((video) => resolveVideo(video, deezer, kept)));
+  const earlier = { kept, previous };
+  const results = await Promise.all(videos.map((video) => resolveVideo(video, deezer, earlier)));
   const imported = results.map((result) => result.video);
   const tracks = results.flatMap((result) => (result.track ? [result.track] : []));
 

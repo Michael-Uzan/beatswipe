@@ -1,3 +1,4 @@
+import type { VideoMatch } from '@beatswipe/shared';
 import { describe, expect, it } from 'vitest';
 
 import { AppError } from '../app/AppError';
@@ -82,5 +83,25 @@ describe('importPlaylist', () => {
 
     expect(error.logDetail).toBe(reason);
     expect(error.message).not.toContain('quotaExceeded');
+  });
+
+  it('keeps a manual fix saved while the re-import was matching', async () => {
+    const youtube = new FakeYoutubeClient({ videos: [fakePlaylistVideo()], unavailableIds: [] });
+    const deps = fakeImportDeps({ youtube });
+    const { playlistId } = await importPlaylist(url, deps);
+    const manual: VideoMatch = {
+      status: 'matched',
+      via: 'manual',
+      score: 0.9,
+      track: { isrc: 'X1', deezerId: 1, artist: 'A', title: 'T', durationSec: 216 },
+    };
+    deps.deezer.search = async () => {
+      await deps.playlists.setVideoMatch(playlistId, 'vid1', manual);
+
+      return [];
+    };
+    const result = await importPlaylist(url, deps);
+
+    expect(result.videos[0]?.match).toEqual(manual);
   });
 });

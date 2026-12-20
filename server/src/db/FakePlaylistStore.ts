@@ -1,4 +1,4 @@
-import type { PlaylistSource } from '@beatswipe/shared';
+import type { PlaylistSource, VideoMatch } from '@beatswipe/shared';
 
 import type { NewPlaylist, PlaylistStore, StoredPlaylist } from '../types/store.types';
 
@@ -30,5 +30,19 @@ export class FakePlaylistStore implements PlaylistStore {
     this.playlists.set(id, stored);
 
     return stored;
+  }
+
+  setVideoMatch(id: string, videoId: string, match: VideoMatch): Promise<StoredPlaylist | null> {
+    const playlist = this.playlists.get(id);
+    if (!playlist?.videos.some((video) => video.videoId === videoId)) {
+      return Promise.resolve(null);
+    }
+    const videos = playlist.videos.map((video) =>
+      video.videoId === videoId ? { ...video, match } : video,
+    );
+    const stored = { ...playlist, videos };
+    this.playlists.set(id, stored);
+
+    return Promise.resolve(stored);
   }
 }

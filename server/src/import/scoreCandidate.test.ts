@@ -51,6 +51,32 @@ describe('scoreCandidate', () => {
     expect(scoreCandidate(wanted, track)).toBe(1);
   });
 
+  it('a two-letter artist part does not earn full artist credit', () => {
+    const wanted = { artist: 'DJ & Someone', title: 'Hurt', durationSec: 216 };
+    const track = fakeDeezerTrack({ artist: 'DJ Snake' });
+
+    expect(scoreCandidate(wanted, track)).toBeLessThan(0.75);
+  });
+
+  it('still credits a short artist name that matches exactly', () => {
+    const wanted = { artist: 'MØ & Major Lazer', title: 'Hurt', durationSec: 216 };
+
+    expect(scoreCandidate(wanted, fakeDeezerTrack({ artist: 'MØ' }))).toBe(1);
+  });
+
+  it('strips the feat credit on every call, not every other call', () => {
+    const wanted = { artist: 'LISA', title: 'BORN AGAIN', durationSec: 231 };
+    const track = fakeDeezerTrack({
+      artist: 'LISA',
+      title: 'Born Again (feat. Doja Cat)',
+      titleShort: 'Born Again (feat. Doja Cat)',
+      durationSec: 231,
+    });
+    const scores = [1, 2, 3].map(() => scoreCandidate(wanted, track));
+
+    expect(scores).toEqual([1, 1, 1]);
+  });
+
   it('full duration score within 5 seconds, none past 30', () => {
     const near = scoreCandidate({ ...hurt, durationSec: 221 }, fakeDeezerTrack());
     const far = scoreCandidate({ ...hurt, durationSec: 247 }, fakeDeezerTrack());
