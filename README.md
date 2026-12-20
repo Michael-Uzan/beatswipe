@@ -132,3 +132,7 @@ KPop Demon Hunters lyric videos that never name the singer. Parse accuracy over 
 ## Design
 
 Full design and build phases: [docs/superpowers/specs/2026-12-16-playlist-quiz-design.md](docs/superpowers/specs/2026-12-16-playlist-quiz-design.md).
+
+## Credits
+
+BPM and key data by [GetSongBPM](https://getsongbpm.com).
