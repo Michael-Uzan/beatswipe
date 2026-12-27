@@ -13,7 +13,8 @@
     "test": "vitest run --project unit",
     "test:int": "vitest run --project integration",
     "knip": "knip",
-    "eval:free": "pnpm --filter server eval:import"
+    "eval:free": "pnpm --filter server eval:import",
+    "anchors:review": "pnpm --filter server anchors:review"
   },
   "packageManager": "pnpm@10.7.0",
   "devDependencies": {

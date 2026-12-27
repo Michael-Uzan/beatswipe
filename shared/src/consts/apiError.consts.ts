@@ -7,6 +7,11 @@ export const API_ERROR_CODE = {
   videoNotFound: 'VIDEO_NOT_FOUND',
   noMatch: 'NO_MATCH',
   trackNotFound: 'TRACK_NOT_FOUND',
+  notEnoughTracks: 'NOT_ENOUGH_TRACKS',
+  quizNotFound: 'QUIZ_NOT_FOUND',
+  cardNotFound: 'CARD_NOT_FOUND',
+  alreadyAnswered: 'ALREADY_ANSWERED',
+  wrongAnswerType: 'WRONG_ANSWER_TYPE',
   upstream: 'UPSTREAM_ERROR',
   internal: 'INTERNAL',
 } as const;

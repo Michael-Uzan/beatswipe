@@ -1,0 +1,46 @@
+[
+  {
+    "id": "hohleFelsFlute",
+    "world": "ancient",
+    "kind": "span",
+    "status": "approved",
+    "value": 35000,
+    "range": null,
+    "unit": "years",
+    "subject": "the Hohle Fels bone flute",
+    "fact": "Bone flutes found in Germany's Hohle Fels cave are at least 35,000 years old.",
+    "didYouKnow": "The best-known one is carved from a vulture's wing bone and has five finger holes.",
+    "sources": [
+      {
+        "url": "https://www.nationalgeographic.com/culture/article/bone-flute-is-oldest-instrument--study-says",
+        "checkedAt": "2026-12-27"
+      },
+      {
+        "url": "https://www.scientificamerican.com/blog/news-blog/stone-age-jams-humans-playing-the-f-2009-06-24/",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "hurrianHymn",
+    "world": "ancient",
+    "kind": "span",
+    "status": "approved",
+    "value": 3400,
+    "range": null,
+    "unit": "years",
+    "subject": "Hurrian Hymn No. 6",
+    "fact": "The oldest nearly complete written melody we know, Hurrian Hymn No. 6, is about 3,400 years old.",
+    "didYouKnow": "It was found on a clay tablet in the ruins of Ugarit, an ancient city in today's Syria.",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Hurrian_songs",
+        "checkedAt": "2026-12-27"
+      },
+      {
+        "url": "https://www.openculture.com/2025/04/hear-the-worlds-oldest-known-song-hurrian-hymn-no-6.html",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  }
+]

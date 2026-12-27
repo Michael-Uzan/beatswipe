@@ -2,6 +2,7 @@ export { API_ERROR_CODE } from './consts/apiError.consts';
 export { ENRICH_SOURCE, SOURCE_OUTCOME } from './consts/enrich.consts';
 export { MATCH_STATUS, MATCH_VIA } from './consts/match.consts';
 export { PARSE_RULE } from './consts/parseRule.consts';
+export { ANCHOR_WORLD, CARD_FORMAT, CARD_ORIGIN, TOPIC } from './consts/quiz.consts';
 export { PLAYLIST_SOURCE } from './consts/source.consts';
 export { apiErrorBodySchema } from './schemas/apiError.schemas';
 export { enrichPlaylistResponseSchema } from './schemas/enrich.schemas';
@@ -11,6 +12,14 @@ export {
   manualMatchRequestSchema,
   manualMatchResponseSchema,
 } from './schemas/playlist.schemas';
+export {
+  answerRequestSchema,
+  generateQuizRequestSchema,
+  generateQuizResponseSchema,
+  quizCardSchema,
+  quizSummaryResponseSchema,
+  revealSchema,
+} from './schemas/quiz.schemas';
 export type { ApiErrorBody, ApiErrorCode } from './types/apiError.types';
 export type {
   EnrichedTrackSummary,
@@ -32,3 +41,18 @@ export type {
   PlaylistSource,
   VideoMatch,
 } from './types/playlist.types';
+export type {
+  AnchorWorld,
+  AnswerRequest,
+  AnswerValue,
+  CardFormat,
+  CardOption,
+  CardOrigin,
+  GenerateQuizRequest,
+  GenerateQuizResponse,
+  QuizCard,
+  QuizSummaryResponse,
+  QuizTrackListItem,
+  Reveal,
+  Topic,
+} from './types/quiz.types';

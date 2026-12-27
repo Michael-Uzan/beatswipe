@@ -1,0 +1,46 @@
+import type { AnswerValue, QuizTrackListItem } from '@beatswipe/shared';
+
+import type { Anchor } from './anchor.types';
+import type { PlayHistory, StoredCard } from './templates.types';
+
+export interface QuizAnswerEntry {
+  cardId: string;
+  answer: AnswerValue;
+  correct: boolean;
+}
+
+// Cards are stored with their answers; /generate strips them before sending.
+export interface StoredQuiz {
+  id: string;
+  playlistId: string;
+  seed: string;
+  createdAt: Date;
+  tracks: QuizTrackListItem[];
+  cards: StoredCard[];
+  answers: QuizAnswerEntry[];
+  partial: boolean;
+}
+
+export type NewQuiz = Omit<StoredQuiz, 'id'>;
+
+export interface QuizStore {
+  create: (quiz: NewQuiz) => Promise<StoredQuiz>;
+  findById: (id: string) => Promise<StoredQuiz | null>;
+  // Newest first: what this playlist's last `limit` quizzes showed.
+  recentHistory: (playlistId: string, limit: number) => Promise<PlayHistory>;
+  // false when that card already has an answer.
+  recordAnswer: (id: string, entry: QuizAnswerEntry) => Promise<boolean>;
+}
+
+export interface BuildQuizContext {
+  currentYear: number;
+  seed: string;
+  // Approved anchors only.
+  anchors: Anchor[];
+  history: PlayHistory;
+}
+
+export interface BuiltQuiz {
+  cards: StoredCard[];
+  partial: boolean;
+}

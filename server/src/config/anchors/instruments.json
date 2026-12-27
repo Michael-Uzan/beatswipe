@@ -1,0 +1,60 @@
+[
+  {
+    "id": "guitarStrings",
+    "world": "instruments",
+    "kind": "count",
+    "status": "approved",
+    "value": 6,
+    "range": null,
+    "unit": "strings",
+    "subject": "a standard guitar",
+    "fact": "A standard guitar has 6 strings.",
+    "didYouKnow": "In standard tuning those strings are E A D G B E, from lowest to highest.",
+    "sources": [
+      {
+        "url": "https://www.fender.com/articles/tech-talk/standard-tuning-how-eadgbe-came-to-be",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "stratocasterLaunch",
+    "world": "instruments",
+    "kind": "year",
+    "status": "approved",
+    "value": 1954,
+    "range": null,
+    "unit": "",
+    "subject": "the Fender Stratocaster",
+    "fact": "The Fender Stratocaster guitar came out in 1954.",
+    "didYouKnow": "Jimi Hendrix played a white 1968 Stratocaster at Woodstock in 1969.",
+    "sources": [
+      {
+        "url": "https://musicradar.com/news/guitars/strat-fact-of-the-day-598385",
+        "checkedAt": "2026-12-27"
+      },
+      {
+        "url": "https://www.fender.com/articles/gear/jimi-hendrix-and-a-strat-named-izabella",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "concertHarpStrings",
+    "world": "instruments",
+    "kind": "count",
+    "status": "approved",
+    "value": 47,
+    "range": null,
+    "unit": "strings",
+    "subject": "a concert harp",
+    "fact": "A concert pedal harp has 47 strings.",
+    "didYouKnow": "It has 7 foot pedals, one per note name: each pedal retunes every string of that note at once.",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Pedal_harp",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  }
+]

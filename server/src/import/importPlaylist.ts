@@ -100,12 +100,7 @@ export async function importPlaylist(
   const existing = await deps.playlists.findBySource(PLAYLIST_SOURCE.youtube, playlistId);
   const kept = keptManualMatches(existing);
   const parsed = fetched.videos.map(toParsedVideo);
-  const { videos, tracks } = await matchVideos(
-    parsed,
-    deps.deezer,
-    kept,
-    previousMatches(existing),
-  );
+  const { videos, tracks } = await matchVideos(parsed, deps, kept, previousMatches(existing));
   if (everySearchFailed(videos, kept)) {
     throw deezerDownError(`every Deezer lookup failed (${videos.length} videos)`);
   }

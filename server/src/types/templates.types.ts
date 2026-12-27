@@ -1,0 +1,132 @@
+import type {
+  AnchorWorld,
+  CARD_FORMAT,
+  CardFormat,
+  CardOption,
+  QuizCard,
+  Reveal,
+  Topic,
+} from '@beatswipe/shared';
+
+import type { CHECK_ID, DIFFICULTY, FACT_KEY, SHIFT_KIND } from '../consts/templates.consts';
+import type { Anchor, Comparison, MeasureUnit } from './anchor.types';
+import type { MusicalKey } from './enrich.types';
+
+// One normalized view of an enriched track: null always means "unknown".
+export interface QuizWiki {
+  url: string;
+  // Hook sentences from the article, strongest first (never the opening definition).
+  facts: string[];
+}
+
+export interface QuizTrack {
+  number: number;
+  // What cards call the song: '"Zombie"' — players don't know playlist numbers.
+  label: string;
+  isrc: string;
+  artist: string;
+  title: string;
+  album: string;
+  durationSec: number;
+  rank: number;
+  year: number | null;
+  bpm: number | null;
+  key: MusicalKey | null;
+  writers: string[] | null;
+  producers: string[] | null;
+  isCover: boolean | null;
+  basedOn: string[] | null;
+  chorus: string[] | null;
+  wiki: QuizWiki | null;
+}
+
+export interface Rng {
+  next: () => number;
+  int: (maxExclusive: number) => number;
+  pick: <T>(items: readonly T[]) => T;
+  shuffle: <T>(items: readonly T[]) => T[];
+}
+
+export interface FingerprintSource {
+  checkId: string;
+  trackIsrcs: readonly string[];
+  anchorId: string | null;
+}
+
+export type CheckId = (typeof CHECK_ID)[keyof typeof CHECK_ID];
+
+export type Difficulty = (typeof DIFFICULTY)[keyof typeof DIFFICULTY];
+
+export type FactKey = (typeof FACT_KEY)[keyof typeof FACT_KEY];
+
+export type ShiftKind = (typeof SHIFT_KIND)[keyof typeof SHIFT_KIND];
+
+export interface CheckContext {
+  tracks: QuizTrack[];
+  currentYear: number;
+  rng: Rng;
+  anchors: Anchor[];
+}
+
+export type CardAnswer =
+  | { format: typeof CARD_FORMAT.swipe; truth: boolean }
+  | { format: typeof CARD_FORMAT.single; options: CardOption[]; correctId: string }
+  | { format: typeof CARD_FORMAT.multi; options: CardOption[]; correctIds: string[] };
+
+// slots are pre-formatted for wording: '"Zombie"', '1994', '4:12'.
+export interface Finding {
+  checkId: CheckId;
+  topic: Topic;
+  trackNumbers: number[];
+  trackIsrcs: string[];
+  answer: CardAnswer;
+  slots: Record<string, string>;
+  difficulty: Difficulty;
+  anchorId: string | null;
+  anchorWorld: AnchorWorld | null;
+  usedFacts: FactKey[];
+}
+
+export type Check = (ctx: CheckContext) => Finding[];
+
+// What this playlist's recent quizzes showed, newest quiz first.
+export interface PlayHistory {
+  recent: { fingerprints: string[]; anchorIds: string[] }[];
+}
+
+export interface Wording {
+  prompts: string[];
+  explanation: string;
+}
+
+export type FormatWording = Partial<Record<CardFormat, Wording>>;
+
+export type WordingTable = Partial<Record<CheckId, FormatWording>>;
+
+// Anchor cards read differently per song measure ("more writers" vs "lasts longer").
+export type AnchorWordingTable = Partial<
+  Record<MeasureUnit, Partial<Record<Comparison, FormatWording>>>
+>;
+
+export interface DidYouKnow {
+  text: string;
+  sourceUrl: string | null;
+}
+
+export interface RenderContext {
+  tracks: QuizTrack[];
+  rng: Rng;
+  // Approved anchors: anchor cards use their own record, song cards may fall back to a general fact.
+  anchors: Anchor[];
+  // Did-you-know texts already used in this quiz.
+  seenFacts?: ReadonlySet<string>;
+}
+
+export interface StoredCard {
+  card: QuizCard;
+  answer: CardAnswer;
+  reveal: Omit<Reveal, 'correct'>;
+  fingerprint: string;
+  anchorId: string | null;
+  difficulty: Difficulty;
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "cprPace",
+    "world": "science",
+    "kind": "rate",
+    "status": "approved",
+    "value": null,
+    "range": {
+      "min": 100,
+      "max": 120
+    },
+    "unit": "per minute",
+    "subject": "CPR chest pushes",
+    "fact": "CPR chest pushes should go at 100 to 120 per minute.",
+    "didYouKnow": "The American Heart Association teaches that pace with the Bee Gees' \"Stayin' Alive\".",
+    "sources": [
+      {
+        "url": "https://www.heart.org/en/news/2018/07/23/new-resuscitation-guidelines-update-cpr-chest-pushes",
+        "checkedAt": "2026-12-27"
+      },
+      {
+        "url": "https://cpr.heart.org/-/media/CPR-Files/Courses-and-Kits/Hands-Only-CPR/HandsOnly-CPR-FAQs-ucm_494175.pdf",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "silentSpace",
+    "world": "science",
+    "kind": "fact",
+    "status": "approved",
+    "value": null,
+    "range": null,
+    "truth": true,
+    "unit": "",
+    "subject": "space",
+    "fact": "Sound can't travel through the vacuum of space.",
+    "didYouKnow": "In 2013 astronaut Chris Hadfield recorded a cover of David Bowie's \"Space Oddity\" aboard the International Space Station.",
+    "sources": [
+      {
+        "url": "https://howthingsfly.si.edu/ask-an-explainer/how-does-sound-travel-space",
+        "checkedAt": "2026-12-27"
+      },
+      {
+        "url": "https://www.scientificamerican.com/blog/observations/astronaut-chris-hadfield-covers-david-bowie-s-space-oddity-in-space-video/",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "sunlightTrip",
+    "world": "science",
+    "kind": "duration",
+    "status": "approved",
+    "value": 500,
+    "range": null,
+    "unit": "seconds",
+    "subject": "sunlight",
+    "fact": "Sunlight takes about 8 minutes 20 seconds to reach Earth.",
+    "didYouKnow": "George Harrison wrote \"Here Comes the Sun\" in Eric Clapton's garden in 1969.",
+    "sources": [
+      {
+        "url": "https://howthingsfly.si.edu/ask-an-explainer/how-long-does-it-take-light-sun-get-earth",
+        "checkedAt": "2026-12-27"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Here_Comes_the_Sun",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  }
+]
