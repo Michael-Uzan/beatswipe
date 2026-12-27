@@ -10,4 +10,9 @@ export const API_ERROR_MESSAGE = {
   videoNotFound: 'That video is not in this playlist',
   noMatch: 'No Deezer track found for that artist and title',
   trackNotFound: 'Track not found',
+  notEnoughTracks: 'A quiz needs at least 10 matched songs — fix the unmatched ones by hand',
+  quizNotFound: 'Quiz not found or expired',
+  cardNotFound: 'That card is not in this quiz',
+  alreadyAnswered: 'That card is already answered',
+  wrongAnswerType: 'That answer does not fit this card',
 } as const;

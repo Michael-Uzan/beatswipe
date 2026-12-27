@@ -1,0 +1,78 @@
+[
+  {
+    "id": "stairwayLength",
+    "world": "legends",
+    "kind": "duration",
+    "status": "approved",
+    "value": 482,
+    "range": null,
+    "unit": "seconds",
+    "subject": "\"Stairway to Heaven\"",
+    "fact": "Led Zeppelin's \"Stairway to Heaven\" runs 8:02 on the album.",
+    "didYouKnow": "It came out in 1971 on the band's untitled fourth album, known as Led Zeppelin IV.",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Stairway_to_Heaven",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "bohemianLength",
+    "world": "legends",
+    "kind": "duration",
+    "status": "approved",
+    "value": 355,
+    "range": null,
+    "unit": "seconds",
+    "subject": "\"Bohemian Rhapsody\"",
+    "fact": "Queen's \"Bohemian Rhapsody\" runs 5:55.",
+    "didYouKnow": "Despite its length, it spent nine weeks at No. 1 in the UK from late 1975.",
+    "sources": [
+      {
+        "url": "https://www.officialcharts.com/chart-news/queen-bohemian-rhapsody-50-years/",
+        "checkedAt": "2026-12-27"
+      },
+      {
+        "url": "https://www.guinnessworldrecords.com/world-records/101553-first-single-to-reach-no-1-on-two-separate-occasions-uk",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "taylorSwiftBorn",
+    "world": "legends",
+    "kind": "year",
+    "status": "approved",
+    "value": 1989,
+    "range": null,
+    "unit": "",
+    "subject": "Taylor Swift",
+    "fact": "Taylor Swift was born in 1989.",
+    "didYouKnow": "Her 2014 album \"1989\" is named after her birth year.",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/1989_(album)",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "beatlesYears",
+    "world": "legends",
+    "kind": "span",
+    "status": "approved",
+    "value": 10,
+    "range": null,
+    "unit": "years",
+    "subject": "the Beatles",
+    "fact": "The Beatles were together for about 10 years, from 1960 to 1970.",
+    "didYouKnow": "The band formed in Liverpool, England, in 1960.",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/The_Beatles",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  }
+]

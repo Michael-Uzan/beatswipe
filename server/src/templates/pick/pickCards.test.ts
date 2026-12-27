@@ -1,0 +1,122 @@
+import { CARD_FORMAT, TOPIC } from '@beatswipe/shared';
+import { describe, expect, it } from 'vitest';
+
+import { createRng } from '../../utils/random.utils';
+import { fingerprintOf } from '../fingerprint';
+import { exactQuiz, formatCounts, NO_HISTORY, pickFinding, richFindings } from './pick.fixtures';
+import { pickCards } from './pickCards';
+import type { Finding, PlayHistory } from '../../types/templates.types';
+
+function seenIn(findings: Finding[]): PlayHistory['recent'][number] {
+  const quiz = { fingerprints: findings.map(fingerprintOf), anchorIds: [] };
+
+  return quiz;
+}
+
+function checkIdsOf(findings: Finding[]): string[] {
+  return findings.map((finding) => finding.checkId).sort();
+}
+
+describe('pickCards', () => {
+  it('picks 5 swipe 3 single 2 multi when available', () => {
+    const { picked, partial } = pickCards(richFindings(), NO_HISTORY, createRng('mix'));
+    const swipes = picked.flatMap((finding) =>
+      finding.answer.format === CARD_FORMAT.swipe ? [finding.answer.truth] : [],
+    );
+    const trueSwipes = swipes.filter(Boolean).length;
+    const nearCards = picked.filter((finding) => finding.difficulty === 'near').length;
+
+    expect(partial).toBe(false);
+    expect(formatCounts(picked)).toEqual({ swipe: 5, single: 3, multi: 2 });
+    expect(Math.abs(trueSwipes - (swipes.length - trueSwipes))).toBeLessThanOrEqual(1);
+    expect(nearCards).toBeGreaterThanOrEqual(2);
+    expect(nearCards).toBeLessThanOrEqual(3);
+    expect(new Set(checkIdsOf(picked)).size).toBe(10);
+  });
+
+  it('never more than 3 anchor cards', () => {
+    const anchored = richFindings().map((finding, index) => ({
+      ...finding,
+      anchorId: `anchor-${index}`,
+    }));
+    const { picked } = pickCards(anchored, NO_HISTORY, createRng('anchors'));
+
+    expect(picked.filter((finding) => finding.anchorId !== null)).toHaveLength(3);
+  });
+
+  it('a fingerprint from the last 7 quizzes is skipped', () => {
+    const quiz = exactQuiz();
+    const seen = quiz[0];
+    const spare = pickFinding(20, { format: CARD_FORMAT.swipe, truth: true });
+    const recent = [...Array.from({ length: 6 }, () => seenIn([])), seenIn([seen])];
+    const { picked } = pickCards([...quiz, spare], { recent }, createRng('skip'));
+
+    expect(picked).not.toContain(seen);
+    expect(picked).toContain(spare);
+  });
+
+  it('an anchor from recent quizzes is skipped, even on another check', () => {
+    const quiz = exactQuiz();
+    const anchored = { ...pickFinding(20, { truth: true }), anchorId: 'bolt-100m' };
+    const recent = [{ fingerprints: [], anchorIds: ['bolt-100m'] }];
+    const { picked } = pickCards([anchored, ...quiz], { recent }, createRng('anchor-seen'));
+
+    expect(picked).not.toContain(anchored);
+    expect(picked).toHaveLength(10);
+  });
+
+  it('the 8th replay of a small playlist still gets 10 cards from least-recently-seen', () => {
+    const newer = exactQuiz(0);
+    const older = exactQuiz(10);
+    const recent = [...Array.from({ length: 6 }, () => seenIn(newer)), seenIn(older)];
+    const { picked, partial } = pickCards([...newer, ...older], { recent }, createRng('replay'));
+
+    expect(partial).toBe(false);
+    expect(checkIdsOf(picked)).toEqual(checkIdsOf(older));
+  });
+
+  it('relaxes topic spread before format mix', () => {
+    const crowded = exactQuiz().map((finding) => ({ ...finding, topic: TOPIC.lyrics }));
+    const otherSingles = [TOPIC.musicTheory, TOPIC.stories, TOPIC.songStats].map((topic, index) =>
+      pickFinding(20 + index, { format: CARD_FORMAT.single, topic }),
+    );
+    const { picked, partial } = pickCards(
+      [...crowded, ...otherSingles],
+      NO_HISTORY,
+      createRng('relax'),
+    );
+
+    expect(partial).toBe(false);
+    expect(formatCounts(picked)).toEqual({ swipe: 5, single: 3, multi: 2 });
+    expect(picked.filter((finding) => finding.topic === TOPIC.lyrics).length).toBeGreaterThan(3);
+  });
+
+  it('relaxes the track cap last', () => {
+    const sameTrack = exactQuiz().map((finding) => ({
+      ...finding,
+      trackNumbers: [1],
+      trackIsrcs: ['ISRC1'],
+    }));
+    const { picked, partial } = pickCards(sameTrack, NO_HISTORY, createRng('track'));
+
+    expect(partial).toBe(false);
+    expect(picked).toHaveLength(10);
+  });
+
+  it('returns partial when fewer than 10 can be picked', () => {
+    const { picked, partial } = pickCards(exactQuiz().slice(0, 4), NO_HISTORY, createRng('few'));
+
+    expect(partial).toBe(true);
+    expect(picked).toHaveLength(4);
+  });
+
+  it('same seed, same picks', () => {
+    const findings = [...richFindings(), ...exactQuiz(20)];
+    const first = pickCards(findings, NO_HISTORY, createRng('seed'));
+    const second = pickCards(findings, NO_HISTORY, createRng('seed'));
+    const other = pickCards(findings, NO_HISTORY, createRng('other-seed'));
+
+    expect(second.picked).toEqual(first.picked);
+    expect(other.picked).not.toEqual(first.picked);
+  });
+});

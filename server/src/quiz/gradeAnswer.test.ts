@@ -1,0 +1,56 @@
+import { API_ERROR_CODE } from '@beatswipe/shared';
+import { describe, expect, it } from 'vitest';
+
+import { gradeAnswer } from './gradeAnswer';
+import { MULTI_AC, SINGLE_B, storedCard, SWIPE_TRUE } from './quiz.fixtures';
+
+describe('gradeAnswer', () => {
+  it('a swipe is correct when it matches the truth', () => {
+    const card = storedCard('c1', SWIPE_TRUE);
+
+    expect(gradeAnswer(card, true).correct).toBe(true);
+    expect(gradeAnswer(card, false).correct).toBe(false);
+  });
+
+  it('a single is correct only with the right option id', () => {
+    const card = storedCard('c1', SINGLE_B);
+
+    expect(gradeAnswer(card, 'b').correct).toBe(true);
+    expect(gradeAnswer(card, 'a').correct).toBe(false);
+  });
+
+  it('multi is correct only with exactly the right set', () => {
+    const card = storedCard('c1', MULTI_AC);
+
+    expect(gradeAnswer(card, ['c', 'a']).correct).toBe(true);
+    expect(gradeAnswer(card, ['a']).correct).toBe(false);
+    expect(gradeAnswer(card, ['a', 'c', 'd']).correct).toBe(false);
+    expect(gradeAnswer(card, []).correct).toBe(false);
+  });
+
+  it('a boolean answer to a multi card is a wrong answer type', () => {
+    const card = storedCard('c1', MULTI_AC);
+
+    expect(() => gradeAnswer(card, true)).toThrow(
+      expect.objectContaining({ code: API_ERROR_CODE.wrongAnswerType, status: 400 }),
+    );
+    expect(() => gradeAnswer(storedCard('c2', SWIPE_TRUE), 'a')).toThrow(
+      expect.objectContaining({ code: API_ERROR_CODE.wrongAnswerType }),
+    );
+    expect(() => gradeAnswer(storedCard('c3', SINGLE_B), ['b'])).toThrow(
+      expect.objectContaining({ code: API_ERROR_CODE.wrongAnswerType }),
+    );
+  });
+
+  it('the reveal carries the stored explanation and did-you-know', () => {
+    const reveal = gradeAnswer(storedCard('c1', SINGLE_B), 'b');
+
+    expect(reveal).toEqual({
+      correct: true,
+      correctAnswer: 'b',
+      correctOptionIds: [],
+      explanation: 'Because c1.',
+      didYouKnow: { text: 'Fact c1.', sourceUrl: null },
+    });
+  });
+});

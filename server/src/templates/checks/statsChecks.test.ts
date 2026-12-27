@@ -1,0 +1,78 @@
+import { describe, expect, it } from 'vitest';
+
+import { CARD_FORMAT } from '@beatswipe/shared';
+
+import { CHECK_ID } from '../../consts/templates.consts';
+import type { Finding } from '../../types/templates.types';
+import { contextOf, quizTrack } from './checks.fixtures';
+import { hiddenGem, longestShortest, mostPopular, popularDespiteAge } from './statsChecks';
+
+function trueSwipe(findings: Finding[], checkId: string): Finding | undefined {
+  return findings.find(
+    (finding) =>
+      finding.checkId === checkId &&
+      finding.answer.format === CARD_FORMAT.swipe &&
+      finding.answer.truth,
+  );
+}
+
+function withLengths(lengths: number[]): ReturnType<typeof quizTrack>[] {
+  return lengths.map((durationSec, index) => quizTrack(index + 1, { durationSec }));
+}
+
+function withRanks(ranks: number[]): ReturnType<typeof quizTrack>[] {
+  return ranks.map((rank, index) => quizTrack(index + 1, { rank }));
+}
+
+describe('length checks', () => {
+  it('longest is skipped when the runner-up is within 10 seconds', () => {
+    const findings = longestShortest(contextOf(withLengths([300, 295, 200, 120])));
+
+    expect(findings.some((finding) => finding.checkId === CHECK_ID.longest)).toBe(false);
+    expect(trueSwipe(findings, CHECK_ID.shortest)?.trackNumbers).toEqual([4]);
+  });
+
+  it('the longest swipe states the length as m:ss', () => {
+    const longest = trueSwipe(
+      longestShortest(contextOf(withLengths([252, 180, 150, 61]))),
+      CHECK_ID.longest,
+    );
+
+    expect(longest?.slots.value).toBe('4:12');
+  });
+});
+
+describe('popularity checks', () => {
+  it('most popular is skipped when the next rank is within 20%', () => {
+    expect(mostPopular(contextOf(withRanks([900_000, 800_000, 100_000])))).toEqual([]);
+  });
+
+  it('most popular and hidden gem pick clear winners', () => {
+    const tracks = withRanks([900_000, 500_000, 400_000, 100_000]);
+
+    expect(trueSwipe(mostPopular(contextOf(tracks)), CHECK_ID.mostPopular)?.trackNumbers).toEqual([
+      1,
+    ]);
+    expect(trueSwipe(hiddenGem(contextOf(tracks)), CHECK_ID.hiddenGem)?.trackNumbers).toEqual([4]);
+  });
+
+  it('a zero rank is unknown, not the least popular', () => {
+    const tracks = withRanks([0, 500_000, 400_000, 100_000]);
+
+    expect(trueSwipe(hiddenGem(contextOf(tracks)), CHECK_ID.hiddenGem)?.trackNumbers).toEqual([4]);
+  });
+
+  it('popular despite age needs a 10-year gap and a 20% rank gap', () => {
+    const tracks = [
+      quizTrack(1, { year: 1980, rank: 900_000 }),
+      quizTrack(2, { year: 2010, rank: 300_000 }),
+      quizTrack(3, { year: 2015, rank: 850_000 }),
+    ];
+    const findings = popularDespiteAge(contextOf(tracks));
+    const pairs = findings.map((finding) => finding.trackNumbers.join('-'));
+
+    // 1-3: ranks within 20%; 2-3: only 5 years apart.
+    expect(pairs).toEqual(['1-2']);
+    expect(trueSwipe(findings, CHECK_ID.popularDespiteAge)?.slots.years).toBe('30');
+  });
+});

@@ -1,6 +1,6 @@
 import { type Db, ObjectId, type WithId } from 'mongodb';
 
-import { COLLECTION } from '../consts/db.consts';
+import { COLLECTION, OBJECT_ID_PATTERN } from '../consts/db.consts';
 import type {
   MongoStores,
   NewPlaylist,
@@ -9,12 +9,10 @@ import type {
   TrackRecord,
   TrackStore,
 } from '../types/store.types';
+import { createQuizStore } from './createQuizStore';
 
 type PlaylistDoc = NewPlaylist;
 type TrackDoc = Omit<TrackRecord, 'isrc'> & { _id: string };
-
-// ObjectId.isValid also accepts any 12-char string; only 24 hex chars are real ids.
-const OBJECT_ID_PATTERN = /^[0-9a-f]{24}$/i;
 
 function toStored(doc: WithId<PlaylistDoc>): StoredPlaylist {
   const { _id, ...rest } = doc;
@@ -99,5 +97,9 @@ function createTrackStore(db: Db): TrackStore {
 }
 
 export function createMongoStores(db: Db): MongoStores {
-  return { playlists: createPlaylistStore(db), tracks: createTrackStore(db) };
+  return {
+    playlists: createPlaylistStore(db),
+    tracks: createTrackStore(db),
+    quizzes: createQuizStore(db),
+  };
 }

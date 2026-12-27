@@ -1,6 +1,7 @@
 import type { ImportedVideo, PlaylistSource, ReleaseYear, VideoMatch } from '@beatswipe/shared';
 
 import type { EnrichmentPatch, TrackEnrichment } from './enrich.types';
+import type { QuizStore } from './quiz.types';
 
 export interface TrackRecord {
   isrc: string;
@@ -43,4 +44,5 @@ export interface TrackStore {
 export interface MongoStores {
   playlists: PlaylistStore;
   tracks: TrackStore;
+  quizzes: QuizStore;
 }

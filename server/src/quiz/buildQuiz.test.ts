@@ -1,0 +1,68 @@
+import { quizCardSchema, TOPIC } from '@beatswipe/shared';
+import { describe, expect, it } from 'vitest';
+
+import { quizTrack } from '../templates/checks/checks.fixtures';
+import { RICH_TRACKS } from '../templates/render/richTracks.fixtures';
+import { buildQuiz } from './buildQuiz';
+import type { BuildQuizContext } from '../types/quiz.types';
+
+const SPARSE = Array.from({ length: 12 }, (_, index) =>
+  quizTrack(index + 1, {
+    year: 1970 + index * 4,
+    durationSec: 150 + index * 15,
+    rank: 100_000 * (index + 1),
+  }),
+);
+
+const CONTEXT: BuildQuizContext = {
+  currentYear: 2026,
+  seed: 'quiz-seed',
+  anchors: [],
+  history: { recent: [] },
+};
+
+describe('buildQuiz', () => {
+  it('a playlist with only years and lengths still builds a quiz', () => {
+    const { cards, partial } = buildQuiz(SPARSE, CONTEXT);
+    const topics = new Set(cards.flatMap((stored) => stored.card.topics));
+
+    expect(partial).toBe(false);
+    expect(cards).toHaveLength(10);
+    expect(
+      [...topics].every((topic) => topic === TOPIC.releaseHistory || topic === TOPIC.songStats),
+    ).toBe(true);
+    expect(cards.every((stored) => quizCardSchema.safeParse(stored.card).success)).toBe(true);
+  });
+
+  it('a playlist with nothing to compare gives a partial quiz, not a crash', () => {
+    const blank = Array.from({ length: 10 }, (_, index) => quizTrack(index + 1, { rank: 0 }));
+    const { cards, partial } = buildQuiz(blank, CONTEXT);
+
+    expect(partial).toBe(true);
+    expect(cards.length).toBeLessThan(10);
+  });
+
+  it('cards get ids c1…cN and name songs by title', () => {
+    const { cards } = buildQuiz(RICH_TRACKS, CONTEXT);
+
+    expect(cards.map((stored) => stored.card.id)).toEqual(cards.map((_, index) => `c${index + 1}`));
+    expect(cards.some((stored) => stored.card.text.includes('Track '))).toBe(false);
+  });
+
+  it('cards seen in recent quizzes are not shown again', () => {
+    const first = buildQuiz(SPARSE, CONTEXT);
+    const recent = [
+      { fingerprints: first.cards.map((stored) => stored.fingerprint), anchorIds: [] },
+    ];
+    const second = buildQuiz(SPARSE, { ...CONTEXT, seed: 'next', history: { recent } });
+    const repeats = second.cards.filter((stored) =>
+      recent[0].fingerprints.includes(stored.fingerprint),
+    );
+
+    expect(repeats).toEqual([]);
+  });
+
+  it('same seed, same quiz', () => {
+    expect(buildQuiz(RICH_TRACKS, CONTEXT)).toEqual(buildQuiz(RICH_TRACKS, CONTEXT));
+  });
+});

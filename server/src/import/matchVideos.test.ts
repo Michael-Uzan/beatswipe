@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import { DeezerError } from '../sources/deezer/DeezerError';
 import { FakeDeezerClient, fakeDeezerTrack } from '../sources/deezer/FakeDeezerClient';
-import type { ParsedVideo } from '../types/import.types';
+import type { MatchLookup, ParsedVideo } from '../types/import.types';
 import { strictReplies } from './fakeImportDeps';
 import { matchVideos } from './matchVideos';
 
@@ -21,6 +21,15 @@ function parsed(videoId: string, artist: string, title: string): ParsedVideo {
   };
 }
 
+function lookupOf(deezer: FakeDeezerClient, errors: DeezerError[] = []): MatchLookup {
+  return {
+    deezer,
+    onLookupError: (error) => {
+      errors.push(error);
+    },
+  };
+}
+
 const manual: VideoMatch = {
   status: 'matched',
   via: 'manual',
@@ -33,7 +42,7 @@ describe('matchVideos', () => {
     const deezer = new FakeDeezerClient();
     const result = await matchVideos(
       [parsed('v1', 'Unknown', 'Song')],
-      deezer,
+      lookupOf(deezer),
       new Map([['v1', manual]]),
     );
 
@@ -50,7 +59,7 @@ describe('matchVideos', () => {
       ]),
     );
     const videos = [parsed('v1', 'Johnny Cash', 'Hurt'), parsed('v2', 'Adele', 'Hello')];
-    const result = await matchVideos(videos, deezer, new Map());
+    const result = await matchVideos(videos, lookupOf(deezer), new Map());
 
     expect(result.videos.map((video) => video.match.status)).toEqual(['matched', 'lookupFailed']);
     expect(result.tracks.map((track) => track.isrc)).toEqual(['USDJ20200650']);
@@ -62,7 +71,7 @@ describe('matchVideos', () => {
     );
 
     await expect(
-      matchVideos([parsed('v1', 'Johnny Cash', 'Hurt')], deezer, new Map()),
+      matchVideos([parsed('v1', 'Johnny Cash', 'Hurt')], lookupOf(deezer), new Map()),
     ).rejects.toThrow('bug');
   });
 
@@ -75,11 +84,29 @@ describe('matchVideos', () => {
     const earlier: VideoMatch = { ...manual, via: 'strict' };
     const result = await matchVideos(
       [parsed('v1', 'Adele', 'Hello')],
-      deezer,
+      lookupOf(deezer),
       new Map(),
       new Map([['v1', earlier]]),
     );
 
     expect(result.videos[0]?.match).toEqual(earlier);
+  });
+
+  it('a deezer failure reports its cause before marking lookupFailed', async () => {
+    const cause = Object.assign(new Error('socket hang up'), { code: 'ECONNRESET' });
+    const failure = new DeezerError('deezer search failed', { cause });
+    const deezer = new FakeDeezerClient(
+      strictReplies([{ artist: 'Adele', title: 'Hello', reply: failure }]),
+    );
+    const errors: DeezerError[] = [];
+    const result = await matchVideos(
+      [parsed('v1', 'Adele', 'Hello')],
+      lookupOf(deezer, errors),
+      new Map(),
+    );
+
+    expect(errors).toEqual([failure]);
+    expect(errors[0]?.cause).toBe(cause);
+    expect(result.videos[0]?.match.status).toBe('lookupFailed');
   });
 });

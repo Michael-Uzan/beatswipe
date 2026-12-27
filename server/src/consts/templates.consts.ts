@@ -1,0 +1,65 @@
+// Ids that need different wording (oldest vs newest, parent vs siblings) are split.
+export const CHECK_ID = {
+  oldest: 'oldest',
+  newest: 'newest',
+  orderOfThree: 'orderOfThree',
+  tenYearsLater: 'tenYearsLater',
+  decadeSong: 'decadeSong',
+  ageAnchorLegal: 'ageAnchorLegal',
+  parent: 'parent',
+  siblings: 'siblings',
+  generation: 'generation',
+  minorMajor: 'minorMajor',
+  whichKey: 'whichKey',
+  runTempo: 'runTempo',
+  cprTempo: 'cprTempo',
+  houseTempo: 'houseTempo',
+  djMix: 'djMix',
+  dancefloorStops: 'dancefloorStops',
+  sharedKey: 'sharedKey',
+  relativeKeys: 'relativeKeys',
+  tuningNote: 'tuningNote',
+  manyWriters: 'manyWriters',
+  footballTeamWriters: 'footballTeamWriters',
+  wroteAlone: 'wroteAlone',
+  sameProducer: 'sameProducer',
+  sharedWriter: 'sharedWriter',
+  isCover: 'isCover',
+  whichIsCover: 'whichIsCover',
+  basedOn: 'basedOn',
+  whichChorus: 'whichChorus',
+  fillBlank: 'fillBlank',
+  sharedBlank: 'sharedBlank',
+  wordListMention: 'wordListMention',
+  fewWords: 'fewWords',
+  mostLove: 'mostLove',
+  longest: 'longest',
+  shortest: 'shortest',
+  mostPopular: 'mostPopular',
+  hiddenGem: 'hiddenGem',
+  popularDespiteAge: 'popularDespiteAge',
+  sameAlbum: 'sameAlbum',
+  titleTrack: 'titleTrack',
+  artistMost: 'artistMost',
+  anchorDuration: 'anchorDuration',
+  anchorYear: 'anchorYear',
+  anchorSpan: 'anchorSpan',
+  anchorRate: 'anchorRate',
+  anchorCount: 'anchorCount',
+  anchorDistance: 'anchorDistance',
+  anchorFact: 'anchorFact',
+} as const;
+
+export const DIFFICULTY = { obvious: 'obvious', near: 'near' } as const;
+
+export const FACT_KEY = {
+  basedOn: 'basedOn',
+  writers: 'writers',
+  tempo: 'tempo',
+  album: 'album',
+  year: 'year',
+} as const;
+
+export const SHIFT_KIND = { years: 'years', bpm: 'bpm', durationSec: 'durationSec' } as const;
+
+export const OPTION_IDS = ['a', 'b', 'c', 'd'] as const;

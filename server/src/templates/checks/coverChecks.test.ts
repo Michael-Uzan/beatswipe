@@ -1,0 +1,102 @@
+import { describe, expect, it } from 'vitest';
+
+import { CARD_FORMAT } from '@beatswipe/shared';
+
+import type { Finding, QuizTrack } from '../../types/templates.types';
+import { contextOf, quizTrack } from './checks.fixtures';
+import { basedOn, isCover, whichIsCover } from './coverChecks';
+
+function cover(number: number, original: string[] = ['Original Song']): QuizTrack {
+  return quizTrack(number, { isCover: true, basedOn: original, writers: ['Someone Else'] });
+}
+
+function strongOriginal(number: number): QuizTrack {
+  return quizTrack(number, { isCover: false, basedOn: [], writers: [`Artist ${number}`] });
+}
+
+function truthOf(finding: Finding | undefined): boolean | null {
+  return finding?.answer.format === CARD_FORMAT.swipe ? finding.answer.truth : null;
+}
+
+describe('cover checks', () => {
+  it('isCover only states covers, never that a song is not one', () => {
+    const findings = isCover(contextOf([cover(1), strongOriginal(2), quizTrack(3)]));
+
+    expect(findings.map((finding) => [finding.trackNumbers[0], truthOf(finding)])).toEqual([
+      [1, true],
+    ]);
+  });
+
+  it('which-is-cover uses only strong originals as wrong options', () => {
+    const weakOriginal = quizTrack(5, { isCover: false, writers: ['Hired Writer'] });
+    const unknown = quizTrack(6);
+    const tracks = [
+      cover(1),
+      strongOriginal(2),
+      strongOriginal(3),
+      strongOriginal(4),
+      weakOriginal,
+      unknown,
+    ];
+    const [finding] = whichIsCover(contextOf(tracks));
+    if (finding?.answer.format !== CARD_FORMAT.single) {
+      throw new Error('expected a single-choice finding');
+    }
+    const labels = finding.answer.options.map((option) => option.label);
+
+    expect(labels.sort()).toEqual(['"Song 1"', '"Song 2"', '"Song 3"', '"Song 4"']);
+  });
+
+  it('no which-is-cover card without three strong originals', () => {
+    const tracks = [
+      cover(1),
+      strongOriginal(2),
+      strongOriginal(3),
+      quizTrack(4, { isCover: false }),
+    ];
+
+    expect(whichIsCover(contextOf(tracks))).toEqual([]);
+  });
+
+  it('basedOn false uses another real title, never an invented one', () => {
+    const tracks = [
+      cover(1, ['Hallelujah']),
+      strongOriginal(2),
+      strongOriginal(3),
+      strongOriginal(4),
+    ];
+    const realTitles = new Set(['Hallelujah', 'Song 1', 'Song 2', 'Song 3', 'Song 4']);
+    const findings = basedOn(contextOf(tracks));
+    const falseSwipe = findings.find((finding) => truthOf(finding) === false);
+
+    expect(findings.find((finding) => truthOf(finding))?.slots.original).toBe('Hallelujah');
+    expect(realTitles.has(falseSwipe?.slots.original ?? '')).toBe(true);
+    expect(falseSwipe?.slots.original).not.toBe('Hallelujah');
+  });
+
+  it('basedOn single offers the real original among other real titles', () => {
+    const tracks = [
+      cover(1, ['Hallelujah']),
+      strongOriginal(2),
+      strongOriginal(3),
+      strongOriginal(4),
+    ];
+    const single = basedOn(contextOf(tracks)).find(
+      (finding) => finding.answer.format === CARD_FORMAT.single,
+    );
+    if (single?.answer.format !== CARD_FORMAT.single) {
+      throw new Error('expected a single-choice finding');
+    }
+    const { options, correctId } = single.answer;
+
+    expect(options.find((option) => option.id === correctId)?.label).toBe('Hallelujah');
+    expect(new Set(options.map((option) => option.label)).size).toBe(4);
+  });
+
+  it('a track whose own title matches its original is not a wrong answer for itself', () => {
+    const tracks = [cover(1, ['Song 1']), strongOriginal(2)];
+    const falseSwipes = basedOn(contextOf(tracks)).filter((finding) => truthOf(finding) === false);
+
+    expect(falseSwipes.every((finding) => finding.slots.original !== 'Song 1')).toBe(true);
+  });
+});

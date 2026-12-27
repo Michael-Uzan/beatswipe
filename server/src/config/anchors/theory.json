@@ -1,0 +1,46 @@
+[
+  {
+    "id": "pianoKeys",
+    "world": "theory",
+    "kind": "count",
+    "status": "approved",
+    "value": 88,
+    "range": null,
+    "unit": "keys",
+    "subject": "a standard piano",
+    "fact": "A standard piano has 88 keys.",
+    "didYouKnow": "Those 88 keys run from A0 up to C8, a little over seven octaves.",
+    "sources": [
+      {
+        "url": "https://www.kawaius.com/faq/how-many-keys-are-on-a-piano",
+        "checkedAt": "2026-12-27"
+      },
+      {
+        "url": "https://usa.yamaha.com/musical-instruments/pianos/explore/musical-instrument-guide/piano/trivia/trivia007.html",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  },
+  {
+    "id": "majorScaleNotes",
+    "world": "theory",
+    "kind": "count",
+    "status": "approved",
+    "value": 7,
+    "range": null,
+    "unit": "notes",
+    "subject": "a major scale",
+    "fact": "A major scale has 7 different notes, like C D E F G A B.",
+    "didYouKnow": "The do-re-mi names come from the first syllables of a medieval Latin hymn, \"Ut queant laxis\", which Guido of Arezzo used to teach singers. \"Ut\" later became \"do\".",
+    "sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Major_scale",
+        "checkedAt": "2026-12-27"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Ut_queant_laxis",
+        "checkedAt": "2026-12-27"
+      }
+    ]
+  }
+]
