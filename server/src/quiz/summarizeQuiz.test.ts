@@ -41,8 +41,8 @@ describe('summarizeQuiz', () => {
     const summary = summarizeQuiz(quiz);
 
     expect(summary.bestStreak).toBe(2);
-    expect(summary.cards[1]).toEqual({ card: quiz.cards[1].card, answer: null, reveal: null });
-    expect(summary.cards[0].reveal?.correct).toBe(true);
+    expect(summary.cards[1]).toEqual({ card: quiz.cards[1]?.card, answer: null, reveal: null });
+    expect(summary.cards[0]?.reveal?.correct).toBe(true);
   });
 
   it('matches the shared summary schema', () => {

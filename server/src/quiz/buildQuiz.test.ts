@@ -51,13 +51,10 @@ describe('buildQuiz', () => {
 
   it('cards seen in recent quizzes are not shown again', () => {
     const first = buildQuiz(SPARSE, CONTEXT);
-    const recent = [
-      { fingerprints: first.cards.map((stored) => stored.fingerprint), anchorIds: [] },
-    ];
+    const seen = first.cards.map((stored) => stored.fingerprint);
+    const recent = [{ fingerprints: seen, anchorIds: [] }];
     const second = buildQuiz(SPARSE, { ...CONTEXT, seed: 'next', history: { recent } });
-    const repeats = second.cards.filter((stored) =>
-      recent[0].fingerprints.includes(stored.fingerprint),
-    );
+    const repeats = second.cards.filter((stored) => seen.includes(stored.fingerprint));
 
     expect(repeats).toEqual([]);
   });

@@ -11,12 +11,12 @@ export interface RuleLevel {
 }
 
 // When 10 cards can't be found, rules give way one at a time, in this order.
-export const RELAX_LEVELS: readonly RuleLevel[] = [
+export const RELAX_LEVELS = [
   { topicSpread: true, formatMix: true, trackCap: true },
   { topicSpread: false, formatMix: true, trackCap: true },
   { topicSpread: false, formatMix: false, trackCap: true },
   { topicSpread: false, formatMix: false, trackCap: false },
-];
+] as const satisfies readonly RuleLevel[];
 
 export function isNear(finding: Finding): boolean {
   return finding.difficulty === DIFFICULTY.near;

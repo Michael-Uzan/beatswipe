@@ -7,6 +7,15 @@ import type { CardAnswer, Finding, PlayHistory } from '../../types/templates.typ
 const CHECK_IDS = Object.values(CHECK_ID);
 const TOPICS = Object.values(TOPIC);
 
+function itemAt<T>(items: readonly T[], index: number): T {
+  const item = items[index % items.length];
+  if (item === undefined) {
+    throw new Error(`fixture has no item ${index}`);
+  }
+
+  return item;
+}
+
 export const NO_HISTORY: PlayHistory = { recent: [] };
 
 interface FindingSpec {
@@ -34,8 +43,8 @@ export function pickFinding(index: number, spec: FindingSpec = {}): Finding {
   const format = spec.format ?? CARD_FORMAT.swipe;
   const tracks = spec.tracks ?? [index + 1];
   const finding: Finding = {
-    checkId: CHECK_IDS[index],
-    topic: spec.topic ?? TOPICS[index % TOPICS.length],
+    checkId: itemAt(CHECK_IDS, index),
+    topic: spec.topic ?? itemAt(TOPICS, index),
     trackNumbers: tracks,
     trackIsrcs: tracks.map((track) => `ISRC${track}`),
     answer: answerOf(format, spec.truth ?? index % 2 === 0),

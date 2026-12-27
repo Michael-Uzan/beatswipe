@@ -31,7 +31,7 @@ describe('FakeQuizStore', () => {
     const history = await store.recentHistory('pl1', 7);
 
     expect(history.recent).toHaveLength(2);
-    expect(history.recent[0].fingerprints).toEqual([]);
-    expect(history.recent[1].fingerprints).toHaveLength(5);
+    expect(history.recent[0]?.fingerprints).toEqual([]);
+    expect(history.recent[1]?.fingerprints).toHaveLength(5);
   });
 });

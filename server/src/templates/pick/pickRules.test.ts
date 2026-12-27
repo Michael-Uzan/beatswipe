@@ -4,8 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { exactQuiz, pickFinding } from './pick.fixtures';
 import { fitsRules, RELAX_LEVELS } from './pickRules';
 
-const STRICT = RELAX_LEVELS[0];
-const LOOSEST = RELAX_LEVELS[RELAX_LEVELS.length - 1];
+const [STRICT, TOPIC_RELAXED, FORMAT_RELAXED, LOOSEST] = RELAX_LEVELS;
 
 describe('fitsRules', () => {
   it('a check gives one card, even with every rule relaxed', () => {
@@ -42,7 +41,7 @@ describe('fitsRules', () => {
     const fourth = pickFinding(3, { format: CARD_FORMAT.multi, near: true });
 
     expect(fitsRules(near, fourth, STRICT)).toBe(false);
-    expect(fitsRules(near, fourth, RELAX_LEVELS[2])).toBe(true);
+    expect(fitsRules(near, fourth, FORMAT_RELAXED)).toBe(true);
   });
 
   it('at most 3 cards per topic until topic spread relaxes', () => {
@@ -50,7 +49,7 @@ describe('fitsRules', () => {
     const fourth = pickFinding(3, { format: CARD_FORMAT.single, topic: TOPIC.lyrics });
 
     expect(fitsRules(lyrics, fourth, STRICT)).toBe(false);
-    expect(fitsRules(lyrics, fourth, RELAX_LEVELS[1])).toBe(true);
+    expect(fitsRules(lyrics, fourth, TOPIC_RELAXED)).toBe(true);
   });
 
   it('a track is in at most 3 cards until the track cap relaxes', () => {
@@ -58,7 +57,7 @@ describe('fitsRules', () => {
     const onTrackOne = formats.map((format, index) => pickFinding(index, { format, tracks: [1] }));
     const fourth = pickFinding(3, { format: CARD_FORMAT.single, tracks: [1, 2] });
 
-    expect(fitsRules(onTrackOne, fourth, RELAX_LEVELS[2])).toBe(false);
+    expect(fitsRules(onTrackOne, fourth, FORMAT_RELAXED)).toBe(false);
     expect(fitsRules(onTrackOne, fourth, LOOSEST)).toBe(true);
   });
 });

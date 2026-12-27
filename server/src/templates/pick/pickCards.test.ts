@@ -45,8 +45,8 @@ describe('pickCards', () => {
   });
 
   it('a fingerprint from the last 7 quizzes is skipped', () => {
-    const quiz = exactQuiz();
-    const seen = quiz[0];
+    const seen = pickFinding(0, { format: CARD_FORMAT.swipe });
+    const quiz = [seen, ...exactQuiz().slice(1)];
     const spare = pickFinding(20, { format: CARD_FORMAT.swipe, truth: true });
     const recent = [...Array.from({ length: 6 }, () => seenIn([])), seenIn([seen])];
     const { picked } = pickCards([...quiz, spare], { recent }, createRng('skip'));
