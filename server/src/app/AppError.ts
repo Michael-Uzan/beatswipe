@@ -8,6 +8,7 @@ export class AppError extends Error {
   readonly code: ApiErrorCode;
   readonly status: number;
   readonly logDetail: string | undefined;
+  readonly details: unknown;
 
   constructor(code: ApiErrorCode, status: number, message: string, options?: AppErrorOptions) {
     super(message, options);
@@ -15,5 +16,6 @@ export class AppError extends Error {
     this.code = code;
     this.status = status;
     this.logDetail = options?.logDetail;
+    this.details = options?.details;
   }
 }

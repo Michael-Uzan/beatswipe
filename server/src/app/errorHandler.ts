@@ -48,7 +48,8 @@ export function errorHandler(error: unknown, _req: Request, res: Response, next:
         : describeError(error);
       console.error(logLine);
     }
-    const body: ApiErrorBody = { error: { code: error.code, message: error.message } };
+    const details = error.details === undefined ? {} : { details: error.details };
+    const body: ApiErrorBody = { error: { code: error.code, message: error.message, ...details } };
     res.status(error.status).json(body);
 
     return;

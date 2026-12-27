@@ -112,6 +112,28 @@ curl -s localhost:4000/api/debug/tracks/NOG841549010
 # { "track": { …, "enrichment": { … } }, "rawLyricsCached": false }   (true for an hour after enrich)
 ```
 
+## Play a quiz
+
+```
+curl -s -X POST localhost:4000/api/quiz/generate -H 'content-type: application/json' \
+  -d '{"playlistId":"<playlistId>"}'
+```
+
+Enriches the playlist, then builds 10 template cards (no AI yet). The response has the quiz id, the track list and
+the cards, never the answers. Fewer than 10 matched songs gets a 422 with the videos you can fix by hand.
+
+```
+curl -s -X POST localhost:4000/api/quiz/<quizId>/answer -H 'content-type: application/json' \
+  -d '{"cardId":"c1","answer":true}'
+# { "correct": true, "correctAnswer": true, "explanation": "…", "didYouKnow": { … }, "correctOptionIds": null }
+
+curl -s localhost:4000/api/quiz/<quizId>/summary
+# { "quizId": "…", "score": 7, "total": 10, "bestStreak": 4, "cards": [ … ] }
+```
+
+Swipe cards take `true`/`false`, single cards an option id, multi cards an array of ids. Each card can be answered
+once (409 after that). Quizzes expire after 7 days.
+
 ## Where data goes
 
 | Store | What                                                                                             |

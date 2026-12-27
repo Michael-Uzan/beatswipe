@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 
@@ -11,6 +12,8 @@ import type { HealthCheck, ServiceName } from '../types/health.types';
 import type { RunningServer, StartDeps } from '../types/server.types';
 import { createRedisStore } from '../cache/createRedisStore';
 import { CACHE } from '../config/cache.config';
+import { loadAnchors } from '../config/anchors/loadAnchors';
+import { createQuizStore } from '../db/createQuizStore';
 import { ensureIndexes } from '../db/ensureIndexes';
 import { sleep } from '../utils/async.utils';
 import { redactUrl } from '../utils/redactUrl.utils';
@@ -63,7 +66,15 @@ function buildServices(deps: StartDeps, mongo: MongoClient, redis: RedisClientTy
     getsongbpmApiKey: deps.env.getsongbpmApiKey,
   });
 
-  return { importDeps, enrichDeps };
+  const quizDeps = {
+    enrich: enrichDeps,
+    quizzes: createQuizStore(db),
+    anchors: loadAnchors(),
+    newSeed: () => randomUUID(),
+    currentYear: () => new Date().getFullYear(),
+  };
+
+  return { importDeps, enrichDeps, quizDeps };
 }
 
 export async function startServer(deps: StartDeps): Promise<RunningServer> {

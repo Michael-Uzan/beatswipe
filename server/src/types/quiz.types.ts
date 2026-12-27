@@ -1,6 +1,7 @@
 import type { AnswerValue, QuizTrackListItem } from '@beatswipe/shared';
 
 import type { Anchor } from './anchor.types';
+import type { EnrichDeps } from './enrich.types';
 import type { PlayHistory, StoredCard } from './templates.types';
 
 export interface QuizAnswerEntry {
@@ -43,4 +44,13 @@ export interface BuildQuizContext {
 export interface BuiltQuiz {
   cards: StoredCard[];
   partial: boolean;
+}
+
+export interface QuizDeps {
+  enrich: EnrichDeps;
+  quizzes: QuizStore;
+  // Approved anchors, loaded once at startup.
+  anchors: Anchor[];
+  newSeed: () => string;
+  currentYear: () => number;
 }
