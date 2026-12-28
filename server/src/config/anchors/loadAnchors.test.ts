@@ -30,6 +30,16 @@ describe('anchor library', () => {
     expect(() => loadAnchors({ approvedOnly: false })).not.toThrow();
   });
 
+  it('a library did-you-know must name its subject', () => {
+    const dangling = { ...VALID, didYouKnow: 'Those 88 keys run from A0 up to C8.' };
+
+    expect(anchorSchema.safeParse(dangling).success).toBe(false);
+    expect(
+      anchorSchema.safeParse({ ...VALID, didYouKnow: "A piano's 88 keys run from A0." }).success,
+    ).toBe(true);
+    expect(() => loadAnchors({ approvedOnly: false })).not.toThrow();
+  });
+
   it('a fact anchor has no value or range but a fixed truth', () => {
     const fact = { ...VALID, kind: ANCHOR_KIND.fact, value: null, truth: true };
 

@@ -3,6 +3,7 @@ import type { CardOption, Topic } from '@beatswipe/shared';
 
 import { TEMPLATES } from '../../config/templates.config';
 import { DIFFICULTY, OPTION_IDS } from '../../consts/templates.consts';
+import { unquoted } from '../../utils/text.utils';
 import type {
   CardAnswer,
   CheckId,
@@ -25,6 +26,18 @@ export interface SongFindingInput {
   slots: Record<string, string>;
   usedFacts: FactKey[];
   difficulty?: Difficulty;
+}
+
+export function yearsText(count: number): string {
+  return count === 1 ? '1 year' : `${String(count)} years`;
+}
+
+// '"Name"' without feat./bracket tags or a " - Remastered" tail.
+export function quotedTitle(name: string): string {
+  const withoutBrackets = unquoted(name).replace(/\s*[([][^)\]]*[)\]]/g, '');
+  const short = (withoutBrackets.split(' - ')[0] ?? '').trim();
+
+  return `"${short || unquoted(name)}"`;
 }
 
 export function trackLabel(track: QuizTrack): string {

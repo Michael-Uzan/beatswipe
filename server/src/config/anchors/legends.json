@@ -1,6 +1,7 @@
 [
   {
     "id": "stairwayLength",
+    "artist": "Led Zeppelin",
     "world": "legends",
     "kind": "duration",
     "status": "approved",
@@ -9,7 +10,7 @@
     "unit": "seconds",
     "subject": "\"Stairway to Heaven\"",
     "fact": "Led Zeppelin's \"Stairway to Heaven\" runs 8:02 on the album.",
-    "didYouKnow": "It came out in 1971 on the band's untitled fourth album, known as Led Zeppelin IV.",
+    "didYouKnow": "Led Zeppelin's \"Stairway to Heaven\" came out in 1971 on the band's untitled fourth album, known as Led Zeppelin IV.",
     "sources": [
       {
         "url": "https://en.wikipedia.org/wiki/Stairway_to_Heaven",
@@ -19,6 +20,7 @@
   },
   {
     "id": "bohemianLength",
+    "artist": "Queen",
     "world": "legends",
     "kind": "duration",
     "status": "approved",
@@ -27,7 +29,7 @@
     "unit": "seconds",
     "subject": "\"Bohemian Rhapsody\"",
     "fact": "Queen's \"Bohemian Rhapsody\" runs 5:55.",
-    "didYouKnow": "Despite its length, it spent nine weeks at No. 1 in the UK from late 1975.",
+    "didYouKnow": "Queen's \"Bohemian Rhapsody\" spent nine weeks at No. 1 in the UK from late 1975, despite its length.",
     "sources": [
       {
         "url": "https://www.officialcharts.com/chart-news/queen-bohemian-rhapsody-50-years/",
@@ -41,6 +43,7 @@
   },
   {
     "id": "taylorSwiftBorn",
+    "artist": "Taylor Swift",
     "world": "legends",
     "kind": "year",
     "status": "approved",
@@ -49,7 +52,7 @@
     "unit": "",
     "subject": "Taylor Swift",
     "fact": "Taylor Swift was born in 1989.",
-    "didYouKnow": "Her 2014 album \"1989\" is named after her birth year.",
+    "didYouKnow": "Taylor Swift's 2014 album \"1989\" is named after her birth year.",
     "sources": [
       {
         "url": "https://en.wikipedia.org/wiki/1989_(album)",
@@ -59,6 +62,7 @@
   },
   {
     "id": "beatlesYears",
+    "artist": "The Beatles",
     "world": "legends",
     "kind": "span",
     "status": "approved",
@@ -67,7 +71,7 @@
     "unit": "years",
     "subject": "the Beatles",
     "fact": "The Beatles were together for about 10 years, from 1960 to 1970.",
-    "didYouKnow": "The band formed in Liverpool, England, in 1960.",
+    "didYouKnow": "The Beatles formed in Liverpool, England, in 1960.",
     "sources": [
       {
         "url": "https://en.wikipedia.org/wiki/The_Beatles",

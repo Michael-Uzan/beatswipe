@@ -67,7 +67,19 @@ describe('answerRequestSchema', () => {
 });
 
 describe('revealSchema', () => {
-  it('always carries a did-you-know', () => {
+  it('accepts a null didYouKnow', () => {
+    const reveal = {
+      correct: true,
+      correctAnswer: true,
+      explanation: 'Track 3 is from 1994.',
+      didYouKnow: null,
+      correctOptionIds: null,
+    };
+
+    expect(revealSchema.safeParse(reveal).success).toBe(true);
+  });
+
+  it('requires the didYouKnow key to be present', () => {
     const reveal = {
       correct: true,
       correctAnswer: true,

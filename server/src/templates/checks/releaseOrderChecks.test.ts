@@ -23,6 +23,10 @@ describe('oldestNewest', () => {
     expect(findings.some((finding) => finding.checkId === CHECK_ID.newest)).toBe(true);
   });
 
+  it('one track with an unknown year means no oldest or newest claim', () => {
+    expect(oldestNewest(contextOf(tracksWithYears([2000, 1985, null, 2020])))).toEqual([]);
+  });
+
   it('the true oldest swipe names the oldest track and false ones name others', () => {
     const findings = swipes(oldestNewest(contextOf(tracksWithYears([2000, 1985, 2010, 2020]))));
     const oldest = findings.filter((finding) => finding.checkId === CHECK_ID.oldest);

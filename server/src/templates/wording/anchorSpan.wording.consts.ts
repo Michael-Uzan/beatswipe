@@ -1,9 +1,9 @@
 import { MEASURE_UNIT } from '../../consts/anchor.consts';
 import type { AnchorWordingTable } from '../../types/templates.types';
 
-const AGE_EXPLAINED = '{Measure} is {measureValue} years old; {subject}: {anchorValue} years.';
+const AGE_EXPLAINED = '{Measure} is {measureYears} old; {subject}: {anchorValue} years.';
 
-const GAP_EXPLAINED = '{Measure} is {measureValue} years; {subject}: {anchorValue} years.';
+const GAP_EXPLAINED = '{Measure} is {measureYears}; {subject}: {anchorValue} years.';
 
 const TEMPO_EXPLAINED =
   '{Measure} runs at {measureValue} BPM; {subject}: {anchorValue} {anchorUnit}.';

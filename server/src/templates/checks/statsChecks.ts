@@ -7,11 +7,12 @@ import { formatDuration } from '../../utils/duration.utils';
 import { formatNumber } from '../../utils/number.utils';
 import type { DatedTrack } from './checks.utils';
 import { datedTracks, pairsWhere, songFinding, swipeAnswer, trackLabel } from './checks.utils';
+import { isReissueTagged } from '../reissue';
 import { extremeFindings } from './extremeFindings';
 
-// Deezer rank 0 means "no data", not "nobody listens".
+// Deezer rank 0 means "no data", not "nobody listens"; a re-recording's rank is not the song's.
 function rankedTracks(tracks: QuizTrack[]): QuizTrack[] {
-  return tracks.filter((track) => track.rank > 0);
+  return tracks.filter((track) => track.rank > 0 && !isReissueTagged(track.title, track.album));
 }
 
 function clearlyAhead(higher: number, lower: number): boolean {
@@ -19,6 +20,10 @@ function clearlyAhead(higher: number, lower: number): boolean {
 }
 
 export function longestShortest(ctx: CheckContext): Finding[] {
+  // A 0 length is "unknown"; a longest/shortest claim needs every song's real length.
+  if (ctx.tracks.some((track) => track.durationSec <= 0)) {
+    return [];
+  }
   const longestFirst = [...ctx.tracks].sort((a, b) => b.durationSec - a.durationSec);
   const gap = TEMPLATES.margins.longestGapSec;
   const shared = {
@@ -49,9 +54,12 @@ export function longestShortest(ctx: CheckContext): Finding[] {
 }
 
 function rankExtreme(ctx: CheckContext, checkId: CheckId, mostFirst: boolean): Finding[] {
-  const sorted = rankedTracks(ctx.tracks).sort((a, b) =>
-    mostFirst ? b.rank - a.rank : a.rank - b.rank,
-  );
+  const ranked = rankedTracks(ctx.tracks);
+  // "Most popular here" covers the whole playlist: skip it when any song had to be left out.
+  if (ranked.length < ctx.tracks.length) {
+    return [];
+  }
+  const sorted = ranked.sort((a, b) => (mostFirst ? b.rank - a.rank : a.rank - b.rank));
   const clearWinner = (top: QuizTrack, next: QuizTrack): boolean =>
     mostFirst ? clearlyAhead(top.rank, next.rank) : clearlyAhead(next.rank, top.rank);
 
@@ -63,6 +71,7 @@ function rankExtreme(ctx: CheckContext, checkId: CheckId, mostFirst: boolean): F
       sorted,
       clearWinner,
       valueOf: (track) => formatNumber(track.rank),
+      topLabel: 'here',
     },
     ctx.rng,
   );

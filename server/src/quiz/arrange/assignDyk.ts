@@ -1,0 +1,90 @@
+import type { Topic } from '@beatswipe/shared';
+
+import type { ArrangeItem, DykCandidate } from '../../types/arrange.types';
+import type { DidYouKnow, Rng } from '../../types/templates.types';
+import { spoilsOthers } from './spoilers';
+import { teaserFor } from './teasers';
+
+export type Slot = DykCandidate | null;
+
+function topicOf(item: ArrangeItem): Topic | null {
+  return item.stored.card.topics[0] ?? null;
+}
+
+interface Shown {
+  facts: Set<string>;
+  kinds: Set<string>;
+}
+
+function isShown(option: DykCandidate, shown: Shown): boolean {
+  const kindUsed = option.kindKey !== undefined && shown.kinds.has(option.kindKey);
+
+  return kindUsed || shown.facts.has(option.seenKey);
+}
+
+function markShown(option: DykCandidate, shown: Shown): void {
+  shown.facts.add(option.seenKey);
+  if (option.kindKey !== undefined) {
+    shown.kinds.add(option.kindKey);
+  }
+}
+
+// First candidate this quiz hasn't shown that spoils no card, its own included.
+function firstFit(options: DykCandidate[], items: ArrangeItem[], shown: Shown): Slot {
+  const fit = options.find(
+    (option) => !isShown(option, shown) && !spoilsOthers(option.touches, items, []),
+  );
+
+  return fit ?? null;
+}
+
+// Cards left empty tease the topic of a later card, once per topic.
+function addTeasers(items: ArrangeItem[], slots: Slot[], rng: Rng): Slot[] {
+  const teased = new Set<Topic>();
+
+  return slots.map((slot, index) => {
+    if (slot) {
+      return slot;
+    }
+    const later = items
+      .slice(index + 1)
+      .map(topicOf)
+      .find((topic) => topic !== null && !teased.has(topic));
+    if (!later) {
+      return null;
+    }
+    teased.add(later);
+
+    return teaserFor(later, rng);
+  });
+}
+
+export function toDidYouKnow(slot: Slot): DidYouKnow | null {
+  return slot ? { text: slot.text, sourceUrl: slot.sourceUrl } : null;
+}
+
+// Cards are in final order. `planted` is the clue, forced onto its host slot.
+export function assignSlots(
+  items: ArrangeItem[],
+  candidates: DykCandidate[][],
+  planted: { index: number; clue: DykCandidate } | null,
+  rng: Rng,
+): Slot[] {
+  const shown: Shown = { facts: new Set(), kinds: new Set() };
+  if (planted) {
+    markShown(planted.clue, shown);
+  }
+  const slots = items.map((_, index): Slot => {
+    if (planted?.index === index) {
+      return planted.clue;
+    }
+    const fit = firstFit(candidates[index] ?? [], items, shown);
+    if (fit) {
+      markShown(fit, shown);
+    }
+
+    return fit;
+  });
+
+  return addTeasers(items, slots, rng);
+}

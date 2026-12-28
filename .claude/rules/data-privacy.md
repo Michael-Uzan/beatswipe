@@ -8,3 +8,5 @@
   never the value.
 - Outbound User-Agent is the app name plus the public repo url (MusicBrainz and Wikimedia ask for a contact
   url). No email, no other personal info.
+- Committed fixtures hold no lyrics (chorus stays `null`; `server/evals/cards/lyricsIn.ts` checks it). Copied
+  Wikipedia text keeps its article URL next to it and the CC BY-SA credit in the README.

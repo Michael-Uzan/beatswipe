@@ -4,8 +4,8 @@ Paste a YouTube playlist, get a 10-card quiz about the songs in it — swipe tru
 select. Some cards come from plain templates (BPM, key, release year), the rest from Claude digging through
 Wikipedia, credits and lyrics in a bounded tool loop, with code checking every fact before it reaches you.
 
-**Status:** phase 3 — enrichment. Import a playlist, each video gets matched to a real Deezer track, then the 15
-quiz tracks get facts pulled from MusicBrainz, Deezer, GetSongBPM, Wikipedia and LRCLIB. No quiz yet.
+**Status:** phase 4 — playable template quiz, no AI yet. Import a playlist, generate a 10-card quiz from templates
+plus [reviewed anchor facts](docs/anchors.md), answer each card (graded with an explanation), then get a summary.
 
 ## Run it locally
 
@@ -120,19 +120,35 @@ curl -s -X POST localhost:4000/api/quiz/generate -H 'content-type: application/j
 ```
 
 Enriches the playlist, then builds 10 template cards (no AI yet). The response has the quiz id, the track list and
-the cards, never the answers. Fewer than 10 matched songs gets a 422 with the videos you can fix by hand.
+the cards, never the answers. `partial` is true when the quiz came out short. Fewer than 10 matched songs gets a
+422 with the videos you can fix by hand.
+
+```
+{ "quizId": "…", "partial": false,
+  "tracks": [{ "trackNumber": 1, "artist": "Alan Walker", "title": "Faded" }, …],
+  "cards": [{ "id": "c1", "format": "swipe", "text": "…", "options": null, "trackNumbers": [1],
+    "topics": ["RELEASE_HISTORY"], "origin": "template", "anchorWorld": null }, …] }
+```
+
+Answer a card with its `id`:
 
 ```
 curl -s -X POST localhost:4000/api/quiz/<quizId>/answer -H 'content-type: application/json' \
   -d '{"cardId":"c1","answer":true}'
-# { "correct": true, "correctAnswer": true, "explanation": "…", "didYouKnow": { … }, "correctOptionIds": null }
-
-curl -s localhost:4000/api/quiz/<quizId>/summary
-# { "quizId": "…", "score": 7, "total": 10, "bestStreak": 4, "cards": [ … ] }
+# { "correct": true, "correctAnswer": true, "explanation": "…",
+#   "didYouKnow": { "text": "…", "sourceUrl": "…" }, "correctOptionIds": null }
 ```
 
-Swipe cards take `true`/`false`, single cards an option id, multi cards an array of ids. Each card can be answered
-once (409 after that). Quizzes expire after 7 days.
+Swipe cards take `true`/`false`, single cards an option id, multi cards an array of ids. `didYouKnow` can be
+`null`. Each card can be answered once (409 after that). Quizzes expire after 7 days.
+
+```
+curl -s localhost:4000/api/quiz/<quizId>/summary
+# { "quizId": "…", "score": 7, "total": 10, "bestStreak": 4,
+#   "cards": [{ "card": { … }, "answer": true, "reveal": { … } }, …] }
+```
+
+The summary lists every card with your answer and its reveal; both are `null` for cards you skipped.
 
 ## Where data goes
 
@@ -145,16 +161,19 @@ Redis down just means no cache; the import still works.
 
 ## Scripts
 
-| Script                             | What it does                                 |
-| ---------------------------------- | -------------------------------------------- |
-| `pnpm lint`                        | ESLint, zero warnings                        |
-| `pnpm typecheck`                   | `tsc --noEmit` in every package              |
-| `pnpm test`                        | unit tests, offline                          |
-| `pnpm test:int`                    | integration tests against real Mongo + Redis |
-| `pnpm knip`                        | unused files, exports and deps               |
-| `pnpm format`                      | Prettier                                     |
-| `pnpm eval:free`                   | import + match eval on recordings, offline   |
-| `pnpm --filter server eval:enrich` | enrichment coverage, live network, manual    |
+| Script                                      | What it does                                                |
+| ------------------------------------------- | ----------------------------------------------------------- |
+| `pnpm lint`                                 | ESLint, zero warnings                                       |
+| `pnpm typecheck`                            | `tsc --noEmit` in every package                             |
+| `pnpm test`                                 | unit tests, offline                                         |
+| `pnpm test:int`                             | integration tests against real Mongo + Redis                |
+| `pnpm knip`                                 | unused files, exports and deps                              |
+| `pnpm format`                               | Prettier                                                    |
+| `pnpm eval:free`                            | import + match eval on recordings, offline                  |
+| `pnpm --filter server eval:enrich`          | enrichment coverage, live network, manual                   |
+| `pnpm anchors:review`                       | regenerates [docs/anchors.md](docs/anchors.md)              |
+| `pnpm cards:sample`                         | sample quizzes from the recorded fixture, with explanations |
+| `pnpm --filter server eval:record-enriched` | records the enriched fixture (keys + live sources)          |
 
 ## Layout
 
@@ -216,3 +235,7 @@ Full design and build phases: [docs/superpowers/specs/2026-12-16-playlist-quiz-d
 ## Credits
 
 BPM and key data by [GetSongBPM](https://getsongbpm.com).
+
+The enriched fixture in `server/evals/datasets/cards/` includes text excerpts from Wikipedia, licensed
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The link to each article is kept in the fixture
+next to its text. No lyrics are stored in git.

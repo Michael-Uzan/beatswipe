@@ -13,7 +13,6 @@ const ANCHOR_CHECK_IDS = new Set<string>([
   CHECK_ID.anchorRate,
   CHECK_ID.anchorCount,
   CHECK_ID.anchorDistance,
-  CHECK_ID.anchorFact,
 ]);
 
 const SPARSE = Array.from({ length: 12 }, (_, index) =>
@@ -43,7 +42,8 @@ describe('SONG_CHECKS', () => {
       SONG_CHECKS.flatMap((check) => check(contextOf(rich))).map((finding) => finding.checkId),
     );
 
-    expect(ids.has(CHECK_ID.titleTrack)).toBe(true);
+    expect(ids.has('titleTrack' as never)).toBe(false);
+    expect(Object.keys(CHECK_ID)).not.toContain('titleTrack');
     expect([...ids].some((id) => ANCHOR_CHECK_IDS.has(id))).toBe(false);
   });
 });

@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { ANCHOR_WORLD } from '@beatswipe/shared';
 
 import { ANCHOR_KIND, ANCHOR_STATUS } from '../consts/anchor.consts';
+import { NO_SUBJECT_START } from '../consts/didYouKnow.consts';
 
 const sourceSchema = z.object({
   url: z.url(),
@@ -19,10 +20,17 @@ export const anchorSchema = z
     value: z.number().nullable(),
     range: z.object({ min: z.number(), max: z.number() }).nullable(),
     truth: z.boolean().optional(),
+    artist: z.string().trim().min(1).optional(),
     unit: z.string(),
     subject: z.string().trim().min(1),
     fact: z.string().trim().min(1),
-    didYouKnow: z.string().trim().min(1),
+    didYouKnow: z
+      .string()
+      .trim()
+      .min(1)
+      .refine((text) => !NO_SUBJECT_START.test(text), {
+        error: 'did-you-know must name its subject',
+      }),
     sources: z.array(sourceSchema).min(1),
   })
   .refine(

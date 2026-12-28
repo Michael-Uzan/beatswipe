@@ -1,23 +1,28 @@
 import { TEMPLATES } from '../../config/templates.config';
 import { ANCHOR_KIND, COMPARISON, ONE_WAY_UNITS } from '../../consts/anchor.consts';
+import { MEASURE_FACT } from '../../consts/cardFacts.consts';
 import { CHECK_ID, DIFFICULTY } from '../../consts/templates.consts';
 import type { Anchor, AnchorKind, Comparison, Measure } from '../../types/anchor.types';
 import type { CheckId, Finding } from '../../types/templates.types';
 import { formatDuration } from '../../utils/duration.utils';
 import { formatNumber } from '../../utils/number.utils';
-import { swipeAnswer } from '../checks/checks.utils';
+import { swipeAnswer, yearsText } from '../checks/checks.utils';
 
 const METRES_PER_KM = 1000;
 
-export const ANCHOR_CHECK_ID: Record<AnchorKind, CheckId> = {
+const ANCHOR_CHECK_ID: Record<Exclude<AnchorKind, typeof ANCHOR_KIND.fact>, CheckId> = {
   duration: CHECK_ID.anchorDuration,
   year: CHECK_ID.anchorYear,
   span: CHECK_ID.anchorSpan,
   rate: CHECK_ID.anchorRate,
   count: CHECK_ID.anchorCount,
   distance: CHECK_ID.anchorDistance,
-  fact: CHECK_ID.anchorFact,
 };
+
+// Fact anchors have no song in them, so they have no check and make no card.
+export function anchorCheckId(anchor: Anchor): CheckId | null {
+  return anchor.kind === ANCHOR_KIND.fact ? null : ANCHOR_CHECK_ID[anchor.kind];
+}
 
 export function formatMeasureValue(kind: AnchorKind, value: number): string {
   if (kind === ANCHOR_KIND.duration) {
@@ -91,9 +96,6 @@ function truthAndCount(
   anchor: Anchor,
   comparison: Comparison,
 ): { truth: boolean | null; n: number | null } {
-  if (anchor.kind === ANCHOR_KIND.fact) {
-    return { truth: comparison === COMPARISON.fact ? (anchor.truth ?? null) : null, n: null };
-  }
   if (measure.kind !== anchor.kind) {
     return { truth: null, n: null };
   }
@@ -135,20 +137,22 @@ export function compareToAnchor(
   anchor: Anchor,
   comparison: Comparison,
 ): Finding | null {
+  const checkId = anchorCheckId(anchor);
   const { truth, n } = truthAndCount(measure, anchor, comparison);
   const oneWay = ONE_WAY_UNITS.includes(measure.unit);
-  if (truth === null || (oneWay && (comparison !== COMPARISON.more || !truth))) {
+  if (!checkId || truth === null || (oneWay && (comparison !== COMPARISON.more || !truth))) {
     return null;
   }
   const slots: Record<string, string> = {
     ...anchorSlots(anchor, comparison),
     measure: measure.label,
     measureValue: formatMeasureValue(measure.kind, measure.value),
+    measureYears: yearsText(measure.value),
     unit: measure.unit,
     ...(n === null ? {} : { n: String(n) }),
   };
   const finding: Finding = {
-    checkId: ANCHOR_CHECK_ID[anchor.kind],
+    checkId,
     topic: measure.topic,
     trackNumbers: measure.trackNumbers,
     trackIsrcs: measure.trackIsrcs,
@@ -157,7 +161,7 @@ export function compareToAnchor(
     difficulty: DIFFICULTY.obvious,
     anchorId: anchor.id,
     anchorWorld: anchor.world,
-    usedFacts: [],
+    usedFacts: [MEASURE_FACT[measure.unit]],
   };
 
   return finding;

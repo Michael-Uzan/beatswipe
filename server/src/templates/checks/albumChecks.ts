@@ -33,23 +33,6 @@ export function sameAlbum(ctx: CheckContext): Finding[] {
   );
 }
 
-export function titleTrack(ctx: CheckContext): Finding[] {
-  return ctx.tracks
-    .filter(
-      (track) => baseTitle(track.title) !== '' && baseTitle(track.title) === baseTitle(track.album),
-    )
-    .map((track) =>
-      songFinding({
-        checkId: CHECK_ID.titleTrack,
-        topic: TOPIC.songStats,
-        tracks: [track],
-        answer: swipeAnswer(true),
-        slots: { track: trackLabel(track), album: track.album },
-        usedFacts: [FACT_KEY.album],
-      }),
-    );
-}
-
 export function artistMost(ctx: CheckContext): Finding[] {
   const byArtist = new Map<string, QuizTrack[]>();
   for (const track of ctx.tracks) {

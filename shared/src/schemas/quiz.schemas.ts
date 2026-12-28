@@ -51,7 +51,10 @@ export const revealSchema = z
     correct: z.boolean(),
     correctAnswer: answerValueSchema,
     explanation: z.string().min(1),
-    didYouKnow: z.object({ text: z.string().min(1), sourceUrl: z.string().nullable() }).strict(),
+    didYouKnow: z
+      .object({ text: z.string().min(1), sourceUrl: z.string().nullable() })
+      .strict()
+      .nullable(),
     correctOptionIds: z.array(z.string()).nullable(),
   })
   .strict();

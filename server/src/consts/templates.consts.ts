@@ -31,15 +31,12 @@ export const CHECK_ID = {
   fillBlank: 'fillBlank',
   sharedBlank: 'sharedBlank',
   wordListMention: 'wordListMention',
-  fewWords: 'fewWords',
-  mostLove: 'mostLove',
   longest: 'longest',
   shortest: 'shortest',
   mostPopular: 'mostPopular',
   hiddenGem: 'hiddenGem',
   popularDespiteAge: 'popularDespiteAge',
   sameAlbum: 'sameAlbum',
-  titleTrack: 'titleTrack',
   artistMost: 'artistMost',
   anchorDuration: 'anchorDuration',
   anchorYear: 'anchorYear',
@@ -47,7 +44,6 @@ export const CHECK_ID = {
   anchorRate: 'anchorRate',
   anchorCount: 'anchorCount',
   anchorDistance: 'anchorDistance',
-  anchorFact: 'anchorFact',
 } as const;
 
 export const DIFFICULTY = { obvious: 'obvious', near: 'near' } as const;
@@ -57,7 +53,12 @@ export const FACT_KEY = {
   writers: 'writers',
   tempo: 'tempo',
   album: 'album',
+  artist: 'artist',
   year: 'year',
+  key: 'key',
+  length: 'length',
+  chorus: 'chorus',
+  rank: 'rank',
 } as const;
 
 export const SHIFT_KIND = { years: 'years', bpm: 'bpm', durationSec: 'durationSec' } as const;

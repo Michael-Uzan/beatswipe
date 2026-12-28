@@ -36,7 +36,20 @@ async function seedPlaylist(mongoUrl: string): Promise<string> {
     const releaseDate = releaseDateOf(index + 1);
     const deezerRelease = { status: SOURCE_STATUS.found, at, data: { releaseDate } };
     await tracks.saveEnrichment(record.isrc, { source: 'deezerRelease', result: deezerRelease });
-    for (const source of ['musicbrainz', 'wikipedia', 'lyrics'] as const) {
+    const musicbrainz = {
+      status: SOURCE_STATUS.found,
+      at,
+      data: {
+        recordingId: `r${index}`,
+        firstReleaseDate: releaseDate,
+        writers: [],
+        producers: [],
+        isCover: false,
+        basedOn: [],
+      },
+    };
+    await tracks.saveEnrichment(record.isrc, { source: 'musicbrainz', result: musicbrainz });
+    for (const source of ['wikipedia', 'lyrics'] as const) {
       await tracks.saveEnrichment(record.isrc, { source, result: notFound });
     }
   }

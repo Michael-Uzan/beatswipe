@@ -42,12 +42,6 @@ export const ANCHOR_LENGTH_WORDING: AnchorWordingTable = {
         explanation: '{Measure} runs {measureValue}, enough for {n} × {anchorValue}.',
       },
     },
-    fact: {
-      swipe: {
-        prompts: ['True or false, while {measure} plays: {fact}', '{fact} Fact or fake?'],
-        explanation: 'That statement is {verdict}.',
-      },
-    },
   },
   [MEASURE_UNIT.year]: {
     before: {

@@ -33,11 +33,6 @@ export const WRITERS: MeasureSpec = {
   unit: MEASURE_UNIT.writers,
   topic: TOPIC.artistsCredits,
 };
-export const WORDS: MeasureSpec = {
-  kind: ANCHOR_KIND.count,
-  unit: MEASURE_UNIT.chorusWords,
-  topic: TOPIC.lyrics,
-};
 export const MINUTES: MeasureSpec = {
   kind: ANCHOR_KIND.count,
   unit: MEASURE_UNIT.wholeMinutes,

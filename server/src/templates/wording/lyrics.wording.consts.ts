@@ -42,19 +42,4 @@ export const LYRICS_WORDING: WordingTable = {
       explanation: '{Answer}.',
     },
   },
-  fewWords: {
-    swipe: {
-      prompts: [
-        'The chorus of {track} uses fewer than {words} different words: "{chorus}"',
-        'Fewer than {words} different words make up this chorus of {track}: "{chorus}"',
-      ],
-      explanation: 'It uses {A.chorusWords} different words.',
-    },
-  },
-  mostLove: {
-    single: {
-      prompts: ['Which chorus says "{word}" the most?', 'Whose chorus is the most "{word}"-heavy?'],
-      explanation: '{Answer} says "{word}" {count} times.',
-    },
-  },
 };

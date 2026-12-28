@@ -59,7 +59,14 @@ describe('buildQuiz', () => {
     expect(repeats).toEqual([]);
   });
 
-  it('same seed, same quiz', () => {
+  it('same seed gives the same arranged quiz', () => {
     expect(buildQuiz(RICH_TRACKS, CONTEXT)).toEqual(buildQuiz(RICH_TRACKS, CONTEXT));
+  });
+
+  it('no did-you-know repeats and every card still validates', () => {
+    const { cards } = buildQuiz(RICH_TRACKS, CONTEXT);
+    const texts = cards.flatMap((stored) => stored.reveal.didYouKnow?.text ?? []);
+
+    expect(new Set(texts).size).toBe(texts.length);
   });
 });

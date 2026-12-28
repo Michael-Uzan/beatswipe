@@ -1,10 +1,13 @@
 import { CARD_FORMAT, TOPIC } from '@beatswipe/shared';
 import { describe, expect, it } from 'vitest';
 
-import { exactQuiz, pickFinding } from './pick.fixtures';
+import { CHECK_ID, FACT_KEY } from '../../consts/templates.consts';
+import { createRng } from '../../utils/random.utils';
+import { exactQuiz, NO_HISTORY, pickFinding } from './pick.fixtures';
+import { pickCards } from './pickCards';
 import { fitsRules, RELAX_LEVELS } from './pickRules';
 
-const [STRICT, TOPIC_RELAXED, FORMAT_RELAXED, LOOSEST] = RELAX_LEVELS;
+const [STRICT, TOPIC_RELAXED, FORMAT_RELAXED, TRACK_RELAXED, LOOSEST] = RELAX_LEVELS;
 
 describe('fitsRules', () => {
   it('a check gives one card, even with every rule relaxed', () => {
@@ -59,5 +62,39 @@ describe('fitsRules', () => {
 
     expect(fitsRules(onTrackOne, fourth, FORMAT_RELAXED)).toBe(false);
     expect(fitsRules(onTrackOne, fourth, LOOSEST)).toBe(true);
+  });
+
+  it('two cards on the same song fact are not picked together', () => {
+    const first = { ...pickFinding(0), usedFacts: [FACT_KEY.chorus] };
+    const second = { ...pickFinding(1), usedFacts: [FACT_KEY.chorus], trackNumbers: [1] };
+    const otherTrack = { ...pickFinding(2), usedFacts: [FACT_KEY.chorus], trackNumbers: [2] };
+    const first1 = { ...first, trackNumbers: [1] };
+
+    expect(fitsRules([first1], second, TRACK_RELAXED)).toBe(false);
+    expect(fitsRules([first1], otherTrack, TRACK_RELAXED)).toBe(true);
+  });
+
+  it('the fact rule is the last one to relax', () => {
+    const first = { ...pickFinding(0), usedFacts: [FACT_KEY.chorus], trackNumbers: [1] };
+    const second = { ...pickFinding(1), usedFacts: [FACT_KEY.chorus], trackNumbers: [1] };
+
+    expect(RELAX_LEVELS.slice(0, -1).every((level) => level.factSpread)).toBe(true);
+    expect(fitsRules([first], second, LOOSEST)).toBe(true);
+  });
+
+  it('two DJ cards never share a quiz', () => {
+    const mix = { ...pickFinding(0), checkId: CHECK_ID.djMix };
+    const stops = { ...pickFinding(1), checkId: CHECK_ID.dancefloorStops };
+
+    expect(fitsRules([mix], stops, LOOSEST)).toBe(false);
+  });
+
+  it('a quiz short on families ends partial, not stuck', () => {
+    const sides = [CHECK_ID.oldest, CHECK_ID.newest];
+    const findings = sides.map((checkId, index) => ({ ...pickFinding(index), checkId }));
+    const { picked, partial } = pickCards(findings, NO_HISTORY, createRng('families'));
+
+    expect(picked).toHaveLength(1);
+    expect(partial).toBe(true);
   });
 });

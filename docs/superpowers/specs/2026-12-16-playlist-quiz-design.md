@@ -304,8 +304,8 @@ Each phase ends with a **review gate**: files explained, a proof (Postman reques
 | 1 | YouTube adapter + title parser (pure fns, ~60-title fixture tests) + match eval dataset started | `POST /api/playlists/import` returns parsed artist/title per video |
 | 2 | Deezer matching + `tracks`/`playlists` storage + Redis cache + manual fix endpoint | import returns `matched 9/10` + unmatched list; second call served from cache |
 | 3 | Enrichment: GetSongBPM, Wikipedia, MusicBrainz, LRCLIB + chorus extraction | debug endpoint shows enriched track; lyrics only in Redis |
-| 4 | Prescan + template engine + quiz sessions + `/answer` + `/summary` — **fully playable, 100% template quiz, no AI** | play a full quiz in Postman |
-| 5 | Agent loop + tools + structured final output + prompt caching + token logging | `/generate` returns 6 AI + 4 template cards; logs show rounds and tokens |
+| 4 | Template engine + quiz sessions + `/answer` + `/summary` — **fully playable, 100% template quiz, no AI** (prescan moved to phase 5) | play a full quiz in Postman |
+| 5 | Prescan + agent loop + tools + structured final output + prompt caching + token logging | `/generate` returns 6 AI + 4 template cards; logs show rounds and tokens |
 | 6 | Verifier + Haiku judge + backfill; card pool + replay selection; judge accuracy check on ~30 labeled cards; Haiku vs Sonnet comparison | rejected cards logged with reason; replay serves new cards with no Claude call; a second playlist sharing songs reuses their cards |
 | 7 | Hardening: rate limiting, error shapes, Postman collection, README | collection runs clean |
 | 8 | Frontend: React swipe cards, single/multi, audio preview, results, GetSongBPM credit | play end to end in the browser |

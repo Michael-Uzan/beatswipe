@@ -1,9 +1,20 @@
 import { type ImportedVideo, MATCH_STATUS, MATCH_VIA } from '@beatswipe/shared';
 
+import { SOURCE_STATUS } from '../consts/enrich.consts';
 import type { NewPlaylist, TrackRecord } from '../types/store.types';
 
-// Years, lengths and ranks only: enough for 10 template cards with no other source.
+// Years (MusicBrainz-dated, as card years need), lengths and ranks: enough for 10 template cards.
 export function playlistTrack(index: number): TrackRecord {
+  const data = {
+    recordingId: `r${index}`,
+    firstReleaseDate: releaseDateOf(index),
+    writers: [],
+    producers: [],
+    isCover: false,
+    basedOn: [],
+  };
+  const musicbrainz = { status: SOURCE_STATUS.found, at: new Date('2026-12-20T10:00:00Z'), data };
+
   return {
     isrc: `QZTEST${String(index).padStart(6, '0')}`,
     deezerId: 9000 + index,
@@ -14,6 +25,7 @@ export function playlistTrack(index: number): TrackRecord {
     durationSec: 150 + index * 15,
     rank: 100_000 * index,
     matchedAt: new Date('2026-12-20T10:00:00Z'),
+    enrichment: { musicbrainz },
   };
 }
 

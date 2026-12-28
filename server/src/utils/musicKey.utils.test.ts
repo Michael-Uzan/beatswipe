@@ -52,4 +52,21 @@ describe('musicKey utils', () => {
     expect(sameKey(minor('A'), minor('A'))).toBe(true);
     expect(sameKey(minor('A'), major('A'))).toBe(false);
   });
+
+  it('keys are spelled like musicians write them', () => {
+    expect(formatKey(minor('A#'))).toBe('Bb minor');
+    expect(formatKey(major('A#'))).toBe('Bb major');
+    expect(formatKey(major('C#'))).toBe('Db major');
+    expect(formatKey(minor('C#'))).toBe('C# minor');
+    expect(formatKey(minor('D#'))).toBe('Eb minor');
+    expect(formatKey(major('G#'))).toBe('Ab major');
+    expect(formatKey(major('F#'))).toBe('F# major');
+    expect(formatKey(minor('G#'))).toBe('G# minor');
+  });
+
+  it('flat spelling leaves key maths alone', () => {
+    expect(camelotOf(minor('A#'))).toBe('3A');
+    expect(relativeOf(minor('A#'))).toEqual(major('C#'));
+    expect(sameKey(minor('A#'), minor('A#'))).toBe(true);
+  });
 });

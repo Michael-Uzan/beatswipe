@@ -31,7 +31,12 @@ function releaseFinding(checkId: CheckId, tracks: DatedTrack[]): ReleaseBase {
 }
 
 export function oldestNewest(ctx: CheckContext): Finding[] {
-  const oldestFirst = [...datedTracks(ctx.tracks)].sort((a, b) => a.year - b.year);
+  const dated = datedTracks(ctx.tracks);
+  // "The oldest here" covers the whole playlist: skip it when any year is unknown.
+  if (dated.length < ctx.tracks.length) {
+    return [];
+  }
+  const oldestFirst = [...dated].sort((a, b) => a.year - b.year);
   const newestFirst = [...oldestFirst].reverse();
 
   const shared = {

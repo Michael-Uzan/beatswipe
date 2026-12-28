@@ -27,7 +27,7 @@ export const STATS_WORDING: WordingTable = {
         '{Track} is the most popular song here on Deezer.',
         "{Track} is this playlist's biggest hit on Deezer.",
       ],
-      explanation: 'Deezer rank (higher = more popular): {track} {value}, the top song {topValue}.',
+      explanation: 'Deezer rank (higher = more popular): {track} {value}, the highest {topValue}.',
     },
     single: {
       prompts: ['Which of these is the most popular on Deezer?', 'Which one is the biggest hit?'],
@@ -66,12 +66,6 @@ export const STATS_WORDING: WordingTable = {
         '{TrackA} and {trackB} came out together on one album.',
       ],
       explanation: 'Both are on "{album}".',
-    },
-  },
-  titleTrack: {
-    swipe: {
-      prompts: ['{Track} is the title track of its album.', '{Track} gave its name to its album.'],
-      explanation: '{Track} is on the album "{album}".',
     },
   },
   artistMost: {

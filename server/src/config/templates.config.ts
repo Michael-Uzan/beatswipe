@@ -1,4 +1,46 @@
+import { CHECK_ID } from '../consts/templates.consts';
+import type { CheckId } from '../types/templates.types';
+
+// Words that mark a re-release or re-recording when they sit in brackets or after " - ".
+export const REISSUE_TAGS = [
+  'version',
+  'remaster',
+  'remastered',
+  're-record',
+  're-recorded',
+  'anniversary',
+  'deluxe',
+  'live',
+  'synthesis',
+  'radio edit',
+  'edit',
+  'mono',
+  'stereo',
+];
+
+// Words that mark a re-recording; its MusicBrainz date is the new recording's, so no card year.
+export const RERECORD_TAGS = [
+  're-record',
+  're-recorded',
+  'synthesis',
+  "taylor's version",
+  'taylor\u2019s version',
+];
+
 export const TEMPLATES = {
+  // Checks that ask two sides of one idea share a family; a quiz shows one card per family.
+  checkFamilies: {
+    [CHECK_ID.djMix]: 'djMix',
+    [CHECK_ID.dancefloorStops]: 'djMix',
+    [CHECK_ID.parent]: 'age',
+    [CHECK_ID.siblings]: 'age',
+    [CHECK_ID.oldest]: 'yearExtreme',
+    [CHECK_ID.newest]: 'yearExtreme',
+    [CHECK_ID.longest]: 'lengthExtreme',
+    [CHECK_ID.shortest]: 'lengthExtreme',
+    [CHECK_ID.mostPopular]: 'rank',
+    [CHECK_ID.hiddenGem]: 'rank',
+  } as Partial<Record<CheckId, string>>,
   cardsPerQuiz: 10,
   formatCounts: { swipe: 5, single: 3, multi: 2 },
   maxAnchorCards: 3,
@@ -34,6 +76,7 @@ export const TEMPLATES = {
     cpr: { min: 100, max: 120 },
     house: { min: 120, max: 130 },
   },
+  arrange: { linkMaxShare: 0.2, linkMinCount: 2 },
   tuningNote: { tonic: 'A', hz: 440 },
   anchors: {
     soundMetresPerSec: 343,
@@ -42,15 +85,12 @@ export const TEMPLATES = {
     maxGapPairs: 10,
     ratioMargin: 0.1,
     minFitsTimes: 2,
+    maxRatio: 2,
   },
   credits: { manyWriters: 4, footballTeamPlayers: 11 },
   lyrics: {
     blankMinLetters: 4,
     sharedBlankMaxChoruses: 3,
-    fewWordsBelow: 10,
-    fewWordsSkip: { min: 9, max: 11 },
-    countedWord: 'love',
-    countedWordMin: 2,
     multiCorrect: 2,
   },
   margins: {

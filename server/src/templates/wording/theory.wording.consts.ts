@@ -47,7 +47,7 @@ export const THEORY_WORDING: WordingTable = {
         '{TrackA} into {trackB}: a smooth DJ blend.',
       ],
       explanation:
-        '{TrackA}: {A.bpm} BPM in {A.key} ({A.camelot}). {TrackB}: {B.bpm} BPM in {B.key} ({B.camelot}). Smooth mixes need close tempos and neighbouring keys.',
+        '{TrackA}: {A.bpm} BPM in {A.key} ({A.camelot}). {TrackB}: {B.bpm} BPM in {B.key} ({B.camelot}). Smooth blend: tempos within {smoothPct}% and keys next to each other on the Camelot wheel.',
     },
   },
   dancefloorStops: {
@@ -85,7 +85,8 @@ export const THEORY_WORDING: WordingTable = {
         '{Track} is in {note} — the note orchestras tune to ({hz} Hz).',
         "{Track}'s home note is {note}, the {hz} Hz tuning note.",
       ],
-      explanation: '{Track} is in {A.key}.',
+      explanation:
+        '{Track} is in {A.key}. Orchestras tune to {note} ({hz} Hz) so every instrument plays in tune together.',
     },
   },
 };

@@ -5,13 +5,8 @@ import { CARD_FORMAT } from '@beatswipe/shared';
 import { CHECK_ID } from '../../consts/templates.consts';
 import type { Finding, QuizTrack } from '../../types/templates.types';
 import { contextOf, quizTrack } from './checks.fixtures';
-import {
-  footballTeamWriters,
-  manyWriters,
-  sameProducer,
-  sharedWriter,
-  wroteAlone,
-} from './creditChecks';
+import { footballTeamWriters, manyWriters, sameProducer, wroteAlone } from './creditChecks';
+import { sharedWriter } from './sharedWriterChecks';
 
 const TWELVE = Array.from({ length: 12 }, (_, index) => `Writer ${index}`);
 

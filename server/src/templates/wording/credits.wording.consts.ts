@@ -40,11 +40,18 @@ export const CREDITS_WORDING: WordingTable = {
         '{TrackA} and {trackB} share a writer.',
         'Someone helped write both {trackA} and {trackB}.',
       ],
-      explanation: '{Writer} is credited on both.',
+      explanation: '{Credit}',
     },
     multi: {
       prompts: ['Which two songs share a writer?', 'Pick the songs with a writer in common.'],
-      explanation: '{Answer} — {writer} is credited on both.',
+      explanation: '{Answer} — {credit}',
     },
   },
 };
+
+export const SHARED_WRITER_LINE = {
+  singerAlone: '{singer} wrote both.',
+  singerWith: '{singer} wrote both, with {names}.',
+  one: '{names} is credited on both.',
+  many: '{names} are credited on both.',
+} as const;
