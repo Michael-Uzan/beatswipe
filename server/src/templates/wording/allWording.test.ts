@@ -10,6 +10,7 @@ import { fillSlots } from '../render/fillSlots';
 import { RENDER_ANCHORS, RICH_TRACKS } from '../render/render.fixtures';
 import { wordingFor } from '../render/wordingFor';
 import type { Finding, Wording } from '../../types/templates.types';
+import { MEASURE_UNIT } from '../../consts/anchor.consts';
 import { CHECK_ID } from '../../consts/templates.consts';
 import { ANCHOR_WORDING, SONG_WORDING } from './allWording';
 
@@ -81,6 +82,46 @@ describe('wording tables', () => {
         for (const name of leaky) {
           expect(prompt.includes(`{${name}}`), `${finding.checkId}: ${prompt}`).toBe(false);
         }
+      }
+    }
+  });
+
+  it('no check counts chorus words', () => {
+    const counted = findings.filter(
+      (finding) =>
+        ['fewWords', 'mostLove'].includes(finding.checkId) ||
+        Object.values(finding.slots).some((value) =>
+          value.includes('different words in its chorus'),
+        ),
+    );
+
+    expect(counted).toEqual([]);
+    expect(Object.keys(CHECK_ID)).not.toContain('fewWords');
+    expect(Object.values(MEASURE_UNIT)).not.toContain('different words in its chorus');
+  });
+
+  it('every generation prompt states the birth years', () => {
+    for (const [format, wording] of Object.entries(SONG_WORDING.generation ?? {})) {
+      for (const prompt of wording.prompts) {
+        expect(prompt.includes('{generationYears}'), `${format}: ${prompt}`).toBe(true);
+      }
+    }
+  });
+
+  it('threshold cards state their threshold', () => {
+    const required: [keyof typeof SONG_WORDING, string][] = [
+      ['ageAnchorLegal', '{legalAge}'],
+      ['runTempo', '{above}'],
+      ['cprTempo', '{min}'],
+      ['cprTempo', '{max}'],
+      ['houseTempo', '{min}'],
+      ['houseTempo', '{max}'],
+      ['parent', '{parentGap}'],
+      ['siblings', '{siblingsGap}'],
+    ];
+    for (const [checkId, slot] of required) {
+      for (const prompt of SONG_WORDING[checkId]?.swipe?.prompts ?? []) {
+        expect(prompt.includes(slot), `${checkId} ${slot}: ${prompt}`).toBe(true);
       }
     }
   });

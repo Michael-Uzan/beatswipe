@@ -1,6 +1,7 @@
 import type { EnrichSource, ReleaseYear, SourceOutcome } from '@beatswipe/shared';
 
 import type { KEY_MODE, SOURCE_STATUS } from '../consts/enrich.consts';
+import type { PITCH_CLASSES } from '../consts/musicKey.consts';
 import type { DeezerClient } from './deezer.types';
 import type { GetsongbpmClient } from './getsongbpm.types';
 import type { LrclibClient } from './lrclib.types';
@@ -26,6 +27,8 @@ export interface DeezerReleaseData {
 }
 
 export type KeyMode = (typeof KEY_MODE)[keyof typeof KEY_MODE];
+
+export type PitchClass = (typeof PITCH_CLASSES)[number];
 
 export interface MusicalKey {
   tonic: string;

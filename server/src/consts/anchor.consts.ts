@@ -18,7 +18,6 @@ export const COMPARISON = {
   after: 'after',
   inside: 'inside',
   outside: 'outside',
-  fact: 'fact',
 } as const;
 
 export const MEASURE_UNIT = {
@@ -28,7 +27,6 @@ export const MEASURE_UNIT = {
   yearsApart: 'years apart',
   bpm: 'BPM',
   writers: 'writers',
-  chorusWords: 'different words in its chorus',
   wholeMinutes: 'whole minutes',
   soundMetres: 'metres of sound travel',
   walkingMetres: 'metres of walking',

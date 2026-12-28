@@ -4,7 +4,6 @@ import type { QuizCard, Reveal } from '@beatswipe/shared';
 import type { CardAnswer, Finding, RenderContext, StoredCard } from '../../types/templates.types';
 import { fingerprintOf } from '../fingerprint';
 import { cardSlots } from './cardSlots';
-import { didYouKnowFor } from './didYouKnowFor';
 import { fillSlots } from './fillSlots';
 import { wordingFor } from './wordingFor';
 
@@ -39,7 +38,7 @@ export function renderCard(finding: Finding, id: string, ctx: RenderContext): St
   const reveal: StoredCard['reveal'] = {
     ...revealAnswer(answer),
     explanation: fillSlots(wording.explanation, slots),
-    didYouKnow: didYouKnowFor(finding, ctx.tracks, ctx.anchors, ctx.rng, ctx.seenFacts),
+    didYouKnow: null,
   };
   const stored: StoredCard = {
     card,
@@ -53,17 +52,9 @@ export function renderCard(finding: Finding, id: string, ctx: RenderContext): St
   return stored;
 }
 
-// A whole quiz: each card's did-you-know is kept out of the cards after it.
 export function renderCards(
   items: { finding: Finding; id: string }[],
   ctx: RenderContext,
 ): StoredCard[] {
-  const seenFacts = new Set(ctx.seenFacts);
-
-  return items.map(({ finding, id }) => {
-    const stored = renderCard(finding, id, { ...ctx, seenFacts });
-    seenFacts.add(stored.reveal.didYouKnow.text);
-
-    return stored;
-  });
+  return items.map(({ finding, id }) => renderCard(finding, id, ctx));
 }

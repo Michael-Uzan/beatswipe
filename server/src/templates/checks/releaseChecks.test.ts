@@ -3,8 +3,10 @@ import { describe, expect, it } from 'vitest';
 import { TOPIC } from '@beatswipe/shared';
 
 import { FACT_KEY } from '../../consts/templates.consts';
+import { createRng } from '../../utils/random.utils';
+import { renderCard } from '../render/renderCard';
 import type { Check } from '../../types/templates.types';
-import { contextOf, tracksWithYears } from './checks.fixtures';
+import { contextOf, quizTrack, tracksWithYears, TEST_YEAR } from './checks.fixtures';
 import { ageAnchorLegal, generation, parentSiblings } from './releaseAgeChecks';
 import { decadeSong, oldestNewest, orderOfThree, tenYearsLater } from './releaseOrderChecks';
 
@@ -18,6 +20,16 @@ const RELEASE_CHECKS: Check[] = [
   generation,
 ];
 const YEARS = [1962, 1975, 1979, 1988, 1993, 2001, 2004, 2009, 2015, 2021, null];
+
+function explainAge(age: number): string {
+  const tracks = [quizTrack(1, { year: TEST_YEAR - age })];
+  const [finding] = ageAnchorLegal(contextOf(tracks));
+  if (!finding) {
+    throw new Error('no age card');
+  }
+
+  return renderCard(finding, 'c', { tracks, rng: createRng('s'), anchors: [] }).reveal.explanation;
+}
 
 describe('release history checks', () => {
   it('every finding is a release-history song card built on known years', () => {
@@ -39,5 +51,17 @@ describe('release history checks', () => {
       RELEASE_CHECKS.map((check) => check(contextOf(tracksWithYears(YEARS), 'same')));
 
     expect(run()).toEqual(run());
+  });
+
+  it('one year is singular', () => {
+    expect(explainAge(1)).toContain('about 1 year old');
+    expect(explainAge(7)).toContain('about 7 years old');
+  });
+
+  it('a song from this year came out this year', () => {
+    const explanation = explainAge(0);
+
+    expect(explanation).toContain('came out this year');
+    expect(explanation).not.toContain('0 years');
   });
 });

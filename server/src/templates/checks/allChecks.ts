@@ -1,15 +1,10 @@
 import type { Check } from '../../types/templates.types';
-import { artistMost, sameAlbum, titleTrack } from './albumChecks';
-import { fewWords, mostLove, wordListMention } from './chorusWordChecks';
+import { artistMost, sameAlbum } from './albumChecks';
+import { wordListMention } from './chorusWordChecks';
 import { fillBlank, sharedBlank, whichChorus } from './chorusChecks';
 import { basedOn, isCover, whichIsCover } from './coverChecks';
-import {
-  footballTeamWriters,
-  manyWriters,
-  sameProducer,
-  sharedWriter,
-  wroteAlone,
-} from './creditChecks';
+import { footballTeamWriters, manyWriters, sameProducer, wroteAlone } from './creditChecks';
+import { sharedWriter } from './sharedWriterChecks';
 import { minorMajor, relativeKeys, sharedKey, tuningNote, whichKey } from './keyChecks';
 import { ageAnchorLegal, generation, parentSiblings } from './releaseAgeChecks';
 import { decadeSong, oldestNewest, orderOfThree, tenYearsLater } from './releaseOrderChecks';
@@ -46,13 +41,10 @@ export const SONG_CHECKS: readonly Check[] = [
   fillBlank,
   sharedBlank,
   wordListMention,
-  fewWords,
-  mostLove,
   longestShortest,
   mostPopular,
   hiddenGem,
   popularDespiteAge,
   sameAlbum,
-  titleTrack,
   artistMost,
 ];

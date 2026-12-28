@@ -35,6 +35,32 @@ describe('key checks', () => {
     expect(labels.filter((label) => label === 'A minor')).toHaveLength(1);
   });
 
+  it('which-key options mix major and minor when the playlist has both', () => {
+    const tracks = [
+      keyed(1, 'D'),
+      keyed(2, 'G'),
+      keyed(3, 'A'),
+      keyed(4, 'F'),
+      keyed(5, 'A', KEY_MODE.minor),
+    ];
+    const singles = whichKey(contextOf(tracks));
+    const modesOf = (finding: Finding): string[] =>
+      finding.answer.format === CARD_FORMAT.single
+        ? finding.answer.options.map((option) => option.label.split(' ')[1] ?? '')
+        : [];
+
+    expect(singles.length).toBeGreaterThan(0);
+    for (const single of singles) {
+      const modes = modesOf(single);
+      const answerId = single.answer.format === CARD_FORMAT.single ? single.answer.correctId : '';
+      const real = single.answer.format === CARD_FORMAT.single ? single.answer.options : [];
+      const realMode = real.find((option) => option.id === answerId)?.label.split(' ')[1];
+
+      expect(modes.filter((mode) => mode === realMode).length).toBeGreaterThanOrEqual(2);
+      expect(modes.filter((mode) => mode !== realMode).length).toBeGreaterThanOrEqual(1);
+    }
+  });
+
   it('a track with bpm but no key gives tempo cards only', () => {
     const tracks = [quizTrack(1, { bpm: 110 }), quizTrack(2, { bpm: 170 })];
     const context = contextOf(tracks);

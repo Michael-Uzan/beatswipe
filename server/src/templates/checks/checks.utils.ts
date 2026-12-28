@@ -27,6 +27,18 @@ export interface SongFindingInput {
   difficulty?: Difficulty;
 }
 
+export function yearsText(count: number): string {
+  return count === 1 ? '1 year' : `${String(count)} years`;
+}
+
+// '"Name"' without feat./bracket tags or a " - Remastered" tail.
+export function quotedTitle(name: string): string {
+  const withoutBrackets = name.replace(/\s*[([][^)\]]*[)\]]/g, '');
+  const short = (withoutBrackets.split(' - ')[0] ?? '').trim();
+
+  return `"${short || name.trim()}"`;
+}
+
 export function trackLabel(track: QuizTrack): string {
   return track.label;
 }

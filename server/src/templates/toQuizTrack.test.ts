@@ -107,6 +107,31 @@ describe('toQuizTrack', () => {
     expect(toQuizTrack(neverDated, 1).year).toBeNull();
   });
 
+  it('a reissue without a MusicBrainz date has no card year', () => {
+    const base = enrichment();
+    const notFound = { status: SOURCE_STATUS.notFound, at: AT };
+    const reissue = record({
+      title: 'My Immortal (Band Version)',
+      releaseYear: { year: 2026, trusted: true },
+      enrichment: { ...base, musicbrainz: notFound },
+    });
+
+    expect(toQuizTrack(reissue, 1).year).toBeNull();
+  });
+
+  it('a reissue with a MusicBrainz first release keeps its year', () => {
+    const base = enrichment();
+    const data = { ...MB_DATA, firstReleaseDate: '2003-03-04' };
+    const musicbrainz = { status: SOURCE_STATUS.found, at: AT, data } as const;
+    const reissue = record({
+      title: 'My Immortal (Band Version)',
+      releaseYear: { year: 2003, trusted: true },
+      enrichment: { ...base, musicbrainz },
+    });
+
+    expect(toQuizTrack(reissue, 1).year).toBe(2003);
+  });
+
   it('a bpm of 240 is treated as a half/double-time error', () => {
     expect(toQuizTrack(withTempo(240), 1).bpm).toBeNull();
     expect(toQuizTrack(withTempo(45), 1).bpm).toBeNull();
@@ -193,5 +218,44 @@ describe('toQuizTrack', () => {
     const track = toQuizTrack(record({ titleShort: 'Rain Over Me (feat. Invented Singer)' }), 1);
 
     expect(track.label).toBe('"Rain Over Me"');
+  });
+
+  describe('card years need MusicBrainz', () => {
+    const notFound = { status: SOURCE_STATUS.notFound, at: AT } as const;
+
+    function withDate(title: string, firstReleaseDate: string): TrackRecord {
+      const data = { ...MB_DATA, firstReleaseDate };
+      const musicbrainz = { status: SOURCE_STATUS.found, at: AT, data } as const;
+
+      return record({
+        title,
+        releaseYear: { year: Number(firstReleaseDate.slice(0, 4)), trusted: true },
+        enrichment: { ...enrichment(), musicbrainz },
+      });
+    }
+
+    it('a Deezer-only year never reaches a card', () => {
+      const deezerOnly = record({
+        title: 'Angel',
+        releaseYear: { year: 2019, trusted: true },
+        enrichment: { ...enrichment(), musicbrainz: notFound },
+      });
+
+      expect(toQuizTrack(deezerOnly, 1).year).toBeNull();
+    });
+
+    it('a MusicBrainz first release gives the card year', () => {
+      expect(toQuizTrack(withDate('Angel', '2000-08-08'), 1).year).toBe(2000);
+    });
+
+    it('a re-recording has no card year even with MusicBrainz', () => {
+      const synthesis = withDate('Bring Me to Life (Synthesis)', '2017-11-10');
+      const taylors = withDate("Love Story (Taylor's Version)", '2021-02-12');
+      const curly = withDate('Love Story (Taylor\u2019s Version)', '2021-02-12');
+
+      expect(toQuizTrack(synthesis, 1).year).toBeNull();
+      expect(toQuizTrack(taylors, 1).year).toBeNull();
+      expect(toQuizTrack(curly, 1).year).toBeNull();
+    });
   });
 });

@@ -13,3 +13,12 @@ export function labelTracks(tracks: QuizTrack[]): QuizTrack[] {
     return shared ? { ...track, label: `${track.label} (${track.artist})` } : track;
   });
 }
+
+// A person anchor ("Taylor Swift was born in 1989") needs the singer on each song it compares.
+export function withArtistLabels(tracks: QuizTrack[]): QuizTrack[] {
+  return tracks.map((track) => {
+    const title = track.label.replace(` (${track.artist})`, '');
+
+    return { ...track, label: `${title} by ${track.artist}` };
+  });
+}

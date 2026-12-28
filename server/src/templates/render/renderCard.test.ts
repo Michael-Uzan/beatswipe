@@ -91,10 +91,11 @@ describe('renderCard', () => {
     expect(first.fingerprint).toBe(fingerprintOf(finding));
   });
 
-  it('a quiz never shows the same did-you-know twice', () => {
+  it('leaves didYouKnow null for the arrange step to fill', () => {
     const items = findings.slice(0, 10).map((finding, index) => ({ finding, id: `c${index}` }));
-    const facts = renderCards(items, renderCtx()).map((stored) => stored.reveal.didYouKnow.text);
 
-    expect(new Set(facts).size).toBe(facts.length);
+    for (const stored of renderCards(items, renderCtx())) {
+      expect(stored.reveal.didYouKnow).toBeNull();
+    }
   });
 });

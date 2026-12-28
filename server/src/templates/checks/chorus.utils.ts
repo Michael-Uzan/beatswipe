@@ -37,7 +37,3 @@ export function blankLines(lines: string[], word: string): string {
 
   return showLines(blanked);
 }
-
-export function countWord(lines: string[], word: string): number {
-  return chorusWords(lines).filter((item) => item === word).length;
-}

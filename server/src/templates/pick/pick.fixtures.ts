@@ -1,10 +1,21 @@
 import { CARD_FORMAT, TOPIC } from '@beatswipe/shared';
 import type { CardFormat, Topic } from '@beatswipe/shared';
 
+import { TEMPLATES } from '../../config/templates.config';
 import { CHECK_ID, DIFFICULTY } from '../../consts/templates.consts';
 import type { CardAnswer, Finding, PlayHistory } from '../../types/templates.types';
 
-const CHECK_IDS = Object.values(CHECK_ID);
+const ALL_IDS = Object.values(CHECK_ID);
+const seenFamilies = new Set<string>();
+const leaders = ALL_IDS.filter((id) => {
+  const family = TEMPLATES.checkFamilies[id] ?? id;
+  const isLeader = !seenFamilies.has(family);
+  seenFamilies.add(family);
+
+  return isLeader;
+});
+// Same-family ids go last so neighbouring fixture indexes never clash on a family.
+const CHECK_IDS = [...leaders, ...ALL_IDS.filter((id) => !leaders.includes(id))];
 const TOPICS = Object.values(TOPIC);
 
 function itemAt<T>(items: readonly T[], index: number): T {

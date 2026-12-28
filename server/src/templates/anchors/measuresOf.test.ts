@@ -37,10 +37,9 @@ describe('measuresOf', () => {
     ]);
   });
 
-  it('ages, gaps, chorus words and distances are computed from the track', () => {
+  it('ages, gaps and distances are computed from the track', () => {
     expect(find(MEASURE_UNIT.yearsOld, '"Song 1"')).toBe(TEST_YEAR - 1990);
     expect(find(MEASURE_UNIT.yearsApart, 'the gap between "Song 1" and "Song 2"')).toBe(10);
-    expect(find(MEASURE_UNIT.chorusWords, '"Song 3"')).toBe(2);
     expect(find(MEASURE_UNIT.soundMetres, '"Song 2"')).toBe(34_300);
     expect(find(MEASURE_UNIT.walkingMetres, '"Song 2"')).toBe(139);
     expect(find(MEASURE_UNIT.wholeMinutes, '"Song 1"')).toBe(3);

@@ -2,10 +2,10 @@ import { TEMPLATES } from '../../config/templates.config';
 import { NO_MATCHES, WORD_LIST } from '../../consts/lyrics.consts';
 import { CHECK_ID } from '../../consts/templates.consts';
 import type { CheckContext, Finding } from '../../types/templates.types';
-import { chorusWords, countWord, showLines } from './chorus.utils';
+import { chorusWords, showLines } from './chorus.utils';
 import type { ChorusTrack } from './chorusChecks';
 import { chorusTracks, lyricFinding } from './chorusChecks';
-import { multiAnswer, shownTracks, singleAnswer, swipeAnswer, trackLabel } from './checks.utils';
+import { multiAnswer, shownTracks, swipeAnswer, trackLabel } from './checks.utils';
 
 function mentionsAny(track: ChorusTrack, words: readonly string[]): boolean {
   return chorusWords(track.chorus).some((word) => words.includes(word));
@@ -48,40 +48,4 @@ export function wordListMention(ctx: CheckContext): Finding[] {
 
     return [...swipes, ...multi];
   });
-}
-
-export function fewWords(ctx: CheckContext): Finding[] {
-  const { fewWordsBelow, fewWordsSkip } = TEMPLATES.lyrics;
-
-  return chorusTracks(ctx.tracks).flatMap((track) => {
-    const distinct = new Set(chorusWords(track.chorus)).size;
-    if (distinct >= fewWordsSkip.min && distinct <= fewWordsSkip.max) {
-      return [];
-    }
-    const slots = {
-      track: trackLabel(track),
-      chorus: showLines(track.chorus),
-      words: String(fewWordsBelow),
-    };
-
-    return [lyricFinding(CHECK_ID.fewWords, [track], swipeAnswer(distinct < fewWordsBelow), slots)];
-  });
-}
-
-export function mostLove(ctx: CheckContext): Finding[] {
-  const { countedWord, countedWordMin } = TEMPLATES.lyrics;
-  const counted = chorusTracks(ctx.tracks)
-    .map((track) => ({ track, count: countWord(track.chorus, countedWord) }))
-    .sort((a, b) => b.count - a.count);
-  const [top, runnerUp] = counted;
-  if (!top || top.count < countedWordMin || runnerUp?.count === top.count) {
-    return [];
-  }
-  const others = counted.slice(1).map((item) => item.track);
-  const answer = singleAnswer(trackLabel(top.track), others.map(trackLabel), ctx.rng);
-  const slots = { word: countedWord, count: String(top.count) };
-
-  return answer
-    ? [lyricFinding(CHECK_ID.mostLove, shownTracks([top.track, ...others], answer), answer, slots)]
-    : [];
 }

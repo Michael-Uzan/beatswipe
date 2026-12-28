@@ -57,17 +57,16 @@ export const RELEASE_WORDING: WordingTable = {
     swipe: {
       prompts: [
         '{Track} is old enough to order a drink in the US ({legalAge}).',
-        'If {track} were a person, it could legally drink in the US.',
+        'The US drinking age is {legalAge}. If {track} were a person, could it legally drink there?',
       ],
-      explanation:
-        '{Track} came out in {A.year}, so it is about {age} years old. The US drinking age is {legalAge}.',
+      explanation: '{Track} {ageClause}. The US drinking age is {legalAge}.',
     },
   },
   parent: {
     swipe: {
       prompts: [
-        "{TrackA} is old enough to be {trackB}'s parent.",
-        "{TrackA} could be {trackB}'s mom or dad.",
+        "Say a parent is at least {parentGap} years older than their child. Is {trackA} old enough to be {trackB}'s parent?",
+        '{TrackA} is at least {parentGap} years older than {trackB}, old enough to be its mom or dad.',
       ],
       explanation: '{TrackA} is from {A.year}, {trackB} from {B.year}.',
     },
@@ -75,8 +74,8 @@ export const RELEASE_WORDING: WordingTable = {
   siblings: {
     swipe: {
       prompts: [
-        '{TrackA} and {trackB} could be siblings.',
-        '{TrackA} and {trackB} are close enough in age to be brother and sister.',
+        'Count siblings as at most {siblingsGap} years apart. Could {trackA} and {trackB} be siblings?',
+        '{TrackA} and {trackB} are no more than {siblingsGap} years apart, close enough to be brother and sister.',
       ],
       explanation: '{TrackA} is from {A.year}, {trackB} from {B.year}.',
     },
@@ -84,16 +83,16 @@ export const RELEASE_WORDING: WordingTable = {
   generation: {
     swipe: {
       prompts: [
-        'If {track} were a person, it would be {generation}.',
-        '{Track} was born into {generation}.',
+        'Pew defines {generation} as born {generationYears}. If {track} were a person, would it be one?',
+        '{generation}: born {generationYears}. Was {track} born into that generation?',
       ],
       explanation:
         '{Track} came out in {A.year}. Pew counts {generation} as born {generationYears}.',
     },
     single: {
       prompts: [
-        'If {track} were a person, which generation would it be?',
-        'Which generation was {track} born into?',
+        'Pew generations by birth year: {generationYears}. If {track} were a person, which generation would it be?',
+        'By birth year: {generationYears}. Which generation was {track} born into?',
       ],
       explanation: '{Track} came out in {A.year}: {answer}.',
     },

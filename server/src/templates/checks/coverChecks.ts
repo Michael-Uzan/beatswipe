@@ -9,8 +9,15 @@ import type {
   QuizTrack,
 } from '../../types/templates.types';
 import { splitArtistCredit } from '../../utils/artist.utils';
-import { normalizeForCompare } from '../../utils/text.utils';
-import { shownTracks, singleAnswer, songFinding, swipeAnswer, trackLabel } from './checks.utils';
+import { baseTitle, normalizeForCompare } from '../../utils/text.utils';
+import {
+  quotedTitle,
+  shownTracks,
+  singleAnswer,
+  songFinding,
+  swipeAnswer,
+  trackLabel,
+} from './checks.utils';
 
 interface BasedOnTrack extends QuizTrack {
   basedOn: string[];
@@ -82,17 +89,16 @@ function uniqueByNormalized(titles: string[]): string[] {
   });
 }
 
-// Wrong originals are real titles from this playlist (track titles or other originals).
+// Wrong originals are real titles from this playlist, never another version of the card's own song.
 function otherTitles(track: BasedOnTrack, ctx: CheckContext): string[] {
-  const own = new Set(track.basedOn.map(normalizeForCompare));
+  const own = new Set([...track.basedOn, track.title].map(baseTitle));
   const pool = ctx.tracks.flatMap((other) => [
     other.title,
     ...(other === track ? [] : (other.basedOn ?? [])),
   ]);
+  const quoted = pool.map(quotedTitle).filter((title) => !own.has(baseTitle(title)));
 
-  return ctx.rng.shuffle(
-    uniqueByNormalized(pool).filter((title) => !own.has(normalizeForCompare(title))),
-  );
+  return ctx.rng.shuffle(uniqueByNormalized(quoted));
 }
 
 export function basedOn(ctx: CheckContext): Finding[] {
@@ -101,7 +107,7 @@ export function basedOn(ctx: CheckContext): Finding[] {
   );
 
   return tracks.flatMap((track) => {
-    const original = track.basedOn[0] ?? '';
+    const original = quotedTitle(track.basedOn[0] ?? '');
     const wrong = otherTitles(track, ctx);
     const slotsFor = (title: string): Record<string, string> => ({
       track: trackLabel(track),

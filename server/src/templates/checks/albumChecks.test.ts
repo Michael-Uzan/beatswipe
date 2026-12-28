@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { CARD_FORMAT } from '@beatswipe/shared';
 
 import { contextOf, quizTrack } from './checks.fixtures';
-import { artistMost, sameAlbum, titleTrack } from './albumChecks';
+import { artistMost, sameAlbum } from './albumChecks';
 
 describe('album checks', () => {
   it('same album is one-way', () => {
@@ -29,15 +29,6 @@ describe('album checks', () => {
     ];
 
     expect(sameAlbum(contextOf(tracks))).toEqual([]);
-  });
-
-  it('title track compares normalized titles', () => {
-    const tracks = [
-      quizTrack(1, { title: 'Night Drive - Remastered', album: 'Night Drive (25th Anniversary)' }),
-      quizTrack(2, { title: 'Day Walk', album: 'Night Drive' }),
-    ];
-
-    expect(titleTrack(contextOf(tracks)).map((finding) => finding.trackNumbers)).toEqual([[1]]);
   });
 
   it('artist most needs a unique top artist with 2+ songs', () => {

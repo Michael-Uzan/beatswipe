@@ -9,7 +9,7 @@
     "unit": "strings",
     "subject": "a standard guitar",
     "fact": "A standard guitar has 6 strings.",
-    "didYouKnow": "In standard tuning those strings are E A D G B E, from lowest to highest.",
+    "didYouKnow": "A guitar's strings are tuned E A D G B E in standard tuning, from lowest to highest.",
     "sources": [
       {
         "url": "https://www.fender.com/articles/tech-talk/standard-tuning-how-eadgbe-came-to-be",
@@ -49,7 +49,7 @@
     "unit": "strings",
     "subject": "a concert harp",
     "fact": "A concert pedal harp has 47 strings.",
-    "didYouKnow": "It has 7 foot pedals, one per note name: each pedal retunes every string of that note at once.",
+    "didYouKnow": "A concert pedal harp has 7 foot pedals, one per note name: each pedal retunes every string of that note at once.",
     "sources": [
       {
         "url": "https://en.wikipedia.org/wiki/Pedal_harp",

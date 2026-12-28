@@ -1,31 +1,18 @@
-import { ANCHOR_WORLD, TOPIC } from '@beatswipe/shared';
+import type { FactKey } from '../types/templates.types';
 
 import { FACT_KEY } from './templates.consts';
 
-// Used only if the library has no approved fact left: a card always gets a music fact.
-export const FALLBACK_DID_YOU_KNOW = {
-  text: 'Orchestras tune to the note A, set at 440 Hz by an international standard (ISO 16).',
-  sourceUrl: 'https://www.iso.org/standard/3601.html',
-} as const;
-
-// Library facts that sit closest to each card topic; any other unseen fact comes after.
-export const TOPIC_WORLDS: Record<string, readonly string[]> = {
-  [TOPIC.musicTheory]: [ANCHOR_WORLD.theory, ANCHOR_WORLD.science],
-  [TOPIC.lyrics]: [ANCHOR_WORLD.theory, ANCHOR_WORLD.legends],
-  [TOPIC.releaseHistory]: [ANCHOR_WORLD.legends, ANCHOR_WORLD.ancient],
-  [TOPIC.artistsCredits]: [ANCHOR_WORLD.legends, ANCHOR_WORLD.instruments],
-  [TOPIC.coversSamples]: [ANCHOR_WORLD.legends, ANCHOR_WORLD.theory],
-  [TOPIC.stories]: [ANCHOR_WORLD.legends],
-  [TOPIC.songStats]: [ANCHOR_WORLD.science, ANCHOR_WORLD.screenSport],
-};
-
 // A Wikipedia sentence that would give away what the card just asked about.
-export const FACT_SPOILERS: Record<string, RegExp> = {
+export const FACT_SPOILERS: Partial<Record<FactKey, RegExp>> = {
   [FACT_KEY.year]: /\b(1[89]|20)\d{2}\b/,
   [FACT_KEY.writers]: /\b(wrote|written|writers?|co-wrote|songwriters?)\b/i,
   [FACT_KEY.basedOn]: /\b(cover|original|sampl\w*|based on|interpolat\w*)\b/i,
-  [FACT_KEY.tempo]: /\b(BPM|tempo|key of|major|minor)\b/i,
+  [FACT_KEY.tempo]: /\b(BPM|tempo|beats per minute)\b/i,
+  [FACT_KEY.key]: /\b(key of|major|minor)\b/i,
   [FACT_KEY.album]: /\balbum\b/i,
+  [FACT_KEY.length]: /\b(minutes?|seconds?|long|longest|shortest|length|duration|lasts?)\b/i,
+  [FACT_KEY.chorus]: /\b(chorus|lyrics?|refrain|hook)\b/i,
+  [FACT_KEY.rank]: /\b(popular|streams?|streamed|most-played|most played|charts?|charted)\b/i,
 };
 
 export const WIKI_FACT = {
@@ -53,3 +40,6 @@ export const NOT_SENTENCE_END = /\b(No|Dr|Mr|Mrs|Ms|St|Jr|Sr|vs|Vol|feat|ft|U\.S
 // Sentences that only make sense after one we don't show.
 export const LEANS_ON_CONTEXT =
   /\balso\b|^(However|This|These|Then|Meanwhile|Instead|Despite this)\b/;
+
+// A library did-you-know may show without its fact, so it can't open on a dangling pronoun.
+export const NO_SUBJECT_START = /^(It|Its|Those|These|This|They|Despite its)\b/;

@@ -59,6 +59,11 @@ export type Difficulty = (typeof DIFFICULTY)[keyof typeof DIFFICULTY];
 
 export type FactKey = (typeof FACT_KEY)[keyof typeof FACT_KEY];
 
+export interface CardFact {
+  trackNumber: number;
+  key: FactKey;
+}
+
 export type ShiftKind = (typeof SHIFT_KIND)[keyof typeof SHIFT_KIND];
 
 export interface CheckContext {
@@ -118,14 +123,12 @@ export interface RenderContext {
   rng: Rng;
   // Approved anchors: anchor cards use their own record, song cards may fall back to a general fact.
   anchors: Anchor[];
-  // Did-you-know texts already used in this quiz.
-  seenFacts?: ReadonlySet<string>;
 }
 
 export interface StoredCard {
   card: QuizCard;
   answer: CardAnswer;
-  reveal: Omit<Reveal, 'correct'>;
+  reveal: Omit<Reveal, 'correct' | 'didYouKnow'> & { didYouKnow: DidYouKnow | null };
   fingerprint: string;
   anchorId: string | null;
   difficulty: Difficulty;

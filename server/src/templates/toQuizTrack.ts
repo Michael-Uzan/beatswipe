@@ -5,6 +5,7 @@ import { FEAT_GROUP_PATTERN } from '../consts/match.consts';
 import type { SourceResult, WikiData } from '../types/enrich.types';
 import type { TrackRecord } from '../types/store.types';
 import type { QuizTrack, QuizWiki } from '../types/templates.types';
+import { isReRecording } from './reissue';
 import { wikiFacts } from './wikiFacts';
 
 const CHORUS_LINE_SEPARATOR = ' / ';
@@ -39,6 +40,7 @@ function quizWiki(wiki: WikiData | null): QuizWiki | null {
   return wiki && facts.length > 0 ? { url: wiki.url, facts } : null;
 }
 
+// A card year needs MusicBrainz: Deezer's date is the matched album's (a reissue, a compilation).
 // A cover's year, length, rank and album are always the cover recording's own.
 export function toQuizTrack(record: TrackRecord, number: number): QuizTrack {
   const { isrc, artist, title, titleShort, album, durationSec, rank, enrichment } = record;
@@ -46,7 +48,9 @@ export function toQuizTrack(record: TrackRecord, number: number): QuizTrack {
   const isCover = musicbrainz?.isCover ?? null;
   const tempo = foundData(enrichment?.tempo);
   const lyrics = foundData(enrichment?.lyrics);
-  const year = record.releaseYear?.trusted ? record.releaseYear.year : null;
+  const trustedYear = record.releaseYear?.trusted ? record.releaseYear.year : null;
+  const vouched = Boolean(musicbrainz?.firstReleaseDate) && !isReRecording(title, album);
+  const year = vouched ? trustedYear : null;
   const chorus = lyrics && !lyrics.instrumental ? chorusLines(lyrics.chorusQuote) : null;
   const quizTrack: QuizTrack = {
     number,

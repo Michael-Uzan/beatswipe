@@ -4,14 +4,14 @@ import type { CardAnswer, Finding, QuizTrack } from '../../types/templates.types
 import { formatDuration } from '../../utils/duration.utils';
 import { camelotOf, formatKey } from '../../utils/musicKey.utils';
 import { formatNumber } from '../../utils/number.utils';
-import { chorusWords } from '../checks/chorus.utils';
-import { trackLabel } from '../checks/checks.utils';
+import { quotedTitle, trackLabel } from '../checks/checks.utils';
 
 const TRACK_LETTERS = ['A', 'B', 'C', 'D'] as const;
 const LIST_JOIN = ' · ';
 
 // Real values of one track, so explanations state facts whatever the card claimed.
 function trackFacts(track: QuizTrack): Record<string, string | null> {
+  const [original] = track.basedOn ?? [];
   const facts: Record<string, string | null> = {
     label: trackLabel(track),
     album: track.album === '' ? null : track.album,
@@ -23,8 +23,7 @@ function trackFacts(track: QuizTrack): Record<string, string | null> {
     camelot: track.key === null ? null : camelotOf(track.key),
     writers: track.writers === null ? null : String(track.writers.length),
     writerNames: track.writers === null ? null : track.writers.join(', '),
-    basedOn: track.basedOn?.[0] ?? null,
-    chorusWords: track.chorus === null ? null : String(new Set(chorusWords(track.chorus)).size),
+    basedOn: original === undefined ? null : quotedTitle(original),
   };
 
   return facts;

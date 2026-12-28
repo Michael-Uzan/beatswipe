@@ -1,11 +1,14 @@
 import { CARD_FORMAT, TOPIC } from '@beatswipe/shared';
 import { describe, expect, it } from 'vitest';
 
+import { FACT_KEY } from '../../consts/templates.consts';
 import { createRng } from '../../utils/random.utils';
 import { fingerprintOf } from '../fingerprint';
 import { exactQuiz, formatCounts, NO_HISTORY, pickFinding, richFindings } from './pick.fixtures';
 import { pickCards } from './pickCards';
 import type { Finding, PlayHistory } from '../../types/templates.types';
+
+const SAME_SONG_CARDS = 4;
 
 function seenIn(findings: Finding[]): PlayHistory['recent'][number] {
   const quiz = { fingerprints: findings.map(fingerprintOf), anchorIds: [] };
@@ -118,5 +121,30 @@ describe('pickCards', () => {
 
     expect(second.picked).toEqual(first.picked);
     expect(other.picked).not.toEqual(first.picked);
+  });
+
+  it('two cards on the same song fact are not picked together', () => {
+    const pool = richFindings().map((finding, index) =>
+      index < SAME_SONG_CARDS
+        ? { ...finding, trackNumbers: [99], usedFacts: [FACT_KEY.chorus] }
+        : finding,
+    );
+    const { picked } = pickCards(pool, NO_HISTORY, createRng('fact'));
+    const onSong = picked.filter((finding) => finding.trackNumbers.includes(99));
+
+    expect(picked).toHaveLength(10);
+    expect(onSong.length).toBeLessThanOrEqual(1);
+  });
+
+  it('the fact rule gives way only when 10 cards cannot be found otherwise', () => {
+    const overlapping = richFindings().map((finding) => ({
+      ...finding,
+      trackNumbers: [1],
+      usedFacts: [FACT_KEY.chorus],
+    }));
+    const { picked, partial } = pickCards(overlapping, NO_HISTORY, createRng('fact'));
+
+    expect(partial).toBe(false);
+    expect(picked).toHaveLength(10);
   });
 });

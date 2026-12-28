@@ -1,3 +1,5 @@
+import type { KeyMode, PitchClass } from '../types/enrich.types';
+
 // One spelling per key (sharps only), so "Bb" and "A#" are the same key everywhere.
 export const PITCH_CLASSES = [
   'C',
@@ -27,3 +29,35 @@ export const CAMELOT = {
   minorLetter: 'A',
   majorLetter: 'B',
 } as const;
+
+// Display only: how musicians write each key (Bb minor, never A# minor). Key maths stays on PITCH_CLASSES.
+export const KEY_SPELLING: Record<KeyMode, Record<PitchClass, string>> = {
+  major: {
+    C: 'C',
+    'C#': 'Db',
+    D: 'D',
+    'D#': 'Eb',
+    E: 'E',
+    F: 'F',
+    'F#': 'F#',
+    G: 'G',
+    'G#': 'Ab',
+    A: 'A',
+    'A#': 'Bb',
+    B: 'B',
+  },
+  minor: {
+    C: 'C',
+    'C#': 'C#',
+    D: 'D',
+    'D#': 'Eb',
+    E: 'E',
+    F: 'F',
+    'F#': 'F#',
+    G: 'G',
+    'G#': 'G#',
+    A: 'A',
+    'A#': 'Bb',
+    B: 'B',
+  },
+};

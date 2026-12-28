@@ -1,7 +1,8 @@
+import { ANCHOR_KIND } from '../../consts/anchor.consts';
 import { TEMPLATES } from '../../config/templates.config';
-import type { Measure, MeasureSpec } from '../../types/anchor.types';
-import type { QuizTrack } from '../../types/templates.types';
-import { chorusWords } from '../checks/chorus.utils';
+import type { Anchor, Measure, MeasureSpec } from '../../types/anchor.types';
+import type { CheckContext, QuizTrack } from '../../types/templates.types';
+import { withArtistLabels } from '../labelTracks';
 import { datedTracks, listLabels, trackLabel } from '../checks/checks.utils';
 import {
   AGE,
@@ -11,7 +12,6 @@ import {
   SOUND,
   TEMPO,
   WALK,
-  WORDS,
   WRITERS,
   YEAR,
 } from './measureSpecs.consts';
@@ -59,7 +59,6 @@ function perTrack(track: QuizTrack, currentYear: number): Measure[] {
     track.writers === null || track.writers.length === 0
       ? null
       : one(WRITERS, track.writers.length),
-    track.chorus === null ? null : one(WORDS, new Set(chorusWords(track.chorus)).size),
   ];
 
   return [...known, ...maybe.filter((item): item is Measure => item !== null)];
@@ -127,4 +126,12 @@ export function measuresOf(tracks: QuizTrack[], currentYear: number): Measure[] 
     ...groupDurations(inOrder),
     ...yearGaps(inOrder),
   ];
+}
+
+// Only a birth-year anchor names each song's artist, so "younger than Taylor Swift" is never about the wrong person.
+export function measuresFor(ctx: CheckContext, anchor: Anchor): Measure[] {
+  const namesArtist = Boolean(anchor.artist) && anchor.kind === ANCHOR_KIND.year;
+  const tracks = namesArtist ? withArtistLabels(ctx.tracks) : ctx.tracks;
+
+  return measuresOf(tracks, ctx.currentYear);
 }

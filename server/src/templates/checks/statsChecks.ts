@@ -7,11 +7,12 @@ import { formatDuration } from '../../utils/duration.utils';
 import { formatNumber } from '../../utils/number.utils';
 import type { DatedTrack } from './checks.utils';
 import { datedTracks, pairsWhere, songFinding, swipeAnswer, trackLabel } from './checks.utils';
+import { isReissueTagged } from '../reissue';
 import { extremeFindings } from './extremeFindings';
 
-// Deezer rank 0 means "no data", not "nobody listens".
+// Deezer rank 0 means "no data", not "nobody listens"; a re-recording's rank is not the song's.
 function rankedTracks(tracks: QuizTrack[]): QuizTrack[] {
-  return tracks.filter((track) => track.rank > 0);
+  return tracks.filter((track) => track.rank > 0 && !isReissueTagged(track.title, track.album));
 }
 
 function clearlyAhead(higher: number, lower: number): boolean {
@@ -63,6 +64,7 @@ function rankExtreme(ctx: CheckContext, checkId: CheckId, mostFirst: boolean): F
       sorted,
       clearWinner,
       valueOf: (track) => formatNumber(track.rank),
+      topLabel: 'here',
     },
     ctx.rng,
   );

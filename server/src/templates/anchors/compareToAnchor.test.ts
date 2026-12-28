@@ -5,14 +5,7 @@ import { CARD_FORMAT, TOPIC } from '@beatswipe/shared';
 import { ANCHOR_KIND, COMPARISON, MEASURE_UNIT } from '../../consts/anchor.consts';
 import type { Measure } from '../../types/anchor.types';
 import type { Finding } from '../../types/templates.types';
-import {
-  TEST_BAND,
-  TEST_LAUNCH,
-  TEST_PACE,
-  TEST_ROUND,
-  TEST_SILENCE,
-  TEST_STRINGS,
-} from './anchors.fixtures';
+import { TEST_BAND, TEST_LAUNCH, TEST_PACE, TEST_ROUND, TEST_STRINGS } from './anchors.fixtures';
 import { compareToAnchor } from './compareToAnchor';
 
 function measure(kind: Measure['kind'], unit: Measure['unit'], value: number): Measure {
@@ -71,15 +64,6 @@ describe('compareToAnchor', () => {
     expect(compareToAnchor(seconds(150), TEST_ROUND, COMPARISON.fitsTimes)).toBeNull();
   });
 
-  it('fact-kind anchors keep their fixed truth', () => {
-    const finding = compareToAnchor(seconds(200), TEST_SILENCE, COMPARISON.fact);
-
-    expect(truthOf(finding)).toBe(true);
-    expect(
-      truthOf(compareToAnchor(seconds(200), { ...TEST_SILENCE, truth: false }, COMPARISON.fact)),
-    ).toBe(false);
-  });
-
   it('a measure of another kind never compares and the finding carries the anchor', () => {
     expect(compareToAnchor(seconds(200), TEST_STRINGS, COMPARISON.more)).toBeNull();
     const finding = compareToAnchor(
@@ -90,7 +74,7 @@ describe('compareToAnchor', () => {
 
     expect(finding?.anchorId).toBe('testBand');
     expect(finding?.anchorWorld).toBe(TEST_BAND.world);
-    expect(finding?.usedFacts).toEqual([]);
+    expect(finding?.usedFacts).toEqual(['year']);
     expect(finding?.slots.comparison).toBe(COMPARISON.more);
   });
 

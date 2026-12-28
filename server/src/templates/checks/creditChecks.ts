@@ -12,27 +12,20 @@ import type {
 } from '../../types/templates.types';
 import { splitArtistCredit } from '../../utils/artist.utils';
 import { normalizeForCompare } from '../../utils/text.utils';
-import {
-  multiAnswer,
-  pairsWhere,
-  shownTracks,
-  songFinding,
-  swipeAnswer,
-  trackLabel,
-} from './checks.utils';
+import { pairsWhere, songFinding, swipeAnswer, trackLabel } from './checks.utils';
 
 // All one-way: MusicBrainz credit lists are trustworthy when present, not complete.
-interface CreditedTrack extends QuizTrack {
+export interface CreditedTrack extends QuizTrack {
   writers: string[];
 }
 
-function credited(tracks: QuizTrack[]): CreditedTrack[] {
+export function credited(tracks: QuizTrack[]): CreditedTrack[] {
   return tracks.filter(
     (track): track is CreditedTrack => track.writers !== null && track.writers.length > 0,
   );
 }
 
-function creditFinding(
+export function creditFinding(
   checkId: CheckId,
   tracks: QuizTrack[],
   answer: CardAnswer,
@@ -67,7 +60,7 @@ export function footballTeamWriters(ctx: CheckContext): Finding[] {
   }));
 }
 
-function performerNames(track: QuizTrack): string[] {
+export function performerNames(track: QuizTrack): string[] {
   return splitArtistCredit(track.artist).map(normalizeForCompare);
 }
 
@@ -87,7 +80,7 @@ export function wroteAlone(ctx: CheckContext): Finding[] {
 }
 
 // First name the two lists share (original spelling from the first list), or null.
-function sharedName(first: string[] | null, second: string[] | null): string | null {
+export function sharedName(first: string[] | null, second: string[] | null): string | null {
   const others = new Set((second ?? []).map(normalizeForCompare));
 
   return (first ?? []).find((name) => others.has(normalizeForCompare(name))) ?? null;
@@ -113,45 +106,4 @@ export function sameProducer(ctx: CheckContext): Finding[] {
       [],
     ),
   );
-}
-
-// Wrong options share no listed writer with anything else shown (accepted risk: lists may be incomplete).
-function strangers(pair: CreditedTrack[], pool: CreditedTrack[]): CreditedTrack[] {
-  const chosen: CreditedTrack[] = [];
-  for (const track of pool) {
-    const shown = [...pair, ...chosen];
-    if (
-      !shown.includes(track) &&
-      shown.every((other) => sharedName(track.writers, other.writers) === null)
-    ) {
-      chosen.push(track);
-    }
-  }
-
-  return chosen;
-}
-
-export function sharedWriter(ctx: CheckContext): Finding[] {
-  const tracks = credited(ctx.tracks);
-  const pairs = pairsWhere(tracks, (a, b) => sharedName(a.writers, b.writers) !== null, ctx.rng);
-
-  return pairs.flatMap(([a, b]) => {
-    const slots = {
-      trackA: trackLabel(a),
-      trackB: trackLabel(b),
-      writer: sharedName(a.writers, b.writers) ?? '',
-    };
-    const swipe = creditFinding(CHECK_ID.sharedWriter, [a, b], swipeAnswer(true), slots);
-    const wrong = strangers([a, b], ctx.rng.shuffle(tracks));
-    const answer = multiAnswer([a, b].map(trackLabel), wrong.map(trackLabel), ctx.rng);
-    const multi = answer
-      ? [
-          creditFinding(CHECK_ID.sharedWriter, shownTracks([a, b, ...wrong], answer), answer, {
-            writer: slots.writer,
-          }),
-        ]
-      : [];
-
-    return [swipe, ...multi];
-  });
 }

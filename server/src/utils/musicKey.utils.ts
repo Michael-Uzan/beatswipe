@@ -1,5 +1,5 @@
 import { KEY_MODE } from '../consts/enrich.consts';
-import { CAMELOT, MUSIC_INTERVAL, PITCH_CLASSES } from '../consts/musicKey.consts';
+import { CAMELOT, KEY_SPELLING, MUSIC_INTERVAL, PITCH_CLASSES } from '../consts/musicKey.consts';
 import type { MusicalKey } from '../types/enrich.types';
 
 function wrap(value: number, size: number): number {
@@ -14,8 +14,12 @@ export function sameKey(a: MusicalKey, b: MusicalKey): boolean {
   return a.tonic === b.tonic && a.mode === b.mode;
 }
 
+// Display only: nothing that compares or shifts keys may use the spelled name.
 export function formatKey(key: MusicalKey): string {
-  return `${key.tonic} ${key.mode}`;
+  const spellings: Record<string, string> = KEY_SPELLING[key.mode];
+  const spelled = spellings[key.tonic] ?? key.tonic;
+
+  return `${spelled} ${key.mode}`;
 }
 
 export function shiftKey(key: MusicalKey, semitones: number): MusicalKey {

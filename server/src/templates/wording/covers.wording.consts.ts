@@ -19,17 +19,17 @@ export const COVERS_WORDING: WordingTable = {
   basedOn: {
     swipe: {
       prompts: [
-        '{Track} is based on a song called "{original}".',
-        '{Track} started life as "{original}".',
+        '{Track} is based on a song called {original}.',
+        '{Track} started life as {original}.',
       ],
-      explanation: '{Track} is based on "{A.basedOn}".',
+      explanation: '{Track} is based on {A.basedOn}.',
     },
     single: {
       prompts: [
         'Which song is {track} based on?',
         '{Track} borrows from an older song. Which one?',
       ],
-      explanation: '{Track} is based on "{answer}".',
+      explanation: '{Track} is based on {answer}.',
     },
   },
 };

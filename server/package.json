@@ -10,6 +10,8 @@
     "eval:import": "tsx evals/import/runImportEval.ts",
     "eval:record-deezer": "tsx evals/import/recordDeezer.ts",
     "eval:enrich": "tsx --env-file-if-exists=../.env evals/enrich/runEnrichEval.ts",
+    "eval:record-enriched": "tsx --env-file-if-exists=../.env evals/cards/recordEnriched.ts",
+    "cards:sample": "tsx --env-file-if-exists=../.env evals/cards/sampleCards.ts",
     "anchors:review": "tsx scripts/anchorsReview.ts"
   },
   "dependencies": {

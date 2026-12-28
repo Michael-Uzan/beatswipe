@@ -3,12 +3,17 @@ import { describe, expect, it } from 'vitest';
 import { CARD_FORMAT } from '@beatswipe/shared';
 
 import { MEASURE_UNIT } from '../../consts/anchor.consts';
-import { CHECK_ID } from '../../consts/templates.consts';
 import type { CheckContext } from '../../types/templates.types';
 import { createRng } from '../../utils/random.utils';
 import { quizTrack, TEST_YEAR } from '../checks/checks.fixtures';
 import { ANCHOR_CHECKS } from './anchorChecks';
-import { TEST_ANCHORS, TEST_PACE, TEST_SILENCE, TEST_STRINGS } from './anchors.fixtures';
+import {
+  TEST_ANCHORS,
+  TEST_LAUNCH,
+  TEST_PACE,
+  TEST_SILENCE,
+  TEST_STRINGS,
+} from './anchors.fixtures';
 
 const TRACKS = [
   quizTrack(1, { bpm: 110, year: 1975, durationSec: 400 }),
@@ -36,16 +41,10 @@ describe('ANCHOR_CHECKS', () => {
     expect(multi.anchorId).toBe(TEST_PACE.id);
   });
 
-  it('fact anchors give swipe cards with their fixed truth', () => {
+  it('a fact anchor never makes a card', () => {
     const findings = ANCHOR_CHECKS.flatMap((check) => check(contextWith([TEST_SILENCE])));
 
-    expect(findings.length).toBeGreaterThan(0);
-    expect(findings.every((finding) => finding.checkId === CHECK_ID.anchorFact)).toBe(true);
-    expect(
-      findings.every(
-        (finding) => finding.answer.format === CARD_FORMAT.swipe && finding.answer.truth,
-      ),
-    ).toBe(true);
+    expect(findings).toEqual([]);
   });
 
   it('every anchor finding names its anchor and world', () => {
@@ -58,6 +57,29 @@ describe('ANCHOR_CHECKS', () => {
     expect([...formats].sort()).toEqual(
       [CARD_FORMAT.multi, CARD_FORMAT.single, CARD_FORMAT.swipe].sort(),
     );
+  });
+
+  it("a person anchor names each song's artist; other anchors keep the short label", () => {
+    const person = { ...TEST_LAUNCH, artist: 'Taylor Swift' };
+    const measured = (anchor = TEST_LAUNCH) =>
+      ANCHOR_CHECKS.flatMap((check) => check(contextWith([anchor]))).map(
+        (finding) => finding.slots.measure ?? '',
+      );
+    const songs = (labels: string[]) => labels.filter((label) => label.startsWith('"Song'));
+
+    expect(songs(measured(person)).every((label) => / by Artist \d$/.test(label))).toBe(true);
+    expect(songs(measured(person)).length).toBeGreaterThan(0);
+    expect(songs(measured()).every((label) => /^"Song \d"$/.test(label))).toBe(true);
+  });
+
+  it('only a birth-year anchor names the artist', () => {
+    const pace = { ...TEST_PACE, artist: 'Taylor Swift' };
+    const labels = ANCHOR_CHECKS.flatMap((check) => check(contextWith([pace])))
+      .map((finding) => finding.slots.measure ?? '')
+      .filter((label) => label.startsWith('"Song'));
+
+    expect(labels.length).toBeGreaterThan(0);
+    expect(labels.some((label) => label.includes(' by '))).toBe(false);
   });
 
   it('no anchors, no anchor cards', () => {

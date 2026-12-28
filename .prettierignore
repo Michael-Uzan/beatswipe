@@ -6,4 +6,5 @@ docs
 
 # machine-written eval data
 server/evals/datasets/import/recordings
+server/evals/datasets/cards
 server/evals/results

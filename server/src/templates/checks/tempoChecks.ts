@@ -105,10 +105,11 @@ function pairTempoCheck(
   checkId: CheckId,
   tracks: TempoTrack[],
   truthOf: (a: TempoTrack, b: TempoTrack) => boolean | null,
+  extraSlots: Record<string, string> = {},
 ): Finding[] {
   return samplePairs(tracks, ctx.rng).flatMap(([a, b]) => {
     const truth = truthOf(a, b);
-    const slots = { trackA: trackLabel(a), trackB: trackLabel(b) };
+    const slots = { ...extraSlots, trackA: trackLabel(a), trackB: trackLabel(b) };
 
     return truth === null ? [] : [tempoFinding(checkId, [a, b], truth, slots)];
   });
@@ -118,15 +119,21 @@ export function djMix(ctx: CheckContext): Finding[] {
   const { djMixSmoothPct, djMixFalsePct } = TEMPLATES.margins;
   const keyed = tempoTracks(ctx.tracks).filter((track) => track.key !== null);
 
-  return pairTempoCheck(ctx, CHECK_ID.djMix, keyed, (a, b) => {
-    const gap = gapPercent(a, b);
-    const compatible = a.key !== null && b.key !== null && camelotCompatible(a.key, b.key);
-    if (gap <= djMixSmoothPct && compatible) {
-      return true;
-    }
+  return pairTempoCheck(
+    ctx,
+    CHECK_ID.djMix,
+    keyed,
+    (a, b) => {
+      const gap = gapPercent(a, b);
+      const compatible = a.key !== null && b.key !== null && camelotCompatible(a.key, b.key);
+      if (gap <= djMixSmoothPct && compatible) {
+        return true;
+      }
 
-    return gap >= djMixFalsePct || !compatible ? false : null;
-  });
+      return gap >= djMixFalsePct || !compatible ? false : null;
+    },
+    { smoothPct: String(djMixSmoothPct) },
+  );
 }
 
 export function dancefloorStops(ctx: CheckContext): Finding[] {

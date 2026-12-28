@@ -3,19 +3,22 @@ import { CARD_FORMAT } from '@beatswipe/shared';
 import { TEMPLATES } from '../../config/templates.config';
 import { DIFFICULTY } from '../../consts/templates.consts';
 import type { Finding } from '../../types/templates.types';
+import { factsOf, sameFact } from '../factsOf';
 
 export interface RuleLevel {
   topicSpread: boolean;
   formatMix: boolean;
   trackCap: boolean;
+  factSpread: boolean;
 }
 
 // When 10 cards can't be found, rules give way one at a time, in this order.
 export const RELAX_LEVELS = [
-  { topicSpread: true, formatMix: true, trackCap: true },
-  { topicSpread: false, formatMix: true, trackCap: true },
-  { topicSpread: false, formatMix: false, trackCap: true },
-  { topicSpread: false, formatMix: false, trackCap: false },
+  { topicSpread: true, formatMix: true, trackCap: true, factSpread: true },
+  { topicSpread: false, formatMix: true, trackCap: true, factSpread: true },
+  { topicSpread: false, formatMix: false, trackCap: true, factSpread: true },
+  { topicSpread: false, formatMix: false, trackCap: false, factSpread: true },
+  { topicSpread: false, formatMix: false, trackCap: false, factSpread: false },
 ] as const satisfies readonly RuleLevel[];
 
 export function isNear(finding: Finding): boolean {
@@ -26,9 +29,13 @@ function countWhere(picked: readonly Finding[], test: (finding: Finding) => bool
   return picked.filter(test).length;
 }
 
-// Never relaxed: one card per check, at most 3 anchor cards, each anchor once.
+function familyOf(finding: Finding): string {
+  return TEMPLATES.checkFamilies[finding.checkId] ?? finding.checkId;
+}
+
+// Never relaxed: one card per check family, at most 3 anchor cards, each anchor once.
 function keepsHardRules(picked: readonly Finding[], finding: Finding): boolean {
-  if (picked.some((other) => other.checkId === finding.checkId)) {
+  if (picked.some((other) => familyOf(other) === familyOf(finding))) {
     return false;
   }
   if (finding.anchorId === null) {
@@ -78,6 +85,16 @@ function keepsTrackCap(picked: readonly Finding[], finding: Finding): boolean {
   return roomForEveryTrack;
 }
 
+// One card per song fact: a finding may not touch a fact a picked card already shows.
+export function keepsFactSpread(picked: readonly Finding[], finding: Finding): boolean {
+  const facts = factsOf(finding);
+  const overlaps = picked.some((other) =>
+    factsOf(other).some((shown) => facts.some((fact) => sameFact(fact, shown))),
+  );
+
+  return !overlaps;
+}
+
 export function fitsRules(picked: readonly Finding[], finding: Finding, level: RuleLevel): boolean {
   if (picked.length >= TEMPLATES.cardsPerQuiz || !keepsHardRules(picked, finding)) {
     return false;
@@ -86,6 +103,9 @@ export function fitsRules(picked: readonly Finding[], finding: Finding, level: R
     return false;
   }
   if (level.topicSpread && !keepsTopicSpread(picked, finding)) {
+    return false;
+  }
+  if (level.factSpread && !keepsFactSpread(picked, finding)) {
     return false;
   }
   const fits = !level.trackCap || keepsTrackCap(picked, finding);

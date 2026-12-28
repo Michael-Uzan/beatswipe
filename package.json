@@ -14,7 +14,8 @@
     "test:int": "vitest run --project integration",
     "knip": "knip",
     "eval:free": "pnpm --filter server eval:import",
-    "anchors:review": "pnpm --filter server anchors:review"
+    "anchors:review": "pnpm --filter server anchors:review",
+    "cards:sample": "pnpm --filter server cards:sample"
   },
   "packageManager": "pnpm@10.7.0",
   "devDependencies": {
