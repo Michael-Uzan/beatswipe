@@ -58,8 +58,8 @@ export const TEMPLATES = {
     decadeNearEdgeYears: 2,
     drinkingAgeUs: 21,
     legalAgeSkipYears: 1,
-    parentGap: { trueFrom: 23, falseUpTo: 17 },
-    siblingsGap: { trueUpTo: 3, falseFrom: 6 },
+    parentGap: { trueFrom: 23, falseFrom: 14, falseUpTo: 20 },
+    siblingsGap: { trueUpTo: 3, falseFrom: 6, falseUpTo: 12 },
     generationEdgeSkipYears: 1,
     // Pew Research Center birth-year ranges.
     generations: [
@@ -91,7 +91,6 @@ export const TEMPLATES = {
   lyrics: {
     blankMinLetters: 4,
     sharedBlankMaxChoruses: 3,
-    multiCorrect: 2,
   },
   margins: {
     years: 0,

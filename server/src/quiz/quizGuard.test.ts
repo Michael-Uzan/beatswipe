@@ -7,6 +7,7 @@ import { ANCHOR_KIND } from '../consts/anchor.consts';
 import { DYK_TIER } from '../consts/arrange.consts';
 import { CHECK_ID, FACT_KEY } from '../consts/templates.consts';
 import { sameFact } from '../templates/factsOf';
+import type { CheckId } from '../types/templates.types';
 import { baseTitle } from '../utils/text.utils';
 import { UNDATED_NUMBERS, GUARD_ARTIST, GUARD_TRACKS } from './guard.fixtures';
 import {
@@ -27,6 +28,11 @@ import {
   violation,
   withinRatio,
 } from './quizGuard.helpers';
+
+const CLOSE_GAPS: Partial<Record<CheckId, { falseFrom: number; falseUpTo: number }>> = {
+  [CHECK_ID.parent]: TEMPLATES.release.parentGap,
+  [CHECK_ID.siblings]: TEMPLATES.release.siblingsGap,
+};
 
 describe('quiz guard: one-artist playlist', () => {
   it('anchor in range: an anchor card compares with numbers the playlist really has', () => {
@@ -217,6 +223,25 @@ describe('quiz guard: one-artist playlist', () => {
     });
 
     expect(found.length, report('rule 14', found)).toBe(0);
+  });
+
+  it('parent and siblings cards are false only on a close gap', () => {
+    const found = CARDS.flatMap(({ seed, item }) => {
+      const finding = item.finding;
+      const range = finding ? CLOSE_GAPS[finding.checkId] : undefined;
+      if (!range || finding?.answer.format !== CARD_FORMAT.swipe || finding.answer.truth) {
+        return [];
+      }
+      const [older, newer] = finding.trackNumbers.map(
+        (number) => GUARD_TRACKS.find((track) => track.number === number)?.year ?? 0,
+      ) as [number, number];
+      const gap = newer - older;
+      const close = gap >= range.falseFrom && gap <= range.falseUpTo;
+
+      return close ? [] : [violation(seed, item, `false card at a gap of ${gap} years`)];
+    });
+
+    expect(found.length, report('rule 15', found)).toBe(0);
   });
 
   it('clue rate: most quizzes plant a clue', () => {

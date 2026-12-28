@@ -6,7 +6,6 @@ import type { CheckContext, CheckId, Finding } from '../../types/templates.types
 import type { DatedTrack, SongFindingInput } from './checks.utils';
 import {
   datedTracks,
-  samplePairs,
   singleAnswer,
   songFinding,
   swipeAnswer,
@@ -53,47 +52,6 @@ export function ageAnchorLegal(ctx: CheckContext): Finding[] {
         slots,
       }),
     ];
-  });
-}
-
-function gapTruth(gap: number, trueWhen: boolean, falseWhen: boolean): boolean | null {
-  if (trueWhen) {
-    return true;
-  }
-
-  return falseWhen ? false : null;
-}
-
-export function parentSiblings(ctx: CheckContext): Finding[] {
-  const { parentGap, siblingsGap } = TEMPLATES.release;
-
-  return samplePairs(datedTracks(ctx.tracks), ctx.rng).flatMap((pair) => {
-    const [older, newer] = [...pair].sort((a, b) => a.year - b.year) as [DatedTrack, DatedTrack];
-    const gap = newer.year - older.year;
-    const slots = {
-      trackA: trackLabel(older),
-      trackB: trackLabel(newer),
-      parentGap: String(parentGap.trueFrom),
-      siblingsGap: String(siblingsGap.trueUpTo),
-    };
-    const parent = gapTruth(gap, gap >= parentGap.trueFrom, gap <= parentGap.falseUpTo);
-    const siblings = gapTruth(gap, gap <= siblingsGap.trueUpTo, gap >= siblingsGap.falseFrom);
-    const claims: [CheckId, boolean | null][] = [
-      [CHECK_ID.parent, parent],
-      [CHECK_ID.siblings, siblings],
-    ];
-
-    return claims.flatMap(([checkId, truth]) =>
-      truth === null
-        ? []
-        : [
-            songFinding({
-              ...releaseBase(checkId, [older, newer]),
-              answer: swipeAnswer(truth),
-              slots,
-            }),
-          ],
-    );
   });
 }
 

@@ -32,14 +32,10 @@ export const LYRICS_WORDING: WordingTable = {
   wordListMention: {
     swipe: {
       prompts: [
-        'The chorus of {track} mentions {list}: "{chorus}"',
-        'Hiding in this chorus of {track} is {list}: "{chorus}"',
+        'One word is hidden in this chorus of {track}: "{blanked}". Is it {list}?',
+        '{Track}, with one word hidden: "{blanked}". The hidden word is {list}.',
       ],
-      explanation: 'Words from that list in it: {matches}.',
-    },
-    multi: {
-      prompts: ['Which choruses mention {list}?', 'Pick the songs whose chorus names {list}.'],
-      explanation: '{Answer}.',
+      explanation: 'The hidden word is "{word}".',
     },
   },
 };

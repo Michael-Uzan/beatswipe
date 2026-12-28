@@ -118,7 +118,7 @@ export const RICH_TRACKS: QuizTrack[] = [
   quizTrack(9, {
     artist: 'Ivy Cole',
     title: 'Ninth',
-    year: 2012,
+    year: 2011,
     bpm: 75,
     key: major('E'),
     chorus: INVENTED_CHORUSES.manyWords ?? null,
@@ -146,7 +146,7 @@ export const RICH_TRACKS: QuizTrack[] = [
   quizTrack(12, {
     artist: 'Kai Lund',
     title: 'Twelfth',
-    year: 2024,
+    year: 2023,
     bpm: 65,
     key: major('A'),
     chorus: ['Seven candles on a Monday', 'Counting down the hours'],

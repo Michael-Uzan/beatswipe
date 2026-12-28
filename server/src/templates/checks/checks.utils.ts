@@ -118,8 +118,8 @@ export function shownTracks(candidates: QuizTrack[], answer: CardAnswer): QuizTr
   return candidates.filter((track) => labels.includes(trackLabel(track)));
 }
 
-// Pairs keep playlist order (earlier track first); shuffled and capped so big playlists stay cheap.
-export function pairsWhere<T>(items: T[], keep: (a: T, b: T) => boolean, rng: Rng): [T, T][] {
+// Pairs keep playlist order (earlier track first).
+export function allPairsWhere<T>(items: T[], keep: (a: T, b: T) => boolean): [T, T][] {
   const pairs: [T, T][] = [];
   for (let i = 0; i < items.length; i++) {
     for (let j = i + 1; j < items.length; j++) {
@@ -131,7 +131,12 @@ export function pairsWhere<T>(items: T[], keep: (a: T, b: T) => boolean, rng: Rn
     }
   }
 
-  return rng.shuffle(pairs).slice(0, TEMPLATES.maxPairsPerCheck);
+  return pairs;
+}
+
+// Shuffled and capped so big playlists stay cheap.
+export function pairsWhere<T>(items: T[], keep: (a: T, b: T) => boolean, rng: Rng): [T, T][] {
+  return rng.shuffle(allPairsWhere(items, keep)).slice(0, TEMPLATES.maxPairsPerCheck);
 }
 
 export function samplePairs<T>(items: T[], rng: Rng): [T, T][] {

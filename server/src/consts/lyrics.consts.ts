@@ -74,7 +74,7 @@ export const WORD_LIST = {
   },
   numbers: {
     label: 'a number',
-    words: ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'],
+    words: ['two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'],
   },
   bodyParts: {
     label: 'a body part',
@@ -107,5 +107,3 @@ export const WORD_LIST = {
 export const BLANK = '___';
 
 export const CHORUS_LINE_JOIN = ' / ';
-
-export const NO_MATCHES = 'none';
