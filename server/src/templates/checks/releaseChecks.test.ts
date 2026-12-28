@@ -7,7 +7,8 @@ import { createRng } from '../../utils/random.utils';
 import { renderCard } from '../render/renderCard';
 import type { Check } from '../../types/templates.types';
 import { contextOf, quizTrack, tracksWithYears, TEST_YEAR } from './checks.fixtures';
-import { ageAnchorLegal, generation, parentSiblings } from './releaseAgeChecks';
+import { parentSiblings } from './ageGapChecks';
+import { ageAnchorLegal, generation } from './releaseAgeChecks';
 import { decadeSong, oldestNewest, orderOfThree, tenYearsLater } from './releaseOrderChecks';
 
 const RELEASE_CHECKS: Check[] = [

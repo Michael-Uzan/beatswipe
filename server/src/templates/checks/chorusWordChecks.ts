@@ -1,51 +1,50 @@
-import { TEMPLATES } from '../../config/templates.config';
-import { NO_MATCHES, WORD_LIST } from '../../consts/lyrics.consts';
+import { WORD_LIST } from '../../consts/lyrics.consts';
 import { CHECK_ID } from '../../consts/templates.consts';
 import type { CheckContext, Finding } from '../../types/templates.types';
-import { chorusWords, showLines } from './chorus.utils';
+import { blankLines, chorusWords } from './chorus.utils';
 import type { ChorusTrack } from './chorusChecks';
 import { chorusTracks, lyricFinding } from './chorusChecks';
-import { multiAnswer, shownTracks, swipeAnswer, trackLabel } from './checks.utils';
+import { swipeAnswer, trackLabel } from './checks.utils';
 
-function mentionsAny(track: ChorusTrack, words: readonly string[]): boolean {
-  return chorusWords(track.chorus).some((word) => words.includes(word));
+interface WordList {
+  label: string;
+  words: readonly string[];
 }
 
-// The reveal names what was found, so a "no" is checkable too.
-function matchesLabel(track: ChorusTrack, words: readonly string[]): string {
-  const found = [...new Set(chorusWords(track.chorus).filter((word) => words.includes(word)))];
+const WORD_LISTS: WordList[] = Object.values(WORD_LIST);
 
-  return found.length > 0 ? found.join(', ') : NO_MATCHES;
+// A word the title gives away is no puzzle.
+function hideableWords(track: ChorusTrack): string[] {
+  const titleWords = new Set(chorusWords([track.title]));
+  const words = chorusWords(track.chorus).filter((word) => !titleWords.has(word));
+
+  return [...new Set(words)];
 }
 
-// Judged on the stored lines only; the chorus slot lets wording show exactly those lines.
+function hiddenWordFindings(ctx: CheckContext, track: ChorusTrack, word: string): Finding[] {
+  const own = WORD_LISTS.find((list) => list.words.includes(word));
+  if (!own) {
+    return [];
+  }
+  const other = ctx.rng.pick(WORD_LISTS.filter((list) => list !== own));
+  const blanked = blankLines(track.chorus, word);
+  const claims = [
+    { list: own.label, truth: true },
+    { list: other.label, truth: false },
+  ];
+
+  return claims.map(({ list, truth }) =>
+    lyricFinding(CHECK_ID.wordListMention, [track], swipeAnswer(truth), {
+      track: trackLabel(track),
+      blanked,
+      word,
+      list,
+    }),
+  );
+}
+
 export function wordListMention(ctx: CheckContext): Finding[] {
-  const choral = chorusTracks(ctx.tracks);
-
-  return Object.values(WORD_LIST).flatMap(({ label, words }) => {
-    const swipes = choral.map((track) =>
-      lyricFinding(CHECK_ID.wordListMention, [track], swipeAnswer(mentionsAny(track, words)), {
-        track: trackLabel(track),
-        chorus: showLines(track.chorus),
-        list: label,
-        matches: matchesLabel(track, words),
-      }),
-    );
-    const mentioning = ctx.rng.shuffle(choral.filter((track) => mentionsAny(track, words)));
-    const correct = mentioning.slice(0, TEMPLATES.lyrics.multiCorrect);
-    const silent = choral.filter((track) => !mentionsAny(track, words));
-    const answer = multiAnswer(correct.map(trackLabel), silent.map(trackLabel), ctx.rng);
-    const multi = answer
-      ? [
-          lyricFinding(
-            CHECK_ID.wordListMention,
-            shownTracks([...correct, ...silent], answer),
-            answer,
-            { list: label },
-          ),
-        ]
-      : [];
-
-    return [...swipes, ...multi];
-  });
+  return chorusTracks(ctx.tracks).flatMap((track) =>
+    hideableWords(track).flatMap((word) => hiddenWordFindings(ctx, track, word)),
+  );
 }

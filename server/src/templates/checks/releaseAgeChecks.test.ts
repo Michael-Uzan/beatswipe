@@ -2,10 +2,9 @@ import { describe, expect, it } from 'vitest';
 
 import { CARD_FORMAT } from '@beatswipe/shared';
 
-import { CHECK_ID } from '../../consts/templates.consts';
 import type { Finding } from '../../types/templates.types';
 import { contextOf, TEST_YEAR, tracksWithYears } from './checks.fixtures';
-import { ageAnchorLegal, generation, parentSiblings } from './releaseAgeChecks';
+import { ageAnchorLegal, generation } from './releaseAgeChecks';
 
 function truthOf(finding: Finding | undefined): boolean | null {
   return finding?.answer.format === CARD_FORMAT.swipe ? finding.answer.truth : null;
@@ -22,30 +21,6 @@ describe('ageAnchorLegal', () => {
 
     expect(truthOf(old)).toBe(true);
     expect(truthOf(young)).toBe(false);
-  });
-});
-
-describe('parentSiblings', () => {
-  it('parent gap of 19 gives no card', () => {
-    const findings = parentSiblings(contextOf(tracksWithYears([1980, 1999])));
-
-    expect(findings.some((finding) => finding.checkId === CHECK_ID.parent)).toBe(false);
-  });
-
-  it('a 30-year gap is a true parent card naming the older song first', () => {
-    const findings = parentSiblings(contextOf(tracksWithYears([2000, 1970])));
-    const parent = findings.find((finding) => finding.checkId === CHECK_ID.parent);
-
-    expect(truthOf(parent)).toBe(true);
-    expect(parent?.trackNumbers).toEqual([2, 1]);
-  });
-
-  it('siblings are true within 3 years and skipped at 4 or 5', () => {
-    const close = parentSiblings(contextOf(tracksWithYears([2000, 2002])));
-    const edge = parentSiblings(contextOf(tracksWithYears([2000, 2005])));
-
-    expect(truthOf(close.find((finding) => finding.checkId === CHECK_ID.siblings))).toBe(true);
-    expect(edge.some((finding) => finding.checkId === CHECK_ID.siblings)).toBe(false);
   });
 });
 

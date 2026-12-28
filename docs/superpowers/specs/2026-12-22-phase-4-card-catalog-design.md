@@ -89,7 +89,7 @@ Format: S = swipe, 1 = single choice, M = multi select. "One-way" = only true st
 | `tenYearsLater` | S | "Even 10 years later, Track 2 would still be older than Track 5" — true iff yA+10 < yB | skip if yA+10 = yB |
 | `decadeSong` | S | "Track 6 is a 90s song" — false uses a neighbouring decade | near-miss: year within 2 of decade edge |
 | `ageAnchorLegal` | S | "Track 3 is old enough to drink in the US (21)" | skip ages 20–22 (month unknown) |
-| `parentSiblings` | S | "Track 3 is old enough to be Track 8's parent" (gap ≥ 20) · "Track 1 and Track 6 could be siblings" (gap ≤ 3) | skip gaps 18–22 / 4–5 |
+| `parentSiblings` | S | "Track 3 is old enough to be Track 8's parent" (true ≥ 23, false 14–20) · "Track 1 and Track 6 could be siblings" (true ≤ 3, false 6–12) | no card at other gaps (changed 2026-12-28) |
 | `generation` | S, 1 | "Track 9 is Gen Z" (born 1997–2012, Pew ranges) | skip years ±1 of a boundary |
 
 ### MUSIC_THEORY (GetSongBPM; BPM only when 60–200)
@@ -130,7 +130,7 @@ Camelot compatibility: same code, ±1 number same letter, or same number other l
 | `whichChorus` | 1, S | "Which song has this chorus?" / false S: Track B's chorus shown as Track A's |
 | `fillBlank` | 1 | blank one word (not a stop word, ≥ 4 letters); 3 distractors from other choruses, none appearing in that line |
 | `sharedBlank` | 1 | 2–3 choruses containing the same non-stop word, all blanked: "Fill the blank in all of these" (rare bonus) |
-| `wordListMention` | M, S | "Which chorus mentions a day of the week?" — fixed word lists: days, colors, numbers one–ten, body parts |
+| `wordListMention` | S | one listed word hidden in the chorus: "Is it a day of the week?" — fixed word lists: days, colors, numbers two–ten, body parts (changed 2026-12-28, no multi) |
 | `fewWords` | S | "Track 3's chorus uses fewer than 10 different words" — skip 9–11 |
 | `mostLove` | 1 | "Which chorus says 'love' the most?" — unique max, count ≥ 2 |
 
