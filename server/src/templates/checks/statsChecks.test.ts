@@ -44,6 +44,12 @@ describe('length checks', () => {
   });
 });
 
+describe('unknown durations', () => {
+  it('a 0-second track means no longest or shortest claim', () => {
+    expect(longestShortest(contextOf(withLengths([0, 300, 200, 120])))).toEqual([]);
+  });
+});
+
 describe('popularity checks', () => {
   it('most popular is skipped when the next rank is within 20%', () => {
     expect(mostPopular(contextOf(withRanks([900_000, 800_000, 100_000])))).toEqual([]);
@@ -58,10 +64,19 @@ describe('popularity checks', () => {
     expect(trueSwipe(hiddenGem(contextOf(tracks)), CHECK_ID.hiddenGem)?.trackNumbers).toEqual([4]);
   });
 
-  it('a zero rank is unknown, not the least popular', () => {
+  it('a zero rank is unknown, so no playlist-wide popularity claim is made', () => {
     const tracks = withRanks([0, 500_000, 400_000, 100_000]);
 
-    expect(trueSwipe(hiddenGem(contextOf(tracks)), CHECK_ID.hiddenGem)?.trackNumbers).toEqual([4]);
+    expect(hiddenGem(contextOf(tracks))).toEqual([]);
+    expect(mostPopular(contextOf(tracks))).toEqual([]);
+  });
+
+  it('a reissue-tagged track also blocks the extreme claims', () => {
+    const tracks = withRanks([900_000, 500_000, 400_000, 100_000]);
+    tracks[3] = quizTrack(4, { rank: 100_000, title: 'X (Remastered 2011)' });
+
+    expect(hiddenGem(contextOf(tracks))).toEqual([]);
+    expect(mostPopular(contextOf(tracks))).toEqual([]);
   });
 
   it('a re-recording is never the deep cut', () => {

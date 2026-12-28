@@ -21,15 +21,18 @@ server/src/
                 getsongbpm/, wikipedia/, lrclib/ (+ cache decorators)
   import/       playlist url, title parsing, Deezer matcher, importPlaylist, manualMatch
   enrich/       enrichTrack (per-source runners, Mongo as cache), quiz-track pick, wiki pick, chorus, year
-  prescan/ templates/ agent/ verify/ pool/ quiz/   (later phases)
+  templates/    card engine, no AI: anchors/ (reviewed facts), checks/, pick/, render/, wording/, factsOf,
+                fingerprint, toQuizTrack
+  quiz/         buildQuiz, arrange/ (clues, did-you-know), generateQuiz, answerCard, gradeAnswer, summarizeQuiz
+  prescan/ agent/ verify/ pool/   (later phases; prescan moved to phase 5)
   cache/        redis key-value store, readThrough, key builders
-  db/           mongo stores (tracks, playlists) behind interfaces + fakes, indexes
+  db/           mongo stores (tracks, playlists, quizzes) behind interfaces + fakes, indexes
   config/       *.config.ts — tuning (timeouts, ratios, TTLs)
   consts/       *.consts.ts — fixed value sets
   types/        *.types.ts
   schemas/      *.schemas.ts — zod
   utils/        *.utils.ts — pure functions only
-server/evals/   import/ + enrich/ runners, datasets/ (recordings + labels), baselines/, results/
+server/evals/   import/ + enrich/ + cards/ runners, datasets/ (recordings + labels), baselines/, results/
 docs/superpowers/  specs and plans
 ```
 
@@ -48,6 +51,9 @@ pnpm eval:free             offline import eval vs baseline (-- --save writes res
 pnpm --filter server eval:record -- <url>   record a playlist (Michael, needs the key)
 pnpm --filter server eval:record-deezer      record Deezer searches the eval needs (public, no key)
 pnpm --filter server eval:enrich             enrichment coverage, live sources, ~15 min, not in CI
+pnpm --filter server eval:record-enriched    record the enriched fixture for cards (keys + live sources)
+pnpm cards:sample                            print sample quizzes from the fixture, with explanations
+pnpm anchors:review                          regenerate docs/anchors.md from the anchor JSON
 ```
 
 ## Rules

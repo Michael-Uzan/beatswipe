@@ -7,6 +7,14 @@ export function toPlainText(text: string): string {
   return collapseWhitespace(text.normalize('NFKC'));
 }
 
+// '"Heroes"' → 'Heroes': a title that already carries its own quotes.
+export function unquoted(text: string): string {
+  return text
+    .trim()
+    .replace(/^["“”]+([^"“”]*)["“”]+$/u, '$1')
+    .trim();
+}
+
 export function normalizeForCompare(text: string): string {
   const withoutAccents = text.normalize('NFKD').replace(/\p{M}/gu, '');
   const withoutApostrophes = withoutAccents.toLowerCase().replace(/['’‘`]/g, '');

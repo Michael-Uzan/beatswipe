@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest';
 
-import { collapseWhitespace, normalizeForCompare } from './text.utils';
+import { collapseWhitespace, normalizeForCompare, unquoted } from './text.utils';
+
+describe('unquoted', () => {
+  it('strips wrapping quotes only', () => {
+    expect(unquoted('"Heroes"')).toBe('Heroes');
+    expect(unquoted('“Heroes”')).toBe('Heroes');
+    expect(unquoted('Say "Hi" Now')).toBe('Say "Hi" Now');
+  });
+});
 
 describe('collapseWhitespace', () => {
   it('trims and squeezes inner runs', () => {

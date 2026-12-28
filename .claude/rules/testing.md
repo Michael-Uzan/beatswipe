@@ -8,3 +8,6 @@
 - Integration tests (`*.int.test.ts`) hit real Mongo + Redis via docker compose locally and GitHub `services`
   in CI. Run them when `db/`, `cache/`, `routes/` or `app/` change.
 - Timeouts: use fake timers (`vi.useFakeTimers`) or a tiny config value — never a real multi-second sleep.
+- Card tests cover awkward playlists, not just mixed ones: one artist only, a wide year span, and missing data
+  (unknown year, duration 0, rank 0, reissue/re-recording). "The oldest/longest/most popular here" needs every
+  song's value, or no card.

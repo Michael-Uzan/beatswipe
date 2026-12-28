@@ -4,6 +4,7 @@ import { FACT_KEY } from '../../consts/templates.consts';
 import type { Anchor } from '../../types/anchor.types';
 import type { DykCandidate } from '../../types/arrange.types';
 import type { Finding, QuizTrack, Rng } from '../../types/templates.types';
+import { unquoted } from '../../utils/text.utils';
 import { quotedTitle } from '../../templates/checks/checks.utils';
 import { ARRANGE_WORDING } from './arrange.wording.consts';
 import { factsOnTracks, makeCandidate, phrase, spoilerTouches, uniqueFacts } from './arrange.utils';
@@ -15,7 +16,7 @@ import { playlistLinks } from './playlistLinks';
 function shortTitle(track: QuizTrack): string {
   const quoted = LABEL_TITLE.exec(track.label)?.[1];
 
-  return quoted ?? track.title;
+  return quoted || unquoted(track.title);
 }
 
 function namesSong(sentence: string, track: QuizTrack): boolean {

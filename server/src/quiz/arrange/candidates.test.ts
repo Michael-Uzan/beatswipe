@@ -61,6 +61,22 @@ describe('candidatesFor', () => {
     expect(texts).toContain(named);
   });
 
+  it('a quoted title still has to be named by a wiki sentence', () => {
+    const unnamed = 'The band recorded the album at Hansa Studios near the Berlin Wall.';
+    const named = 'Heroes was recorded at Hansa Studios near the Berlin Wall.';
+    const facts = { url: WIKI_URL, facts: [unnamed, named] };
+    const texts = (label: string): string[] => {
+      const track = bohemian({ title: '"Heroes"', label, artist: 'David Bowie', wiki: facts });
+
+      return candidatesFor(cardOf([track]), [track], [], RNG)
+        .filter((candidate) => candidate.tier === DYK_TIER.wiki)
+        .map((candidate) => candidate.text);
+    };
+
+    expect(texts('"Heroes"')).toEqual([named]);
+    expect(texts('""Heroes""')).toEqual([named]);
+  });
+
   it('marks what a wiki sentence reveals on every track of the card', () => {
     const track = bohemian({ wiki: { url: WIKI_URL, facts: ['Queen made it in 1975.'] } });
     const other = quizTrack(2);

@@ -20,20 +20,14 @@ export function candidateWords(lines: string[]): string[] {
   return [...new Set(words)];
 }
 
-function blankToken(token: string, word: string): string {
-  const letterCore = /[\p{L}\p{N}](.*[\p{L}\p{N}])?/u;
+// Same word boundaries as chorusWords: any non-letter splits, apostrophes stay inside ("Don't").
+function blankLine(line: string, word: string): string {
+  const wordRun = /[\p{L}\p{N}\p{M}]+(?:['’‘`][\p{L}\p{N}\p{M}]+)*/gu;
 
-  return normalizeForCompare(token) === word ? token.replace(letterCore, BLANK) : token;
+  return line.replace(wordRun, (found) => (normalizeForCompare(found) === word ? BLANK : found));
 }
 
 // Every occurrence goes, punctuation around it stays: "love," → "___,".
 export function blankLines(lines: string[], word: string): string {
-  const blanked = lines.map((line) =>
-    line
-      .split(' ')
-      .map((token) => blankToken(token, word))
-      .join(' '),
-  );
-
-  return showLines(blanked);
+  return showLines(lines.map((line) => blankLine(line, word)));
 }

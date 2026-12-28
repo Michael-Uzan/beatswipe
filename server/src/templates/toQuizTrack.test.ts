@@ -192,6 +192,12 @@ describe('toQuizTrack', () => {
     expect(track.label).toBe('"Hurt"');
   });
 
+  it('a title that is already quoted gets one pair of quotes', () => {
+    const track = toQuizTrack(record({ title: '"Heroes"', titleShort: '"Heroes"' }), 1);
+
+    expect(track.label).toBe('"Heroes"');
+  });
+
   it("a cover gets no Wikipedia facts (its article is the original's)", () => {
     const base = enrichment();
     const wikipedia = { status: SOURCE_STATUS.found, at: AT, data: WIKI } as const;

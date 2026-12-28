@@ -5,6 +5,7 @@ import { FEAT_GROUP_PATTERN } from '../consts/match.consts';
 import type { SourceResult, WikiData } from '../types/enrich.types';
 import type { TrackRecord } from '../types/store.types';
 import type { QuizTrack, QuizWiki } from '../types/templates.types';
+import { unquoted } from '../utils/text.utils';
 import { isReRecording } from './reissue';
 import { wikiFacts } from './wikiFacts';
 
@@ -54,7 +55,7 @@ export function toQuizTrack(record: TrackRecord, number: number): QuizTrack {
   const chorus = lyrics && !lyrics.instrumental ? chorusLines(lyrics.chorusQuote) : null;
   const quizTrack: QuizTrack = {
     number,
-    label: `"${(titleShort || title).replace(FEAT_GROUP_PATTERN, '').trim()}"`,
+    label: `"${unquoted((titleShort || title).replace(FEAT_GROUP_PATTERN, ''))}"`,
     isrc,
     artist,
     title,

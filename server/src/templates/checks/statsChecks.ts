@@ -20,6 +20,10 @@ function clearlyAhead(higher: number, lower: number): boolean {
 }
 
 export function longestShortest(ctx: CheckContext): Finding[] {
+  // A 0 length is "unknown"; a longest/shortest claim needs every song's real length.
+  if (ctx.tracks.some((track) => track.durationSec <= 0)) {
+    return [];
+  }
   const longestFirst = [...ctx.tracks].sort((a, b) => b.durationSec - a.durationSec);
   const gap = TEMPLATES.margins.longestGapSec;
   const shared = {
@@ -50,9 +54,12 @@ export function longestShortest(ctx: CheckContext): Finding[] {
 }
 
 function rankExtreme(ctx: CheckContext, checkId: CheckId, mostFirst: boolean): Finding[] {
-  const sorted = rankedTracks(ctx.tracks).sort((a, b) =>
-    mostFirst ? b.rank - a.rank : a.rank - b.rank,
-  );
+  const ranked = rankedTracks(ctx.tracks);
+  // "Most popular here" covers the whole playlist: skip it when any song had to be left out.
+  if (ranked.length < ctx.tracks.length) {
+    return [];
+  }
+  const sorted = ranked.sort((a, b) => (mostFirst ? b.rank - a.rank : a.rank - b.rank));
   const clearWinner = (top: QuizTrack, next: QuizTrack): boolean =>
     mostFirst ? clearlyAhead(top.rank, next.rank) : clearlyAhead(next.rank, top.rank);
 

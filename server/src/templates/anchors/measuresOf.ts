@@ -39,6 +39,11 @@ function measure(
   return result;
 }
 
+// Deezer sends 0 for an unknown length, which is not a 0:00 song.
+function hasLength(track: QuizTrack): boolean {
+  return track.durationSec > 0;
+}
+
 function perTrack(track: QuizTrack, currentYear: number): Measure[] {
   const { soundMetresPerSec, walkingKmPerHour } = TEMPLATES.anchors;
   const label = trackLabel(track);
@@ -46,12 +51,14 @@ function perTrack(track: QuizTrack, currentYear: number): Measure[] {
     measure(spec, value, label, [track], true);
   const seconds = track.durationSec;
   const walkingPerSec = (walkingKmPerHour * METRES_PER_KM) / SECONDS_PER_HOUR;
-  const known: Measure[] = [
-    one(DURATION, seconds),
-    one(MINUTES, Math.floor(seconds / SECONDS_PER_MINUTE)),
-    one(SOUND, Math.round(seconds * soundMetresPerSec)),
-    one(WALK, Math.round(seconds * walkingPerSec)),
-  ];
+  const lengths: Measure[] = hasLength(track)
+    ? [
+        one(DURATION, seconds),
+        one(MINUTES, Math.floor(seconds / SECONDS_PER_MINUTE)),
+        one(SOUND, Math.round(seconds * soundMetresPerSec)),
+        one(WALK, Math.round(seconds * walkingPerSec)),
+      ]
+    : [];
   const maybe: (Measure | null)[] = [
     track.year === null ? null : one(YEAR, track.year),
     track.year === null ? null : one(AGE, currentYear - track.year),
@@ -61,15 +68,20 @@ function perTrack(track: QuizTrack, currentYear: number): Measure[] {
       : one(WRITERS, track.writers.length),
   ];
 
-  return [...known, ...maybe.filter((item): item is Measure => item !== null)];
+  return [...lengths, ...maybe.filter((item): item is Measure => item !== null)];
 }
 
 function extremes(
   spec: MeasureSpec,
   tracks: QuizTrack[],
+  total: number,
   valueOf: (track: QuizTrack) => number,
   names: [string, string],
 ): Measure[] {
+  // "The oldest song here" is about the whole playlist: one track left out makes it a guess.
+  if (tracks.length < total) {
+    return [];
+  }
   const sorted = [...tracks].sort((a, b) => valueOf(a) - valueOf(b));
   const low = sorted[0];
   const high = sorted[sorted.length - 1];
@@ -84,17 +96,23 @@ function extremes(
 }
 
 function groupDurations(tracks: QuizTrack[]): Measure[] {
+  const allKnown = tracks.every(hasLength);
   const size = TEMPLATES.anchors.tracksBackToBack;
   const sum = (group: QuizTrack[]): number =>
     group.reduce((total, track) => total + track.durationSec, 0);
   const backToBack: Measure[] = [];
   for (let start = 0; start + size <= tracks.length; start += size) {
     const group = tracks.slice(start, start + size);
+    if (!group.every(hasLength)) {
+      continue;
+    }
     const label = `${listLabels(group)} back to back`;
     backToBack.push(measure(DURATION, sum(group), label, group, false));
   }
   const whole =
-    tracks.length > 0 ? [measure(DURATION, sum(tracks), 'this whole playlist', tracks, false)] : [];
+    allKnown && tracks.length > 0
+      ? [measure(DURATION, sum(tracks), 'this whole playlist', tracks, false)]
+      : [];
 
   return [...backToBack, ...whole];
 }
@@ -113,6 +131,10 @@ function yearGaps(tracks: QuizTrack[]): Measure[] {
   return gaps;
 }
 
+function durationOf(track: QuizTrack): number {
+  return track.durationSec;
+}
+
 // Every song-side number an anchor can be compared with.
 export function measuresOf(tracks: QuizTrack[], currentYear: number): Measure[] {
   const inOrder = [...tracks].sort((a, b) => a.number - b.number);
@@ -121,8 +143,8 @@ export function measuresOf(tracks: QuizTrack[], currentYear: number): Measure[] 
 
   return [
     ...inOrder.flatMap((track) => perTrack(track, currentYear)),
-    ...extremes(DURATION, inOrder, (track) => track.durationSec, lengthNames),
-    ...extremes(YEAR, datedTracks(inOrder), (track) => track.year ?? 0, yearNames),
+    ...extremes(DURATION, inOrder.filter(hasLength), inOrder.length, durationOf, lengthNames),
+    ...extremes(YEAR, datedTracks(inOrder), inOrder.length, (track) => track.year ?? 0, yearNames),
     ...groupDurations(inOrder),
     ...yearGaps(inOrder),
   ];
