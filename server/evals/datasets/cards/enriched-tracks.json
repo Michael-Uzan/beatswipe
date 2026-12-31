@@ -1252,8 +1252,8 @@
             }
           },
           "releaseYear": {
-            "year": 2017,
-            "trusted": false
+            "year": 2015,
+            "trusted": true
           }
         },
         {
@@ -1793,7 +1793,7 @@
             }
           },
           "releaseYear": {
-            "year": 2024,
+            "year": 2025,
             "trusted": true
           }
         },
@@ -1899,7 +1899,7 @@
             }
           },
           "releaseYear": {
-            "year": 2026,
+            "year": 2025,
             "trusted": true
           }
         },
@@ -2850,7 +2850,7 @@
             }
           },
           "releaseYear": {
-            "year": 2000,
+            "year": 2001,
             "trusted": true
           }
         },
@@ -2906,7 +2906,7 @@
             }
           },
           "releaseYear": {
-            "year": 2003,
+            "year": 2001,
             "trusted": true
           }
         },
@@ -3012,7 +3012,7 @@
             }
           },
           "releaseYear": {
-            "year": 1997,
+            "year": 2000,
             "trusted": true
           }
         },
@@ -4023,7 +4023,7 @@
             }
           },
           "releaseYear": {
-            "year": 1992,
+            "year": 1983,
             "trusted": true
           }
         },
@@ -4298,7 +4298,7 @@
             }
           },
           "releaseYear": {
-            "year": 2024,
+            "year": 2025,
             "trusted": true
           }
         },
@@ -4907,7 +4907,7 @@
             }
           },
           "releaseYear": {
-            "year": 2025,
+            "year": 2024,
             "trusted": true
           }
         },
@@ -5000,7 +5000,7 @@
             }
           },
           "releaseYear": {
-            "year": 2026,
+            "year": 2025,
             "trusted": true
           }
         },
