@@ -1,0 +1,1277 @@
+[
+  {
+    "id": "grandCanyon",
+    "group": "parks",
+    "name": "the Grand Canyon",
+    "country": "USA",
+    "metres": 445788.29,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q118841"
+    ],
+    "status": "draft",
+    "review": {
+      "lengthsFound": [
+        445788.29
+      ],
+      "flags": [
+        "not walkable end to end"
+      ]
+    }
+  },
+  {
+    "id": "centralPark",
+    "group": "parks",
+    "name": "Central Park",
+    "country": "USA",
+    "metres": 4023.36,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Central_Park"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        4023.36
+      ],
+      "flags": [
+        "Length is from en.wikipedia.org, Wikidata has none."
+      ]
+    }
+  },
+  {
+    "id": "goldenGatePark",
+    "group": "parks",
+    "name": "Golden Gate Park",
+    "country": "USA",
+    "metres": 4828.03,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Golden_Gate_Park"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        4828.03
+      ],
+      "flags": [
+        "Length is from en.wikipedia.org, Wikidata has none.",
+        "The page says \"over three miles\"."
+      ]
+    }
+  },
+  {
+    "id": "yellowstone",
+    "group": "parks",
+    "name": "Yellowstone National Park, north to south",
+    "country": "USA",
+    "metres": 101388.67,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Yellowstone_National_Park"
+    ],
+    "status": "draft",
+    "review": {
+      "lengthsFound": [
+        101388.67
+      ],
+      "flags": [
+        "Length is from en.wikipedia.org, Wikidata has none.",
+        "not walkable end to end"
+      ]
+    }
+  },
+  {
+    "id": "samariaGorge",
+    "group": "parks",
+    "name": "the Samariá Gorge in Crete",
+    "country": "Greece",
+    "metres": 16000,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Samaria_Gorge"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        16000
+      ],
+      "flags": [
+        "Length is from en.wikipedia.org, Wikidata has none."
+      ]
+    }
+  },
+  {
+    "id": "ramonCrater",
+    "group": "parks",
+    "name": "the Ramon Crater",
+    "country": "Israel",
+    "metres": 40000,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Makhtesh_Ramon"
+    ],
+    "status": "draft",
+    "review": {
+      "lengthsFound": [
+        40000
+      ],
+      "flags": [
+        "Length is from en.wikipedia.org, Wikidata has none.",
+        "not walkable end to end"
+      ]
+    }
+  },
+  {
+    "id": "verdonGorge",
+    "group": "parks",
+    "name": "the Verdon Gorge",
+    "country": "France",
+    "metres": 25000,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q687057"
+    ],
+    "status": "draft",
+    "review": {
+      "lengthsFound": [
+        25000
+      ],
+      "flags": [
+        "not walkable end to end"
+      ]
+    }
+  },
+  {
+    "id": "taraCanyon",
+    "group": "parks",
+    "name": "the Tara River Canyon",
+    "country": "Montenegro and Bosnia",
+    "metres": 82000,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q2574575"
+    ],
+    "status": "draft",
+    "review": {
+      "lengthsFound": [
+        82000
+      ],
+      "flags": [
+        "not walkable end to end"
+      ]
+    }
+  },
+  {
+    "id": "lochNess",
+    "group": "parks",
+    "name": "Loch Ness",
+    "country": "UK",
+    "metres": 37000,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Loch_Ness",
+      "https://www.wikidata.org/wiki/Q49650"
+    ],
+    "status": "draft",
+    "review": {
+      "lengthsFound": [
+        37000,
+        39000
+      ],
+      "flags": [
+        "Lengths found differ by more than 5%: 37000 m, 39000 m.",
+        "Length is from en.wikipedia.org, not Wikidata.",
+        "not walkable end to end"
+      ]
+    }
+  },
+  {
+    "id": "blydeCanyon",
+    "group": "parks",
+    "name": "the Blyde River Canyon",
+    "country": "South Africa",
+    "metres": 26000,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Blyde_River_Canyon"
+    ],
+    "status": "draft",
+    "review": {
+      "lengthsFound": [
+        26000
+      ],
+      "flags": [
+        "Length is from en.wikipedia.org, Wikidata has none.",
+        "not walkable end to end"
+      ]
+    }
+  },
+  {
+    "id": "waimeaCanyon",
+    "group": "parks",
+    "name": "Waimea Canyon in Hawaii",
+    "country": "USA",
+    "metres": 16093.44,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Waimea_Canyon_State_Park"
+    ],
+    "status": "draft",
+    "review": {
+      "lengthsFound": [
+        16093.44
+      ],
+      "flags": [
+        "Length is from en.wikipedia.org, Wikidata has none.",
+        "The page says \"approximately 10 miles\".",
+        "not walkable end to end"
+      ]
+    }
+  },
+  {
+    "id": "champsElysees",
+    "group": "streets",
+    "name": "the Champs-Élysées",
+    "country": "France",
+    "metres": 1910,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q550"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        1910
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "abbeyRoad",
+    "group": "streets",
+    "name": "Abbey Road",
+    "country": "UK",
+    "metres": 1448.41,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q479469"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        1448.41
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "oxfordStreet",
+    "group": "streets",
+    "name": "Oxford Street",
+    "country": "UK",
+    "metres": 1900,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q209714"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        1900
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "regentStreet",
+    "group": "streets",
+    "name": "Regent Street",
+    "country": "UK",
+    "metres": 1287.48,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1123106"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        1287.48
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "carnabyStreet",
+    "group": "streets",
+    "name": "Carnaby Street",
+    "country": "UK",
+    "metres": 260,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q38778"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        260
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "downingStreet",
+    "group": "streets",
+    "name": "Downing Street",
+    "country": "UK",
+    "metres": 217,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Downing_Street"
+    ],
+    "status": "draft",
+    "review": {
+      "lengthsFound": [
+        217
+      ],
+      "flags": [
+        "Length is from en.wikipedia.org, Wikidata has none.",
+        "not walkable end to end"
+      ]
+    }
+  },
+  {
+    "id": "theMall",
+    "group": "streets",
+    "name": "The Mall in London",
+    "country": "UK",
+    "metres": 926,
+    "sources": [
+      "https://en.wikipedia.org/wiki/The_Mall,_London"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        926
+      ],
+      "flags": [
+        "Length is from en.wikipedia.org, Wikidata has none."
+      ]
+    }
+  },
+  {
+    "id": "portobelloRoad",
+    "group": "streets",
+    "name": "Portobello Road",
+    "country": "UK",
+    "metres": 1720,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Portobello_Road"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        1720
+      ],
+      "flags": [
+        "Length is from en.wikipedia.org, Wikidata has none."
+      ]
+    }
+  },
+  {
+    "id": "royalMile",
+    "group": "streets",
+    "name": "the Royal Mile in Edinburgh",
+    "country": "UK",
+    "metres": 1609,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Royal_Mile",
+      "https://www.wikidata.org/wiki/Q852908"
+    ],
+    "status": "draft",
+    "review": {
+      "lengthsFound": [
+        1609,
+        2758
+      ],
+      "flags": [
+        "Lengths found differ by more than 5%: 1609 m, 2758 m.",
+        "Length is from en.wikipedia.org, not Wikidata."
+      ]
+    }
+  },
+  {
+    "id": "princesStreet",
+    "group": "streets",
+    "name": "Princes Street in Edinburgh",
+    "country": "UK",
+    "metres": 1200,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Princes_Street"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        1200
+      ],
+      "flags": [
+        "Length is from en.wikipedia.org, Wikidata has none."
+      ]
+    }
+  },
+  {
+    "id": "graftonStreet",
+    "group": "streets",
+    "name": "Grafton Street in Dublin",
+    "country": "Ireland",
+    "metres": 500,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Grafton_Street"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        500
+      ],
+      "flags": [
+        "Length is from en.wikipedia.org, Wikidata has none."
+      ]
+    }
+  },
+  {
+    "id": "laRambla",
+    "group": "streets",
+    "name": "La Rambla in Barcelona",
+    "country": "Spain",
+    "metres": 1200,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q850593"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        1200
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "rueDeRivoli",
+    "group": "streets",
+    "name": "the Rue de Rivoli",
+    "country": "France",
+    "metres": 3070,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q141747"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        3070
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "viaDelCorso",
+    "group": "streets",
+    "name": "the Via del Corso in Rome",
+    "country": "Italy",
+    "metres": 1600,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q958299",
+      "https://en.wikipedia.org/wiki/Via_del_Corso"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        1600,
+        1500
+      ],
+      "flags": [
+        "Lengths found differ by more than 5%: 1500 m, 1600 m."
+      ]
+    }
+  },
+  {
+    "id": "unterDenLinden",
+    "group": "streets",
+    "name": "Unter den Linden in Berlin",
+    "country": "Germany",
+    "metres": 1480,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Unter_den_Linden",
+      "https://www.wikidata.org/wiki/Q160899"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        1480,
+        1390
+      ],
+      "flags": [
+        "Lengths found differ by more than 5%: 1390 m, 1480 m.",
+        "Length is from en.wikipedia.org, not Wikidata."
+      ]
+    }
+  },
+  {
+    "id": "kurfurstendamm",
+    "group": "streets",
+    "name": "the Kurfürstendamm in Berlin",
+    "country": "Germany",
+    "metres": 3500,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q160272"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        3500
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "nevskyProspect",
+    "group": "streets",
+    "name": "Nevsky Prospect",
+    "country": "Russia",
+    "metres": 4500,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q382500"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        4500
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "fifthAvenue",
+    "group": "streets",
+    "name": "Fifth Avenue",
+    "country": "USA",
+    "metres": 10000,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q109858"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        10000
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "wallStreet",
+    "group": "streets",
+    "name": "Wall Street",
+    "country": "USA",
+    "metres": 605,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q11690"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        605
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "hollywoodBoulevard",
+    "group": "streets",
+    "name": "Hollywood Boulevard",
+    "country": "USA",
+    "metres": 10299.8,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Hollywood_Boulevard"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        10299.8
+      ],
+      "flags": [
+        "Length is from en.wikipedia.org, Wikidata has none."
+      ]
+    }
+  },
+  {
+    "id": "lasVegasStrip",
+    "group": "streets",
+    "name": "the Las Vegas Strip",
+    "country": "USA",
+    "metres": 6759.24,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q745608"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        6759.24,
+        6800
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "goldenGateBridge",
+    "group": "bridges",
+    "name": "the Golden Gate Bridge",
+    "country": "USA",
+    "metres": 2737.41,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q44440"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        2737.41
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "brooklynBridge",
+    "group": "bridges",
+    "name": "the Brooklyn Bridge",
+    "country": "USA",
+    "metres": 1825.45,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q125006",
+      "https://en.wikipedia.org/wiki/Brooklyn_Bridge"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        1825.45,
+        1833.68
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "towerBridge",
+    "group": "bridges",
+    "name": "Tower Bridge",
+    "country": "UK",
+    "metres": 244,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q83125",
+      "https://en.wikipedia.org/wiki/Tower_Bridge"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        244,
+        286.51
+      ],
+      "flags": [
+        "Lengths found differ by more than 5%: 244 m, 286.51 m."
+      ]
+    }
+  },
+  {
+    "id": "charlesBridge",
+    "group": "bridges",
+    "name": "the Charles Bridge in Prague",
+    "country": "Czech Republic",
+    "metres": 515.76,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q204871"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        515.76
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "sydneyHarbourBridge",
+    "group": "bridges",
+    "name": "the Sydney Harbour Bridge",
+    "country": "Australia",
+    "metres": 1149,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q54495"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        1149
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "millauViaduct",
+    "group": "bridges",
+    "name": "the Millau Viaduct",
+    "country": "France",
+    "metres": 2460,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q99236"
+    ],
+    "status": "draft",
+    "review": {
+      "lengthsFound": [
+        2460
+      ],
+      "flags": [
+        "not walkable end to end"
+      ]
+    }
+  },
+  {
+    "id": "oresundBridge",
+    "group": "bridges",
+    "name": "the Øresund Bridge",
+    "country": "Denmark and Sweden",
+    "metres": 7845,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q297871"
+    ],
+    "status": "draft",
+    "review": {
+      "lengthsFound": [
+        7845
+      ],
+      "flags": [
+        "not walkable end to end"
+      ]
+    }
+  },
+  {
+    "id": "akashiBridge",
+    "group": "bridges",
+    "name": "the Akashi Kaikyō Bridge",
+    "country": "Japan",
+    "metres": 3911,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q184213"
+    ],
+    "status": "draft",
+    "review": {
+      "lengthsFound": [
+        3911
+      ],
+      "flags": [
+        "not walkable end to end"
+      ]
+    }
+  },
+  {
+    "id": "manhattanBridge",
+    "group": "bridges",
+    "name": "the Manhattan Bridge",
+    "country": "USA",
+    "metres": 2090,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q125050"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        2090
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "chainBridge",
+    "group": "bridges",
+    "name": "the Chain Bridge in Budapest",
+    "country": "Hungary",
+    "metres": 375,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q465534"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        375
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "rioNiteroiBridge",
+    "group": "bridges",
+    "name": "the Rio–Niterói Bridge",
+    "country": "Brazil",
+    "metres": 13300,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1367127"
+    ],
+    "status": "draft",
+    "review": {
+      "lengthsFound": [
+        13300
+      ],
+      "flags": [
+        "not walkable end to end"
+      ]
+    }
+  },
+  {
+    "id": "eiffelTower",
+    "group": "buildings",
+    "name": "the Eiffel Tower",
+    "country": "France",
+    "metres": 330,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q243"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        330,
+        324,
+        300
+      ],
+      "flags": [
+        "Lengths found differ by more than 5%: 300 m, 324 m, 330 m."
+      ]
+    }
+  },
+  {
+    "id": "burjKhalifa",
+    "group": "buildings",
+    "name": "the Burj Khalifa",
+    "country": "UAE",
+    "metres": 828,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q12495"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        828,
+        829.8,
+        584.5
+      ],
+      "flags": [
+        "Lengths found differ by more than 5%: 584.5 m, 828 m, 829.8 m."
+      ]
+    }
+  },
+  {
+    "id": "bigBen",
+    "group": "buildings",
+    "name": "the Big Ben clock tower",
+    "country": "UK",
+    "metres": 96,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q41225"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        96
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "greatPyramid",
+    "group": "buildings",
+    "name": "the Great Pyramid of Giza",
+    "country": "Egypt",
+    "metres": 137.5,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q37200"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        137.5,
+        146.7
+      ],
+      "flags": [
+        "Lengths found differ by more than 5%: 137.5 m, 146.7 m."
+      ]
+    }
+  },
+  {
+    "id": "washingtonMonument",
+    "group": "buildings",
+    "name": "the Washington Monument",
+    "country": "USA",
+    "metres": 169.05,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q178114"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        169.05
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "gatewayArch",
+    "group": "buildings",
+    "name": "the Gateway Arch in St. Louis",
+    "country": "USA",
+    "metres": 192.02,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q2027162"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        192.02
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "spaceNeedle",
+    "group": "buildings",
+    "name": "the Space Needle in Seattle",
+    "country": "USA",
+    "metres": 184,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q5317"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        184
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "shanghaiTower",
+    "group": "buildings",
+    "name": "the Shanghai Tower",
+    "country": "China",
+    "metres": 632,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q18547"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        632
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "willisTower",
+    "group": "buildings",
+    "name": "the Willis Tower in Chicago",
+    "country": "USA",
+    "metres": 442.1,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q29294"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        442.1
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "cnTower",
+    "group": "buildings",
+    "name": "the CN Tower in Toronto",
+    "country": "Canada",
+    "metres": 553.3,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q134883"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        553.3,
+        447
+      ],
+      "flags": [
+        "Lengths found differ by more than 5%: 447 m, 553.3 m."
+      ]
+    }
+  },
+  {
+    "id": "runningTrack",
+    "group": "sports",
+    "name": "a running track",
+    "repeat": {
+      "one": "lap of",
+      "many": "laps of"
+    },
+    "metres": 400,
+    "sources": [
+      "https://www.uka.org.uk/wp-content/uploads/2026/03/UKA_RulesForCompetition_1st-April2026_V1.pdf"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        400
+      ],
+      "flags": [
+        "Source is UK Athletics (rule 14.1): the World Athletics site refuses automated fetches."
+      ]
+    }
+  },
+  {
+    "id": "basketballCourt",
+    "group": "sports",
+    "name": "a basketball court",
+    "metres": 28,
+    "sources": [
+      "https://assets.fiba.basketball/image/upload/documents-corporate-fiba-official-rules-2026-v1-1.pdf"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        28
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "soccerField",
+    "group": "sports",
+    "name": "a soccer field",
+    "metres": 105,
+    "sources": [
+      "https://digitalhub.fifa.com/m/636f5c9c6f29771f/original/FWC2026_regulations_EN.pdf"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        105
+      ],
+      "flags": [
+        "World Cup pitch size; the Laws of the Game allow 100-110 m for internationals."
+      ]
+    }
+  },
+  {
+    "id": "footballField",
+    "group": "sports",
+    "name": "an American football field",
+    "metres": 109.73,
+    "sources": [
+      "https://static.www.nfl.com/image/upload/fl_attachment/league/tqivdkzt9mu6wdgsh1ku.pdf"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        109.73
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "hockeyRink",
+    "group": "sports",
+    "name": "an ice hockey rink",
+    "metres": 60,
+    "sources": [
+      "https://content-delivery-api.iihf.com/media/urwiu40k/iihf-official-rule-book-2026-27.pdf"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        60
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "tennisCourt",
+    "group": "sports",
+    "name": "a tennis court",
+    "metres": 23.77,
+    "sources": [
+      "https://www.usta.com/content/dam/usta/coach-organize/content-fragments/resource-library/assets/pdfs/friend-at-court.pdf"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        23.77
+      ],
+      "flags": [
+        "Source is the US federation printing the ITF rules: the ITF site refuses automated fetches."
+      ]
+    }
+  },
+  {
+    "id": "volleyballCourt",
+    "group": "sports",
+    "name": "a volleyball court",
+    "metres": 18,
+    "sources": [
+      "https://www.fivb.com/wp-content/uploads/2025/06/FIVB-Volleyball_Rules2025_2028-FR-v04.pdf"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        18
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "baseballBases",
+    "group": "sports",
+    "name": "a baseball diamond",
+    "repeat": {
+      "one": "trip around the bases of",
+      "many": "trips around the bases of"
+    },
+    "metres": 109.73,
+    "sources": [
+      "https://mktg.mlbstatic.com/mlb/official-information/2026-official-baseball-rules.pdf"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        109.73
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "wembleyStadium",
+    "group": "stadiums",
+    "name": "Wembley Stadium",
+    "country": "UK",
+    "metres": 105,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Wembley_Stadium"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        105
+      ],
+      "flags": [
+        "The page gives 115 x 74 yd, which is 105 x 68 m."
+      ]
+    }
+  },
+  {
+    "id": "maracana",
+    "group": "stadiums",
+    "name": "the Maracanã",
+    "country": "Brazil",
+    "metres": 105,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Maracan%C3%A3_Stadium"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        105
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "campNou",
+    "group": "stadiums",
+    "name": "the Camp Nou",
+    "country": "Spain",
+    "metres": 105,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Camp_Nou"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        105
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "stadeDeFrance",
+    "group": "stadiums",
+    "name": "the Stade de France",
+    "country": "France",
+    "metres": 119,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Stade_de_France"
+    ],
+    "status": "draft",
+    "review": {
+      "lengthsFound": [
+        119
+      ],
+      "flags": [
+        "The page gives 119 x 75 m, more than the usual 105 m football pitch."
+      ]
+    }
+  },
+  {
+    "id": "roseBowl",
+    "group": "stadiums",
+    "name": "the Rose Bowl",
+    "country": "USA",
+    "metres": 109.75,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Rose_Bowl_(stadium)"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        109.75
+      ],
+      "flags": [
+        "American football field, end zones included."
+      ]
+    }
+  },
+  {
+    "id": "teddyStadium",
+    "group": "stadiums",
+    "name": "Teddy Stadium in Jerusalem",
+    "country": "Israel",
+    "metres": 105,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Teddy_Stadium"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        105
+      ],
+      "flags": []
+    }
+  },
+  {
+    "id": "moon",
+    "group": "space",
+    "name": "the Moon",
+    "metres": 384400000,
+    "sources": [
+      "https://science.nasa.gov/moon/facts/"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        384400000
+      ],
+      "flags": [
+        "Average distance from Earth."
+      ]
+    }
+  },
+  {
+    "id": "internationalSpaceStation",
+    "group": "space",
+    "name": "the International Space Station",
+    "metres": 402336,
+    "sources": [
+      "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-the-international-space-station-grades-5-8/"
+    ],
+    "status": "approved",
+    "review": {
+      "lengthsFound": [
+        402336
+      ],
+      "flags": [
+        "Average altitude; ESA gives a range of 370-460 km."
+      ]
+    }
+  }
+]

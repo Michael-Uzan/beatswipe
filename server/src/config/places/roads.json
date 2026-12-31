@@ -1,0 +1,448 @@
+[
+  {
+    "from": "amsterdam",
+    "to": "berlin",
+    "metres": 658221,
+    "status": "approved"
+  },
+  {
+    "from": "amsterdam",
+    "to": "luxembourg",
+    "metres": 407690,
+    "status": "approved"
+  },
+  {
+    "from": "amsterdam",
+    "to": "paris",
+    "metres": 500238,
+    "status": "approved"
+  },
+  {
+    "from": "athens",
+    "to": "sofia",
+    "metres": 790120,
+    "status": "approved"
+  },
+  {
+    "from": "belgrade",
+    "to": "bucharest",
+    "metres": 624366,
+    "status": "approved"
+  },
+  {
+    "from": "belgrade",
+    "to": "budapest",
+    "metres": 378815,
+    "status": "approved"
+  },
+  {
+    "from": "belgrade",
+    "to": "sofia",
+    "metres": 395342,
+    "status": "approved"
+  },
+  {
+    "from": "belgrade",
+    "to": "vienna",
+    "metres": 614814,
+    "status": "approved"
+  },
+  {
+    "from": "berlin",
+    "to": "copenhagen",
+    "metres": 747876,
+    "status": "draft",
+    "review": {
+      "lengthsFound": [
+        747876
+      ],
+      "flags": [
+        "Road is 2.1 times the straight line (748 km against 355 km)."
+      ]
+    }
+  },
+  {
+    "from": "berlin",
+    "to": "prague",
+    "metres": 347128,
+    "status": "approved"
+  },
+  {
+    "from": "berlin",
+    "to": "vienna",
+    "metres": 679794,
+    "status": "approved"
+  },
+  {
+    "from": "berlin",
+    "to": "warsaw",
+    "metres": 575091,
+    "status": "approved"
+  },
+  {
+    "from": "bern",
+    "to": "luxembourg",
+    "metres": 447108,
+    "status": "approved"
+  },
+  {
+    "from": "bern",
+    "to": "monaco",
+    "metres": 596933,
+    "status": "draft",
+    "review": {
+      "lengthsFound": [
+        596933
+      ],
+      "flags": [
+        "Road is 1.7 times the straight line (597 km against 358 km)."
+      ]
+    }
+  },
+  {
+    "from": "bern",
+    "to": "paris",
+    "metres": 572427,
+    "status": "approved"
+  },
+  {
+    "from": "bern",
+    "to": "sanMarino",
+    "metres": 699504,
+    "status": "approved"
+  },
+  {
+    "from": "budapest",
+    "to": "prague",
+    "metres": 528655,
+    "status": "approved"
+  },
+  {
+    "from": "budapest",
+    "to": "vienna",
+    "metres": 242792,
+    "status": "approved"
+  },
+  {
+    "from": "budapest",
+    "to": "warsaw",
+    "metres": 857696,
+    "status": "approved"
+  },
+  {
+    "from": "copenhagen",
+    "to": "stockholm",
+    "metres": 653647,
+    "status": "approved"
+  },
+  {
+    "from": "helsinki",
+    "to": "stockholm",
+    "metres": 1759495,
+    "status": "draft",
+    "review": {
+      "lengthsFound": [
+        1759495
+      ],
+      "flags": [
+        "Road is 4.4 times the straight line (1759 km against 396 km)."
+      ]
+    }
+  },
+  {
+    "from": "kyiv",
+    "to": "minsk",
+    "metres": 1018961,
+    "status": "draft",
+    "review": {
+      "lengthsFound": [
+        1018961
+      ],
+      "flags": [
+        "Road is 2.3 times the straight line (1019 km against 434 km)."
+      ]
+    }
+  },
+  {
+    "from": "lisbon",
+    "to": "madrid",
+    "metres": 630207,
+    "status": "approved"
+  },
+  {
+    "from": "luxembourg",
+    "to": "paris",
+    "metres": 357572,
+    "status": "approved"
+  },
+  {
+    "from": "luxembourg",
+    "to": "prague",
+    "metres": 736230,
+    "status": "approved"
+  },
+  {
+    "from": "minsk",
+    "to": "riga",
+    "metres": 478888,
+    "status": "approved"
+  },
+  {
+    "from": "minsk",
+    "to": "warsaw",
+    "metres": 546187,
+    "status": "approved"
+  },
+  {
+    "from": "monaco",
+    "to": "rome",
+    "metres": 684061,
+    "status": "approved"
+  },
+  {
+    "from": "monaco",
+    "to": "sanMarino",
+    "metres": 590217,
+    "status": "approved"
+  },
+  {
+    "from": "prague",
+    "to": "vienna",
+    "metres": 335427,
+    "status": "approved"
+  },
+  {
+    "from": "prague",
+    "to": "warsaw",
+    "metres": 710287,
+    "status": "approved"
+  },
+  {
+    "from": "riga",
+    "to": "stockholm",
+    "metres": 2614298,
+    "status": "draft",
+    "review": {
+      "lengthsFound": [
+        2614298
+      ],
+      "flags": [
+        "Road is 5.9 times the straight line (2614 km against 442 km)."
+      ]
+    }
+  },
+  {
+    "from": "riga",
+    "to": "warsaw",
+    "metres": 663194,
+    "status": "approved"
+  },
+  {
+    "from": "rome",
+    "to": "sanMarino",
+    "metres": 328097,
+    "status": "approved"
+  },
+  {
+    "from": "sanMarino",
+    "to": "vienna",
+    "metres": 849180,
+    "status": "approved"
+  },
+  {
+    "from": "vienna",
+    "to": "warsaw",
+    "metres": 671904,
+    "status": "approved"
+  },
+  {
+    "from": "albany",
+    "to": "boston",
+    "metres": 275148,
+    "status": "approved"
+  },
+  {
+    "from": "albany",
+    "to": "newYork",
+    "metres": 240397,
+    "status": "approved"
+  },
+  {
+    "from": "albany",
+    "to": "washington",
+    "metres": 585900,
+    "status": "approved"
+  },
+  {
+    "from": "annapolis",
+    "to": "boston",
+    "metres": 685830,
+    "status": "approved"
+  },
+  {
+    "from": "annapolis",
+    "to": "newYork",
+    "metres": 345766,
+    "status": "approved"
+  },
+  {
+    "from": "annapolis",
+    "to": "washington",
+    "metres": 52822,
+    "status": "approved"
+  },
+  {
+    "from": "boston",
+    "to": "dover",
+    "metres": 606128,
+    "status": "approved"
+  },
+  {
+    "from": "boston",
+    "to": "harrisburg",
+    "metres": 618813,
+    "status": "approved"
+  },
+  {
+    "from": "boston",
+    "to": "hartford",
+    "metres": 163637,
+    "status": "approved"
+  },
+  {
+    "from": "boston",
+    "to": "montpelier",
+    "metres": 289873,
+    "status": "approved"
+  },
+  {
+    "from": "boston",
+    "to": "newYork",
+    "metres": 345521,
+    "status": "approved"
+  },
+  {
+    "from": "charleston",
+    "to": "washington",
+    "metres": 540607,
+    "status": "approved"
+  },
+  {
+    "from": "columbus",
+    "to": "washington",
+    "metres": 666652,
+    "status": "approved"
+  },
+  {
+    "from": "dover",
+    "to": "newYork",
+    "metres": 265939,
+    "status": "approved"
+  },
+  {
+    "from": "dover",
+    "to": "washington",
+    "metres": 152318,
+    "status": "approved"
+  },
+  {
+    "from": "harrisburg",
+    "to": "newYork",
+    "metres": 274410,
+    "status": "approved"
+  },
+  {
+    "from": "harrisburg",
+    "to": "washington",
+    "metres": 188038,
+    "status": "approved"
+  },
+  {
+    "from": "hartford",
+    "to": "newYork",
+    "metres": 183968,
+    "status": "approved"
+  },
+  {
+    "from": "hartford",
+    "to": "washington",
+    "metres": 547558,
+    "status": "approved"
+  },
+  {
+    "from": "montpelier",
+    "to": "newYork",
+    "metres": 507187,
+    "status": "approved"
+  },
+  {
+    "from": "newYork",
+    "to": "richmond",
+    "metres": 537346,
+    "status": "approved"
+  },
+  {
+    "from": "newYork",
+    "to": "washington",
+    "metres": 366759,
+    "status": "approved"
+  },
+  {
+    "from": "raleigh",
+    "to": "washington",
+    "metres": 420761,
+    "status": "approved"
+  },
+  {
+    "from": "richmond",
+    "to": "washington",
+    "metres": 173097,
+    "status": "approved"
+  },
+  {
+    "from": "buenosAires",
+    "to": "montevideo",
+    "metres": 577047,
+    "status": "draft",
+    "review": {
+      "lengthsFound": [
+        577047
+      ],
+      "flags": [
+        "Road is 2.8 times the straight line (577 km against 203 km)."
+      ]
+    }
+  },
+  {
+    "from": "cusco",
+    "to": "laPaz",
+    "metres": 657369,
+    "status": "approved"
+  },
+  {
+    "from": "cusco",
+    "to": "lima",
+    "metres": 1101047,
+    "status": "draft",
+    "review": {
+      "lengthsFound": [
+        1101047
+      ],
+      "flags": [
+        "Road is 1.9 times the straight line (1101 km against 572 km)."
+      ]
+    }
+  },
+  {
+    "from": "rioDeJaneiro",
+    "to": "saoPaulo",
+    "metres": 429060,
+    "status": "approved"
+  },
+  {
+    "from": "jerusalem",
+    "to": "telAviv",
+    "metres": 65858,
+    "status": "approved"
+  }
+]

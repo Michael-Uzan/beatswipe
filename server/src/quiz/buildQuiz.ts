@@ -40,6 +40,9 @@ export function buildQuizDetailed(tracks: QuizTrack[], ctx: BuildQuizContext): D
   const arranged = arrangeQuizDetailed(arrangeItems, {
     tracks: labelled,
     anchors: ctx.anchors,
+    comparisons: ctx.comparisons,
+    playlistLengthsSec: ctx.playlistLengthsSec,
+    currentYear: ctx.currentYear,
     rng,
   });
 

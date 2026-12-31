@@ -2,6 +2,7 @@ import { ANCHOR_WORLD } from '@beatswipe/shared';
 
 import { ANCHOR_KIND } from '../../consts/anchor.consts';
 import type { Anchor } from '../../types/anchor.types';
+import { tableCell } from '../../utils/markdown.utils';
 
 const HEADER = [
   '# Anchor library — review page',
@@ -14,10 +15,6 @@ const TABLE_HEAD = [
   '| id | kind | value | card fact | did you know | sources | status |',
   '| --- | --- | --- | --- | --- | --- | --- |',
 ];
-
-function cell(text: string): string {
-  return text.replace(/\|/g, '\\|').replace(/\n/g, ' ');
-}
 
 function valueOf(anchor: Anchor): string {
   if (anchor.kind === ANCHOR_KIND.fact) {
@@ -40,7 +37,7 @@ function row(anchor: Anchor): string {
     anchor.status,
   ];
 
-  return `| ${cells.map(cell).join(' | ')} |`;
+  return `| ${cells.map(tableCell).join(' | ')} |`;
 }
 
 export function renderAnchorsReview(anchors: Anchor[]): string {

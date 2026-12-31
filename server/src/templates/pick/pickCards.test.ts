@@ -1,4 +1,5 @@
 import { CARD_FORMAT, TOPIC } from '@beatswipe/shared';
+import type { CardFormat } from '@beatswipe/shared';
 import { describe, expect, it } from 'vitest';
 
 import { FACT_KEY } from '../../consts/templates.consts';
@@ -9,6 +10,7 @@ import { pickCards } from './pickCards';
 import type { Finding, PlayHistory } from '../../types/templates.types';
 
 const SAME_SONG_CARDS = 4;
+const MIX_SEEDS = Array.from({ length: 50 }, (_, index) => `mix-${index}`);
 
 function seenIn(findings: Finding[]): PlayHistory['recent'][number] {
   const quiz = { fingerprints: findings.map(fingerprintOf), anchorIds: [] };
@@ -20,7 +22,84 @@ function checkIdsOf(findings: Finding[]): string[] {
   return findings.map((finding) => finding.checkId).sort();
 }
 
+function bulk(format: CardFormat, count: number, start: number): Finding[] {
+  return Array.from({ length: count }, (_, index) => pickFinding(start + index, { format }));
+}
+
+function multiCount(picked: Finding[]): number {
+  return formatCounts(picked).multi;
+}
+
+// Swipes and singles on their own tracks and checks, enough to fill every seat without a multi.
+function fillers(): Finding[] {
+  return [...bulk(CARD_FORMAT.swipe, 14, 0), ...bulk(CARD_FORMAT.single, 8, 14)];
+}
+
+// Three multi cards where the first shares a song fact with both others.
+function clashingMultis(): Finding[] {
+  return [[91, 92], [91], [92]].map((tracks, index) => ({
+    ...pickFinding(22 + index, { format: CARD_FORMAT.multi, tracks }),
+    usedFacts: [FACT_KEY.chorus],
+  }));
+}
+
 describe('pickCards', () => {
+  it('swipes and singles do not fill the seats before the multi cards get one', () => {
+    const pool = [
+      ...bulk(CARD_FORMAT.swipe, 40, 0),
+      ...bulk(CARD_FORMAT.single, 10, 40),
+      ...bulk(CARD_FORMAT.multi, 2, 50),
+    ];
+    const mixes = MIX_SEEDS.map((seed) =>
+      formatCounts(pickCards(pool, NO_HISTORY, createRng(seed)).picked),
+    );
+
+    expect(mixes).toEqual(MIX_SEEDS.map(() => ({ swipe: 5, single: 3, multi: 2 })));
+  });
+
+  it('a playlist with one multi card or none still gets 10 cards', () => {
+    const one = [...fillers(), ...bulk(CARD_FORMAT.multi, 1, 22)];
+    for (const seed of MIX_SEEDS) {
+      const single = pickCards(one, NO_HISTORY, createRng(seed));
+      const none = pickCards(fillers(), NO_HISTORY, createRng(seed));
+
+      expect(single.picked).toHaveLength(10);
+      expect(multiCount(single.picked)).toBe(1);
+      expect(none.picked).toHaveLength(10);
+      expect(none.partial).toBe(false);
+    }
+  });
+
+  it('one multi card that clashes with the rest does not cost the quiz its second', () => {
+    const pool = [...fillers(), ...clashingMultis()];
+    const counts = MIX_SEEDS.map((seed) =>
+      multiCount(pickCards(pool, NO_HISTORY, createRng(seed)).picked),
+    );
+
+    expect(counts).toEqual(MIX_SEEDS.map(() => 2));
+  });
+
+  it('a multi card from a recent quiz does not beat a fresh one', () => {
+    const multis = bulk(CARD_FORMAT.multi, 3, 22);
+    const seen = multis.slice(0, 1);
+    const history = { recent: [seenIn(seen)] };
+    for (const seed of MIX_SEEDS) {
+      const { picked } = pickCards([...fillers(), ...multis], history, createRng(seed));
+
+      expect(picked).not.toContain(seen[0]);
+      expect(multiCount(picked)).toBe(2);
+    }
+  });
+
+  it('a seen multi card is not paired up while two fresh ones fit together', () => {
+    const seen = pickFinding(25, { format: CARD_FORMAT.multi });
+    const history = { recent: [seenIn([seen])] };
+    const pool = [...fillers(), ...clashingMultis(), seen];
+    for (const seed of MIX_SEEDS) {
+      expect(pickCards(pool, history, createRng(seed)).picked).not.toContain(seen);
+    }
+  });
+
   it('picks 5 swipe 3 single 2 multi when available', () => {
     const { picked, partial } = pickCards(richFindings(), NO_HISTORY, createRng('mix'));
     const swipes = picked.flatMap((finding) =>

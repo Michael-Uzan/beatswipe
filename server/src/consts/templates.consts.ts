@@ -64,3 +64,6 @@ export const FACT_KEY = {
 export const SHIFT_KIND = { years: 'years', bpm: 'bpm', durationSec: 'durationSec' } as const;
 
 export const OPTION_IDS = ['a', 'b', 'c', 'd'] as const;
+
+// Correct counts a multi card picks from when it doesn't ask for every option.
+export const MULTI_PARTIAL_COUNTS = [2, 3] as const;

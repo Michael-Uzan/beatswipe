@@ -1,6 +1,30 @@
 import { TOPIC } from '@beatswipe/shared';
 import type { Topic } from '@beatswipe/shared';
 
+import { CHECK_ID } from '../../consts/templates.consts';
+import type { SourcedFact } from '../../types/arrange.types';
+import type { CheckId } from '../../types/templates.types';
+
+// A fixed fact for a check whose own reveal stays short.
+export const CHECK_DID_YOU_KNOW: Partial<Record<CheckId, SourcedFact>> = {
+  [CHECK_ID.tuningNote]: {
+    text: 'Orchestras tune to A (440 Hz) so every instrument plays in tune together.',
+    sourceUrl: 'https://en.wikipedia.org/wiki/A440_(pitch_standard)',
+  },
+};
+
+// Distance facts have one phrasing each.
+export const DISTANCE_WORDING = {
+  trip: '{trip}: {km} km at {speed} km/h. That takes almost exactly as long as {music}.',
+  sound:
+    'While {label} plays ({time}), sound travels {km} km: almost exactly {distance}. Why: {seconds} seconds × {speed} m/s.',
+  music: {
+    song: '{label}: {time}',
+    card: 'these {count} songs back to back: {time}',
+    playlist: 'the {count} songs we know in this playlist: {time}',
+  },
+} as const;
+
 // 2–4 phrasings per kind; the rng only picks among them.
 export const ARRANGE_WORDING = {
   basedOn: [
@@ -9,9 +33,8 @@ export const ARRANGE_WORDING = {
     'The roots of {label} go back to an older song, {original}.',
   ],
   sameYear: [
-    '{a} came out the same year as {b}.',
-    '{a} and {b} were released in the same year.',
-    '{b} is exactly as old as {a}.',
+    '{a} and {b} both came out in {year}.',
+    '{a} and {b} are the same age: both from {year}.',
   ],
   sameAlbum: [
     '{a} and {b} share an album, "{album}".',
@@ -19,14 +42,6 @@ export const ARRANGE_WORDING = {
   ],
   sameKey: ['{a} and {b} are in the same key.', '{a} and {b} share a key.'],
   sameArtist: ['{a} and {b} are both by {artist}.', '{artist} is behind both {a} and {b}.'],
-  walk: [
-    "Back to back, these {count} songs run {minutes} minutes. At {pace} km/h that's {pace} × {minutes} ÷ 60 ≈ {km} km of walking.",
-    "Played back to back, these {count} songs last {minutes} minutes. Walking at {pace} km/h, that's {pace} × {minutes} ÷ 60 ≈ {km} km.",
-  ],
-  sound: [
-    '{label} runs {length} ({seconds} s). Sound moves {speed} m/s, so {speed} × {seconds} ≈ {km} km.',
-    'Over the {seconds} s of {label} ({length}), sound at {speed} m/s covers {speed} × {seconds} ≈ {km} km.',
-  ],
   chorus: ['From {label}: "{lines}"', 'The chorus of {label} goes: "{lines}"'],
   clueBlankTitle: [
     "Hold on to this: that chorus of {label} keeps coming back to the song's own title.",
@@ -58,6 +73,7 @@ export const ARRANGE_WORDING = {
     "Remember: {label} isn't from {year}, whatever the title says.",
     'Hold on to this: despite the title, {label} was not released in {year}.',
   ],
+  clueRemaster: ['The version of {label} here is a {year} remaster. The song itself is older.'],
   clueSameDecade: [
     'Remember: {label} came out the same decade as {other}.',
     'Hold on to this: {label} and {other} are from the same decade.',

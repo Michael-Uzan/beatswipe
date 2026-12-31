@@ -41,6 +41,20 @@ describe('ANCHOR_CHECKS', () => {
     expect(multi.anchorId).toBe(TEST_PACE.id);
   });
 
+  it('anchor multis are not stuck at two correct', () => {
+    const counts = new Set<number>();
+    for (let seed = 0; seed < 60; seed += 1) {
+      const ctx = { ...contextWith(), rng: createRng(`many-${seed}`) };
+      for (const { answer } of ANCHOR_CHECKS.flatMap((check) => check(ctx))) {
+        if (answer.format === CARD_FORMAT.multi) {
+          counts.add(answer.correctIds.length);
+        }
+      }
+    }
+
+    expect([...counts]).toContain(3);
+  });
+
   it('a fact anchor never makes a card', () => {
     const findings = ANCHOR_CHECKS.flatMap((check) => check(contextWith([TEST_SILENCE])));
 

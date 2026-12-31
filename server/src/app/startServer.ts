@@ -13,8 +13,10 @@ import type { RunningServer, StartDeps } from '../types/server.types';
 import { createRedisStore } from '../cache/createRedisStore';
 import { CACHE } from '../config/cache.config';
 import { loadAnchors } from '../config/anchors/loadAnchors';
+import { loadPlaces } from '../config/places/loadPlaces';
 import { createQuizStore } from '../db/createQuizStore';
 import { ensureIndexes } from '../db/ensureIndexes';
+import { buildComparisons } from '../places/buildComparisons';
 import { sleep } from '../utils/async.utils';
 import { redactUrl } from '../utils/redactUrl.utils';
 import { buildEnrichDeps } from './buildEnrichDeps';
@@ -70,6 +72,7 @@ function buildServices(deps: StartDeps, mongo: MongoClient, redis: RedisClientTy
     enrich: enrichDeps,
     quizzes: createQuizStore(db),
     anchors: loadAnchors(),
+    comparisons: buildComparisons(loadPlaces()),
     newSeed: () => randomUUID(),
     currentYear: () => new Date().getFullYear(),
   };

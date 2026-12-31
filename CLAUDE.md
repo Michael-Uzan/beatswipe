@@ -23,6 +23,7 @@ server/src/
   enrich/       enrichTrack (per-source runners, Mongo as cache), quiz-track pick, wiki pick, chorus, year
   templates/    card engine, no AI: anchors/ (reviewed facts), checks/, pick/, render/, wording/, factsOf,
                 fingerprint, toQuizTrack
+  places/       distances held against real places: buildComparisons, findComparison (data in config/places/)
   quiz/         buildQuiz, arrange/ (clues, did-you-know), generateQuiz, answerCard, gradeAnswer, summarizeQuiz
   prescan/ agent/ verify/ pool/   (later phases; prescan moved to phase 5)
   cache/        redis key-value store, readThrough, key builders
@@ -32,6 +33,7 @@ server/src/
   types/        *.types.ts
   schemas/      *.schemas.ts — zod
   utils/        *.utils.ts — pure functions only
+server/scripts/ places/ (fetches the places data), review-page generators
 server/evals/   import/ + enrich/ + cards/ runners, datasets/ (recordings + labels), baselines/, results/
 docs/superpowers/  specs and plans
 ```
@@ -54,6 +56,8 @@ pnpm --filter server eval:enrich             enrichment coverage, live sources, 
 pnpm --filter server eval:record-enriched    record the enriched fixture for cards (keys + live sources)
 pnpm cards:sample                            print sample quizzes from the fixture, with explanations
 pnpm anchors:review                          regenerate docs/anchors.md from the anchor JSON
+pnpm places:review                           regenerate docs/places.md from the places JSON
+pnpm places:fetch                            refresh the places JSON from Wikidata + OSRM, live, manual
 ```
 
 ## Rules

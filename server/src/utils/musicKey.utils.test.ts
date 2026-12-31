@@ -9,6 +9,7 @@ import {
   relativeOf,
   sameKey,
   semitoneOf,
+  spelledTonic,
 } from './musicKey.utils';
 
 function minor(tonic: string): MusicalKey {
@@ -62,6 +63,12 @@ describe('musicKey utils', () => {
     expect(formatKey(major('G#'))).toBe('Ab major');
     expect(formatKey(major('F#'))).toBe('F# major');
     expect(formatKey(minor('G#'))).toBe('G# minor');
+  });
+
+  it('a tonic on its own is spelled the same way, without the mode', () => {
+    expect(spelledTonic(minor('A#'))).toBe('Bb');
+    expect(spelledTonic(major('C#'))).toBe('Db');
+    expect(spelledTonic(minor('C#'))).toBe('C#');
   });
 
   it('flat spelling leaves key maths alone', () => {

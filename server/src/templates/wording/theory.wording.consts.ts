@@ -6,6 +6,13 @@ export const THEORY_WORDING: WordingTable = {
       prompts: ['{Track} is in a {mode} key.', '{Track} is written in {mode}.'],
       explanation: '{Track} is in {A.key}.',
     },
+    multi: {
+      prompts: [
+        'Which of these are in a {mode} key? Pick all that fit.',
+        'Which songs are written in {mode}? Pick all that fit.',
+      ],
+      explanation: '{Answer}. Keys: {all.key}.',
+    },
   },
   whichKey: {
     single: {
@@ -20,6 +27,13 @@ export const THEORY_WORDING: WordingTable = {
         '{Track} is a proper running song: over {above} BPM.',
       ],
       explanation: '{Track} runs at {bpm} BPM.',
+    },
+    multi: {
+      prompts: [
+        'Which of these are fast enough to run to, over {above} BPM? Pick all that fit.',
+        'Building a running mix over {above} BPM: which songs make it? Pick all that fit.',
+      ],
+      explanation: '{Answer}. Tempos in BPM: {all.bpm}.',
     },
   },
   cprTempo: {
@@ -81,12 +95,8 @@ export const THEORY_WORDING: WordingTable = {
   },
   tuningNote: {
     swipe: {
-      prompts: [
-        '{Track} is in {note} — the note orchestras tune to ({hz} Hz).',
-        "{Track}'s home note is {note}, the {hz} Hz tuning note.",
-      ],
-      explanation:
-        '{Track} is in {A.key}. Orchestras tune to {note} ({hz} Hz) so every instrument plays in tune together.',
+      prompts: ["{Track}'s home note is {note}.", 'The home note of {track} is {note}.'],
+      explanation: 'The home note of {track} is {homeNote}{noteTail}.',
     },
   },
 };

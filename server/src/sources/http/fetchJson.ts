@@ -15,7 +15,7 @@ async function attempt(
   deps: HttpDeps,
   options: RequestOptions,
 ): Promise<JsonResponse> {
-  const signal = AbortSignal.timeout(SOURCES.timeoutMs);
+  const signal = AbortSignal.timeout(options.timeoutMs ?? SOURCES.timeoutMs);
   const init: RequestInit = options.headers ? { signal, headers: options.headers } : { signal };
   const response = await deps.fetch(url, init);
   const body = await readJson(response);

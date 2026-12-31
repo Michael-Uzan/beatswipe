@@ -1,10 +1,13 @@
 import type { WordingTable } from '../../types/templates.types';
 
+// How a length reveal names the winner: in the line already, or by song and value.
+export const TOP_SONG_WORDING = { itself: 'this one', named: '{track} at {value}' } as const;
+
 export const STATS_WORDING: WordingTable = {
   longest: {
     swipe: {
       prompts: ['{Track} is the longest song here.', 'No song here runs longer than {track}.'],
-      explanation: '{Track} runs {value}; the longest song here runs {topValue}.',
+      explanation: '{Track} runs {value}; the longest song here is {topValue}.',
     },
     single: {
       prompts: ['Which of these songs is the longest?', 'Which one runs the longest?'],
@@ -14,7 +17,7 @@ export const STATS_WORDING: WordingTable = {
   shortest: {
     swipe: {
       prompts: ['{Track} is the shortest song here.', 'No song here is over faster than {track}.'],
-      explanation: '{Track} runs {value}; the shortest song here runs {topValue}.',
+      explanation: '{Track} runs {value}; the shortest song here is {topValue}.',
     },
     single: {
       prompts: ['Which of these songs is the shortest?', 'Which one is over the fastest?'],

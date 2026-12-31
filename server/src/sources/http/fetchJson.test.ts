@@ -136,4 +136,22 @@ describe('fetchJson', () => {
       body: null,
     });
   });
+
+  it('gives up after the time limit the caller asked for, not the default one', async () => {
+    const limits: number[] = [];
+    const deps: HttpDeps = {
+      fetch: (_input, init) =>
+        new Promise((_resolve, reject) => {
+          init?.signal?.addEventListener('abort', () => {
+            limits.push(1);
+            reject(new Error('aborted'));
+          });
+        }),
+      sleep: () => Promise.resolve(),
+    };
+    const options = { timeoutMs: 1, retryDelaysMs: [] };
+
+    await expect(fetchJson('https://api.test/x', deps, 'test', options)).rejects.toThrow();
+    expect(limits).toHaveLength(1);
+  }, 1000);
 });

@@ -5,9 +5,11 @@ import type { CardFact, Finding } from '../types/templates.types';
 export function factsOf(finding: Finding): CardFact[] {
   const keys = new Set([...CHECK_FACTS[finding.checkId], ...finding.usedFacts]);
 
-  return finding.trackNumbers.flatMap((trackNumber) =>
+  const own = finding.trackNumbers.flatMap((trackNumber) =>
     [...keys].map((key): CardFact => ({ trackNumber, key })),
   );
+
+  return [...own, ...(finding.extraFacts ?? [])];
 }
 
 export function sameFact(a: CardFact, b: CardFact): boolean {

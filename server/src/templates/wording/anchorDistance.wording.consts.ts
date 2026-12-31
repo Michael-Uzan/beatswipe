@@ -29,8 +29,8 @@ export const ANCHOR_DISTANCE_WORDING: AnchorWordingTable = {
       },
       multi: {
         prompts: [
-          'Which songs last more whole minutes than {subject} has {anchorUnit}? Pick all.',
-          '{fact} Pick every song that runs more than {anchorValue} full minutes.',
+          'Which songs last more whole minutes than {subject} has {anchorUnit}? Pick all that fit.',
+          '{fact} Which songs run more than {anchorValue} full minutes? Pick all that fit.',
         ],
         explanation: '{Answer}. Whole minutes: {values}.',
       },
@@ -63,8 +63,8 @@ export const ANCHOR_DISTANCE_WORDING: AnchorWordingTable = {
       },
       multi: {
         prompts: [
-          '{fact} During which songs could sound travel farther than that? Pick all.',
-          '{fact} Pick every song long enough for sound to cover {subject}.',
+          '{fact} During which songs could sound travel farther than that? Pick all that fit.',
+          '{fact} Which songs are long enough for sound to cover {subject}? Pick all that fit.',
         ],
         explanation: '{Answer}. Sound travel per song: {values}.',
       },
@@ -97,8 +97,8 @@ export const ANCHOR_DISTANCE_WORDING: AnchorWordingTable = {
       },
       multi: {
         prompts: [
-          '{fact} During which songs could you walk farther than that? Pick all.',
-          '{fact} Pick every song long enough to walk {subject}.',
+          '{fact} During which songs could you walk farther than that? Pick all that fit.',
+          '{fact} Which songs are long enough to walk {subject}? Pick all that fit.',
         ],
         explanation: '{Answer}. Walking distance per song: {values}.',
       },

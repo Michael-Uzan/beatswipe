@@ -12,7 +12,9 @@
     "eval:enrich": "tsx --env-file-if-exists=../.env evals/enrich/runEnrichEval.ts",
     "eval:record-enriched": "tsx --env-file-if-exists=../.env evals/cards/recordEnriched.ts",
     "cards:sample": "tsx --env-file-if-exists=../.env evals/cards/sampleCards.ts",
-    "anchors:review": "tsx scripts/anchorsReview.ts"
+    "anchors:review": "tsx scripts/anchorsReview.ts",
+    "places:review": "tsx scripts/placesReview.ts",
+    "places:fetch": "tsx scripts/places/fetchPlaces.ts"
   },
   "dependencies": {
     "@beatswipe/shared": "workspace:^",

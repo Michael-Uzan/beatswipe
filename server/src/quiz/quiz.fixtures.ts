@@ -17,6 +17,11 @@ export const MULTI_AC: CardAnswer = {
   options: OPTIONS,
   correctIds: ['a', 'c'],
 };
+export const MULTI_ABCD: CardAnswer = {
+  format: CARD_FORMAT.multi,
+  options: OPTIONS,
+  correctIds: ['a', 'b', 'c', 'd'],
+};
 
 function correctAnswerOf(answer: CardAnswer): StoredCard['reveal']['correctAnswer'] {
   if (answer.format === CARD_FORMAT.swipe) {

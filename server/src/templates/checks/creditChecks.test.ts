@@ -5,6 +5,9 @@ import { CARD_FORMAT } from '@beatswipe/shared';
 import { CHECK_ID } from '../../consts/templates.consts';
 import type { Finding, QuizTrack } from '../../types/templates.types';
 import { contextOf, quizTrack } from './checks.fixtures';
+import { createRng } from '../../utils/random.utils';
+import { fitsRules, RELAX_LEVELS } from '../pick/pickRules';
+import { renderCards } from '../render/renderCard';
 import { footballTeamWriters, manyWriters, sameProducer, wroteAlone } from './creditChecks';
 import { sharedWriter } from './sharedWriterChecks';
 
@@ -16,6 +19,19 @@ function credited(
   overrides: Partial<QuizTrack> = {},
 ): QuizTrack {
   return quizTrack(number, { writers, ...overrides });
+}
+
+function explanationOf(finding: Finding | undefined, tracks: QuizTrack[]): string | undefined {
+  if (!finding) {
+    return undefined;
+  }
+  const [stored] = renderCards([{ finding, id: 'c1' }], {
+    tracks,
+    rng: createRng('writers'),
+    anchors: [],
+  });
+
+  return stored?.reveal.explanation;
 }
 
 function swipeTruths(findings: Finding[]): (boolean | null)[] {
@@ -52,6 +68,45 @@ describe('credit checks', () => {
 
     expect(manyWriters(context).map((finding) => finding.trackNumbers[0])).toEqual([2, 3]);
     expect(footballTeamWriters(context).map((finding) => finding.trackNumbers[0])).toEqual([3]);
+  });
+
+  it('the reveal names every writer it counts', () => {
+    const context = contextOf([credited(1, ['Ann', 'Bo', 'Cy', 'Dee', 'Eli'])]);
+    const [finding] = manyWriters(context);
+
+    expect(explanationOf(finding, context.tracks)).toBe(
+      'MusicBrainz lists 5 writers for "Song 1": Ann, Bo, Cy, Dee and Eli.',
+    );
+  });
+
+  it('over 6 writers, the first 6 are named and the rest counted', () => {
+    const six = ['A', 'B', 'C', 'D', 'E', 'F'];
+    const context = contextOf([credited(1, six), credited(2, [...six, 'G']), credited(3, TWELVE)]);
+    const [exact, seven] = manyWriters(context);
+    const [team] = footballTeamWriters(context);
+
+    expect(explanationOf(exact, context.tracks)).toBe(
+      'MusicBrainz lists 6 writers for "Song 1": A, B, C, D, E and F.',
+    );
+    expect(explanationOf(seven, context.tracks)).toBe(
+      'MusicBrainz lists 7 writers for "Song 2": A, B, C, D, E, F and 1 more.',
+    );
+    expect(explanationOf(team, context.tracks)).toBe(
+      'MusicBrainz lists 12 writers for "Song 3": Writer 0, Writer 1, Writer 2, Writer 3, Writer 4, Writer 5 and 6 more; a team fields 11.',
+    );
+  });
+
+  it('a card that names the writers never shares a quiz with their shared-writer card', () => {
+    const context = contextOf([credited(1, TWELVE), credited(2, ['Writer 0'])]);
+    const shared = sharedWriter(context)[0];
+    const named = [...manyWriters(context), ...footballTeamWriters(context)];
+    const loosest = RELAX_LEVELS.at(-1);
+
+    expect(named.length).toBe(2);
+    for (const finding of named) {
+      expect(shared && loosest && fitsRules([finding], shared, loosest)).toBe(false);
+      expect(shared && loosest && fitsRules([shared], finding, loosest)).toBe(false);
+    }
   });
 
   it('a band whose members wrote the song never gets wroteAlone', () => {

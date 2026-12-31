@@ -33,9 +33,19 @@ function familyOf(finding: Finding): string {
   return TEMPLATES.checkFamilies[finding.checkId] ?? finding.checkId;
 }
 
-// Never relaxed: one card per check family, at most 3 anchor cards, each anchor once.
+function givesAway(card: Finding, other: Finding): boolean {
+  const facts = factsOf(other);
+
+  return (card.extraFacts ?? []).some((extra) => facts.some((fact) => sameFact(extra, fact)));
+}
+
+// Never relaxed: one card per check family, at most 3 anchor cards, each anchor once,
+// and no reveal that names another card's answer.
 function keepsHardRules(picked: readonly Finding[], finding: Finding): boolean {
   if (picked.some((other) => familyOf(other) === familyOf(finding))) {
+    return false;
+  }
+  if (picked.some((other) => givesAway(other, finding) || givesAway(finding, other))) {
     return false;
   }
   if (finding.anchorId === null) {

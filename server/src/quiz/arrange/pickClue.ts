@@ -45,7 +45,7 @@ export function planClue(
 
   for (const payoff of order) {
     const finding = items[payoff]?.finding;
-    const clue = finding ? clueFor(finding, ctx.tracks, ctx.rng) : null;
+    const clue = finding ? clueFor(finding, ctx.tracks, ctx.rng, ctx.currentYear) : null;
     if (!clue || spoilsOthers(clue.touches, items, [payoff])) {
       continue;
     }

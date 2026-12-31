@@ -19,6 +19,8 @@ const CONTEXT: BuildQuizContext = {
   seed: 'quiz-seed',
   anchors: [],
   history: { recent: [] },
+  comparisons: [],
+  playlistLengthsSec: [],
 };
 
 describe('buildQuiz', () => {
@@ -53,7 +55,7 @@ describe('buildQuiz', () => {
     const first = buildQuiz(SPARSE, CONTEXT);
     const seen = first.cards.map((stored) => stored.fingerprint);
     const recent = [{ fingerprints: seen, anchorIds: [] }];
-    const second = buildQuiz(SPARSE, { ...CONTEXT, seed: 'next', history: { recent } });
+    const second = buildQuiz(SPARSE, { ...CONTEXT, seed: 'later', history: { recent } });
     const repeats = second.cards.filter((stored) => seen.includes(stored.fingerprint));
 
     expect(repeats).toEqual([]);
@@ -68,5 +70,15 @@ describe('buildQuiz', () => {
     const texts = cards.flatMap((stored) => stored.reveal.didYouKnow?.text ?? []);
 
     expect(new Set(texts).size).toBe(texts.length);
+  });
+});
+
+describe('buildQuiz distance facts', () => {
+  it('a quiz with no places still builds, without a distance fact', () => {
+    const { cards } = buildQuiz(SPARSE, { ...CONTEXT, playlistLengthsSec: [200, 240] });
+    const texts = cards.flatMap((stored) => stored.reveal.didYouKnow?.text ?? []);
+
+    expect(cards).toHaveLength(10);
+    expect(texts.filter((text) => / km\b/.test(text))).toEqual([]);
   });
 });

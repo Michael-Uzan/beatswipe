@@ -3,7 +3,7 @@ import { TOPIC } from '@beatswipe/shared';
 import { TEMPLATES } from '../../config/templates.config';
 import { KEY_MODE } from '../../consts/enrich.consts';
 import { CHECK_ID, FACT_KEY } from '../../consts/templates.consts';
-import type { KeyMode, MusicalKey } from '../../types/enrich.types';
+import type { MusicalKey } from '../../types/enrich.types';
 import type {
   CardAnswer,
   CheckContext,
@@ -11,9 +11,10 @@ import type {
   Finding,
   QuizTrack,
 } from '../../types/templates.types';
-import { formatKey, relativeOf, sameKey, shiftKey } from '../../utils/musicKey.utils';
+import { formatKey, relativeOf, sameKey, shiftKey, spelledTonic } from '../../utils/musicKey.utils';
 import {
   multiAnswer,
+  pickManyWhere,
   samplePairs,
   shownTracks,
   singleAnswer,
@@ -49,8 +50,19 @@ function keyFinding(
   });
 }
 
+function minorMajorMulti(keyed: KeyedTrack[], ctx: CheckContext): Finding[] {
+  return Object.values(KEY_MODE).flatMap((mode) => {
+    const answer = pickManyWhere(keyed, (track) => track.key.mode === mode, ctx.rng);
+
+    return answer
+      ? [keyFinding(CHECK_ID.minorMajor, shownTracks(keyed, answer), answer, { mode })]
+      : [];
+  });
+}
+
 export function minorMajor(ctx: CheckContext): Finding[] {
-  return keyedTracks(ctx.tracks).flatMap((track) =>
+  const keyed = keyedTracks(ctx.tracks);
+  const swipes = keyed.flatMap((track) =>
     Object.values(KEY_MODE).map((mode) =>
       keyFinding(CHECK_ID.minorMajor, [track], swipeAnswer(track.key.mode === mode), {
         track: trackLabel(track),
@@ -58,40 +70,25 @@ export function minorMajor(ctx: CheckContext): Finding[] {
       }),
     ),
   );
+
+  return [...swipes, ...minorMajorMulti(keyed, ctx)];
 }
 
-function modeOf(label: string): string {
-  return label.split(' ')[1] ?? '';
-}
-
-// Keeps both modes among the options so the mode clue can narrow without deciding.
-function mixModes(unique: string[], real: KeyMode, size: number): string[] {
-  const picked = unique.slice(0, size);
-  const rest = unique.slice(size);
-  const wantMode = (same: boolean) => (label: string) => (modeOf(label) === real) === same;
-  for (const same of [true, false]) {
-    const missing = !picked.some(wantMode(same));
-    const spare = rest.find(wantMode(same));
-    const swapAt = picked.findLastIndex(wantMode(!same));
-    if (missing && spare !== undefined && swapAt >= 0) {
-      picked[swapAt] = spare;
-    }
-  }
-
-  return picked;
-}
-
+// Other songs' real keys first, then neighbours; both modes, so neither side can run short.
 function keyDistractors(track: KeyedTrack, keyed: KeyedTrack[], ctx: CheckContext): string[] {
-  const real = formatKey(track.key);
-  const otherTracks = ctx.rng.shuffle(keyed.map((other) => formatKey(other.key)));
-  const otherMode = track.key.mode === KEY_MODE.minor ? KEY_MODE.major : KEY_MODE.minor;
-  const moved = [
-    ...NEIGHBOUR_STEPS.map((steps) => formatKey(shiftKey(track.key, steps))),
-    formatKey({ tonic: track.key.tonic, mode: otherMode }),
-  ];
-  const unique = [...new Set([...otherTracks, ...moved])].filter((label) => label !== real);
+  const otherTracks = ctx.rng.shuffle(keyed.map((other) => other.key));
+  const neighbours = Object.values(KEY_MODE).flatMap((mode) =>
+    NEIGHBOUR_STEPS.map((steps) => shiftKey({ tonic: track.key.tonic, mode }, steps)),
+  );
+  const wrong = [...otherTracks, ...neighbours].filter((key) => !sameKey(key, track.key));
+  const sameMode = wrong.filter((key) => key.mode === track.key.mode);
+  const otherMode = wrong.filter((key) => key.mode !== track.key.mode);
+  const { sameModeWrong, otherModeWrong } = TEMPLATES.whichKey;
 
-  return mixModes(unique, track.key.mode, TEMPLATES.optionsPerCard - 1);
+  return [
+    ...[...new Set(sameMode.map(formatKey))].slice(0, sameModeWrong),
+    ...[...new Set(otherMode.map(formatKey))].slice(0, otherModeWrong),
+  ];
 }
 
 export function whichKey(ctx: CheckContext): Finding[] {
@@ -155,13 +152,17 @@ export function relativeKeys(ctx: CheckContext): Finding[] {
 }
 
 export function tuningNote(ctx: CheckContext): Finding[] {
-  const { tonic, hz } = TEMPLATES.tuningNote;
+  const { tonic } = TEMPLATES.tuningNote;
 
-  return keyedTracks(ctx.tracks).map((track) =>
-    keyFinding(CHECK_ID.tuningNote, [track], swipeAnswer(track.key.tonic === tonic), {
+  return keyedTracks(ctx.tracks).map((track) => {
+    const isNote = track.key.tonic === tonic;
+    const slots = {
       track: trackLabel(track),
       note: tonic,
-      hz: String(hz),
-    }),
-  );
+      homeNote: spelledTonic(track.key),
+      noteTail: isNote ? '' : `, not ${tonic}`,
+    };
+
+    return keyFinding(CHECK_ID.tuningNote, [track], swipeAnswer(isNote), slots);
+  });
 }

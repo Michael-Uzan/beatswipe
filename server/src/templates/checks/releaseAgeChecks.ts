@@ -87,6 +87,7 @@ export function generation(ctx: CheckContext): Finding[] {
       songFinding({
         ...base,
         answer: swipeAnswer(item === own),
+        claimFrom: item.from,
         slots: {
           track: trackLabel(track),
           generation: item.name,

@@ -27,8 +27,8 @@ export const ANCHOR_SPAN_WORDING: AnchorWordingTable = {
       },
       multi: {
         prompts: [
-          '{fact} Which of these songs are more than {anchorValue} years old? Pick all.',
-          '{fact} Pick every song that has been around longer than that.',
+          '{fact} Which of these songs are more than {anchorValue} years old? Pick all that fit.',
+          '{fact} Which songs have been around longer than that? Pick all that fit.',
         ],
         explanation: '{Answer}. Ages in years: {values}.',
       },
@@ -81,8 +81,8 @@ export const ANCHOR_SPAN_WORDING: AnchorWordingTable = {
       },
       multi: {
         prompts: [
-          '{fact} Which songs keep that pace? Pick all.',
-          '{fact} Pick every song that fits that range.',
+          '{fact} Which songs keep that pace? Pick all that fit.',
+          '{fact} Which of these songs sit inside that range? Pick all that fit.',
         ],
         explanation: '{Answer}. Tempos in BPM: {values}.',
       },
@@ -110,8 +110,8 @@ export const ANCHOR_SPAN_WORDING: AnchorWordingTable = {
       },
       multi: {
         prompts: [
-          '{fact} Which songs beat faster than that? Pick all.',
-          '{fact} Pick every song that is quicker.',
+          '{fact} Which songs beat faster than that? Pick all that fit.',
+          '{fact} Which songs are quicker? Pick all that fit.',
         ],
         explanation: '{Answer}. Tempos in BPM: {values}.',
       },

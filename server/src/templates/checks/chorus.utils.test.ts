@@ -37,7 +37,6 @@ describe('chorus word helpers', () => {
     expect(candidateWords(['Baby, just hold the lantern', 'with me tonight'])).toEqual([
       'hold',
       'lantern',
-      'tonight',
     ]);
   });
 });

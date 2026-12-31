@@ -15,6 +15,8 @@
     "knip": "knip",
     "eval:free": "pnpm --filter server eval:import",
     "anchors:review": "pnpm --filter server anchors:review",
+    "places:review": "pnpm --filter server places:review",
+    "places:fetch": "pnpm --filter server places:fetch",
     "cards:sample": "pnpm --filter server cards:sample"
   },
   "packageManager": "pnpm@10.7.0",

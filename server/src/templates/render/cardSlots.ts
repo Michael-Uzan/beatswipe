@@ -4,7 +4,7 @@ import type { CardAnswer, Finding, QuizTrack } from '../../types/templates.types
 import { formatDuration } from '../../utils/duration.utils';
 import { camelotOf, formatKey } from '../../utils/musicKey.utils';
 import { formatNumber } from '../../utils/number.utils';
-import { quotedTitle, trackLabel } from '../checks/checks.utils';
+import { joinList, quotedTitle, trackLabel } from '../checks/checks.utils';
 
 const TRACK_LETTERS = ['A', 'B', 'C', 'D'] as const;
 const LIST_JOIN = ' · ';
@@ -75,7 +75,7 @@ function answerSlots(answer: CardAnswer): Record<string, string> {
     .filter((option) => correctIds.includes(option.id))
     .map((option) => option.label);
 
-  return { answer: labels.join(' and ') };
+  return { answer: joinList(labels) };
 }
 
 // "measure" → also "Measure", for slots that open a sentence.

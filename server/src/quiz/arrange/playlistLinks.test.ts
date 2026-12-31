@@ -25,6 +25,21 @@ describe('playlistLinks', () => {
     ]);
   });
 
+  it('a same-year link always says which year', () => {
+    const texts = Array.from({ length: 20 }, (_, index) =>
+      playlistLinks([PROWLER], [PROWLER, WASTED], createRng(`year-${index}`))
+        .filter((item) => item.kindKey === DYK_KIND.linkYear)
+        .map((item) => item.text),
+    ).flat();
+
+    expect(new Set(texts)).toEqual(
+      new Set([
+        `${PROWLER.label} and ${WASTED.label} both came out in 1988.`,
+        `${PROWLER.label} and ${WASTED.label} are the same age: both from 1988.`,
+      ]),
+    );
+  });
+
   it('links same artist, album and key too', () => {
     const key = { tonic: 'A', mode: 'minor' } as const;
     const first = quizTrack(1, { artist: 'Same', album: 'LP', key });

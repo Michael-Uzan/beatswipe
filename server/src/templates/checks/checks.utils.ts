@@ -2,10 +2,11 @@ import { CARD_FORMAT } from '@beatswipe/shared';
 import type { CardOption, Topic } from '@beatswipe/shared';
 
 import { TEMPLATES } from '../../config/templates.config';
-import { DIFFICULTY, OPTION_IDS } from '../../consts/templates.consts';
+import { DIFFICULTY, MULTI_PARTIAL_COUNTS, OPTION_IDS } from '../../consts/templates.consts';
 import { unquoted } from '../../utils/text.utils';
 import type {
   CardAnswer,
+  CardFact,
   CheckId,
   Difficulty,
   FactKey,
@@ -26,6 +27,8 @@ export interface SongFindingInput {
   slots: Record<string, string>;
   usedFacts: FactKey[];
   difficulty?: Difficulty;
+  extraFacts?: CardFact[];
+  claimFrom?: number;
 }
 
 export function yearsText(count: number): string {
@@ -45,11 +48,15 @@ export function trackLabel(track: QuizTrack): string {
 }
 
 // '"A", "B" and "C"'
-export function listLabels(tracks: QuizTrack[]): string {
-  const labels = tracks.map(trackLabel);
-  const last = labels.pop();
+export function joinList(items: string[]): string {
+  const head = items.slice(0, -1);
+  const last = items.at(-1) ?? '';
 
-  return labels.length > 0 ? `${labels.join(', ')} and ${last ?? ''}` : (last ?? '');
+  return head.length > 0 ? `${head.join(', ')} and ${last}` : last;
+}
+
+export function listLabels(tracks: QuizTrack[]): string {
+  return joinList(tracks.map(trackLabel));
 }
 
 export function datedTracks(tracks: QuizTrack[]): DatedTrack[] {
@@ -91,10 +98,10 @@ export function singleAnswer(correct: string, wrong: string[], rng: Rng): CardAn
   return answer;
 }
 
-// Multi cards: 2+ correct, the rest wrong, always optionsPerCard options in total.
+// Multi cards: 2 to all correct, the rest wrong, always optionsPerCard options in total.
 export function multiAnswer(correct: string[], wrong: string[], rng: Rng): CardAnswer | null {
   const wrongCount = TEMPLATES.optionsPerCard - correct.length;
-  if (correct.length < 2 || wrongCount < 1 || wrong.length < wrongCount) {
+  if (correct.length < 2 || wrongCount < 0 || wrong.length < wrongCount) {
     return null;
   }
   const labels = rng.shuffle([...correct, ...rng.shuffle(wrong).slice(0, wrongCount)]);
@@ -108,6 +115,35 @@ export function multiAnswer(correct: string[], wrong: string[], rng: Rng): CardA
   const answer: CardAnswer = { format: CARD_FORMAT.multi, options, correctIds };
 
   return answer;
+}
+
+// Picks how many options are correct, so the player can't count on a number.
+export function pickMany(correct: string[], wrong: string[], rng: Rng): CardAnswer | null {
+  const { optionsPerCard, multi } = TEMPLATES;
+  const wantsAll = rng.next() < multi.allCorrectShare;
+  const counts =
+    wantsAll && correct.length >= optionsPerCard
+      ? [optionsPerCard]
+      : MULTI_PARTIAL_COUNTS.filter(
+          (count) => correct.length >= count && wrong.length >= optionsPerCard - count,
+        );
+  if (counts.length === 0) {
+    return null;
+  }
+  const count = rng.pick(counts);
+
+  return multiAnswer(rng.shuffle(correct).slice(0, count), wrong, rng);
+}
+
+export function pickManyWhere<T extends QuizTrack>(
+  tracks: T[],
+  isCorrect: (track: T) => boolean,
+  rng: Rng,
+): CardAnswer | null {
+  const correct = tracks.filter(isCorrect).map(trackLabel);
+  const wrong = tracks.filter((track) => !isCorrect(track)).map(trackLabel);
+
+  return pickMany(correct, wrong, rng);
 }
 
 // The tracks a single/multi card actually shows as options.

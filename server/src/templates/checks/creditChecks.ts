@@ -12,7 +12,9 @@ import type {
 } from '../../types/templates.types';
 import { splitArtistCredit } from '../../utils/artist.utils';
 import { normalizeForCompare } from '../../utils/text.utils';
-import { pairsWhere, songFinding, swipeAnswer, trackLabel } from './checks.utils';
+import { fillSlots } from '../render/fillSlots';
+import { MORE_WRITERS } from '../wording/credits.wording.consts';
+import { joinList, pairsWhere, songFinding, swipeAnswer, trackLabel } from './checks.utils';
 
 // All one-way: MusicBrainz credit lists are trustworthy when present, not complete.
 export interface CreditedTrack extends QuizTrack {
@@ -35,16 +37,31 @@ export function creditFinding(
   return songFinding({ checkId, topic: TOPIC.artistsCredits, tracks, answer, slots, usedFacts });
 }
 
+// "A, B, C, D, E, F and 3 more"
+function writerNames(writers: string[]): string {
+  const named = writers.slice(0, TEMPLATES.credits.namedWriters);
+  const rest = writers.length - named.length;
+  const more = rest > 0 ? [fillSlots(MORE_WRITERS, { count: String(rest) })] : [];
+
+  return joinList([...named, ...more]);
+}
+
+// The reveal names the writers, so no other card may ask for one of them.
 function writerCountCheck(ctx: CheckContext, checkId: CheckId, atLeast: number): Finding[] {
   return credited(ctx.tracks)
     .filter((track) => track.writers.length >= atLeast)
-    .map((track) =>
-      creditFinding(checkId, [track], swipeAnswer(true), {
+    .map((track) => {
+      const slots = {
         track: trackLabel(track),
-        writers: String(track.writers.length),
+        count: String(track.writers.length),
+        names: writerNames(track.writers),
         atLeast: String(atLeast),
-      }),
-    );
+      };
+      const finding = creditFinding(checkId, [track], swipeAnswer(true), slots);
+      const extraFacts = [{ trackNumber: track.number, key: FACT_KEY.writers }];
+
+      return { ...finding, extraFacts };
+    });
 }
 
 export function manyWriters(ctx: CheckContext): Finding[] {

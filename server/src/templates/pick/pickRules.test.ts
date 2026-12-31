@@ -2,6 +2,9 @@ import { CARD_FORMAT, TOPIC } from '@beatswipe/shared';
 import { describe, expect, it } from 'vitest';
 
 import { CHECK_ID, FACT_KEY } from '../../consts/templates.consts';
+import type { Finding } from '../../types/templates.types';
+import { contextOf, quizTrack } from '../checks/checks.fixtures';
+import { longestShortest } from '../checks/statsChecks';
 import { createRng } from '../../utils/random.utils';
 import { exactQuiz, NO_HISTORY, pickFinding } from './pick.fixtures';
 import { pickCards } from './pickCards';
@@ -96,5 +99,33 @@ describe('fitsRules', () => {
 
     expect(picked).toHaveLength(1);
     expect(partial).toBe(true);
+  });
+});
+
+describe('a reveal that names another song', () => {
+  const tracks = [300, 200, 100].map((durationSec, index) => quizTrack(index + 1, { durationSec }));
+  const findings = longestShortest(contextOf(tracks));
+  const swipeOn = (checkId: string, number: number): Finding =>
+    findings.find(
+      (finding) =>
+        finding.checkId === checkId &&
+        finding.answer.format === CARD_FORMAT.swipe &&
+        finding.trackNumbers[0] === number,
+    ) as Finding;
+  // Song 1 is the longest, so "song 2 is the longest" reveals song 1's length.
+  const naming = swipeOn(CHECK_ID.longest, 2);
+  const lengthCardOn = (number: number): Finding => ({
+    ...pickFinding(0),
+    usedFacts: [FACT_KEY.length],
+    trackNumbers: [number],
+  });
+
+  it('never joins a card about that song’s length, even with every rule relaxed', () => {
+    expect(fitsRules([lengthCardOn(1)], naming, LOOSEST)).toBe(false);
+    expect(fitsRules([naming], lengthCardOn(1), LOOSEST)).toBe(false);
+  });
+
+  it('still joins a card about a different song’s length', () => {
+    expect(fitsRules([naming], lengthCardOn(3), LOOSEST)).toBe(true);
   });
 });

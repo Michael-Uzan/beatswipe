@@ -86,6 +86,22 @@ describe('wording tables', () => {
     }
   });
 
+  it('no multi prompt gives away how many are correct, except the pair questions', () => {
+    const pairOnly = ['sharedKey.multi', 'sharedWriter.multi'];
+    const multis = allEntries().filter(
+      ([key]) => key.endsWith('.multi') && !pairOnly.includes(key),
+    );
+
+    expect(multis.length).toBeGreaterThan(0);
+    for (const [key, wording] of multis) {
+      expect(new Set(wording.prompts).size, key).toBe(wording.prompts.length);
+      for (const prompt of wording.prompts) {
+        expect(prompt.endsWith('? Pick all that fit.'), `${key}: ${prompt}`).toBe(true);
+        expect(prompt, key).not.toMatch(/\b(two|three|four|both|pair)\b/i);
+      }
+    }
+  });
+
   it('no check counts chorus words', () => {
     const counted = findings.filter(
       (finding) =>

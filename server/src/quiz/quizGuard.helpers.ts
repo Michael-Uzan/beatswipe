@@ -1,10 +1,13 @@
 import { loadAnchors } from '../config/anchors/loadAnchors';
+import { loadPlaces } from '../config/places/loadPlaces';
 import { DYK_TIER } from '../consts/arrange.consts';
 import { FACT_KEY } from '../consts/templates.consts';
 import { measuresOf } from '../templates/anchors/measuresOf';
+import { buildComparisons } from '../places/buildComparisons';
 import { sameFact } from '../templates/factsOf';
 import type { Anchor } from '../types/anchor.types';
 import type { ArrangedItem } from '../types/arrange.types';
+import type { BuildQuizContext } from '../types/quiz.types';
 import type { FactKey, QuizTrack } from '../types/templates.types';
 import { buildQuizDetailed } from './buildQuiz';
 import { GUARD_TRACKS } from './guard.fixtures';
@@ -26,10 +29,23 @@ export interface Violation {
   why: string;
 }
 
-export function quizOf(seed: string): ArrangedItem[] {
-  const ctx = { currentYear: CURRENT_YEAR, seed, anchors: ANCHORS, history: { recent: [] } };
+export const COMPARISONS = buildComparisons(loadPlaces());
 
-  return buildQuizDetailed(GUARD_TRACKS, ctx).arranged;
+export function contextFor(tracks: QuizTrack[], seed: string): BuildQuizContext {
+  const playlistLengthsSec = tracks.map((track) => track.durationSec);
+
+  return {
+    currentYear: CURRENT_YEAR,
+    seed,
+    anchors: ANCHORS,
+    history: { recent: [] },
+    comparisons: COMPARISONS,
+    playlistLengthsSec,
+  };
+}
+
+export function quizOf(seed: string): ArrangedItem[] {
+  return buildQuizDetailed(GUARD_TRACKS, contextFor(GUARD_TRACKS, seed)).arranged;
 }
 
 export function sharesFact(item: ArrangedItem, other: ArrangedItem): boolean {

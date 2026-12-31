@@ -2,9 +2,22 @@ import { TOPIC } from '@beatswipe/shared';
 
 import { TEMPLATES } from '../../config/templates.config';
 import { CHECK_ID, FACT_KEY } from '../../consts/templates.consts';
-import type { CheckContext, CheckId, Finding, QuizTrack } from '../../types/templates.types';
+import type {
+  CardAnswer,
+  CheckContext,
+  CheckId,
+  Finding,
+  QuizTrack,
+} from '../../types/templates.types';
 import { camelotCompatible } from '../../utils/musicKey.utils';
-import { samplePairs, songFinding, swipeAnswer, trackLabel } from './checks.utils';
+import {
+  pickManyWhere,
+  samplePairs,
+  shownTracks,
+  songFinding,
+  swipeAnswer,
+  trackLabel,
+} from './checks.utils';
 
 interface TempoTrack extends QuizTrack {
   bpm: number;
@@ -24,14 +37,14 @@ function tempoTracks(tracks: QuizTrack[]): TempoTrack[] {
 function tempoFinding(
   checkId: CheckId,
   tracks: QuizTrack[],
-  truth: boolean,
+  answer: CardAnswer,
   slots: Record<string, string>,
 ): Finding {
   return songFinding({
     checkId,
     topic: TOPIC.musicTheory,
     tracks,
-    answer: swipeAnswer(truth),
+    answer,
     slots,
     usedFacts: [FACT_KEY.tempo],
   });
@@ -61,20 +74,31 @@ function singleTempoCheck(
     const truth = truthOf(track.bpm);
     const slots = { ...limits, track: trackLabel(track), bpm: String(track.bpm) };
 
-    return truth === null ? [] : [tempoFinding(checkId, [track], truth, slots)];
+    return truth === null ? [] : [tempoFinding(checkId, [track], swipeAnswer(truth), slots)];
   });
 }
 
-export function runTempo(ctx: CheckContext): Finding[] {
+function runTruth(bpm: number): boolean | null {
   const { runAbove } = TEMPLATES.bpm;
-  const margin = TEMPLATES.margins.runBpm;
 
-  return singleTempoCheck(
-    ctx,
-    CHECK_ID.runTempo,
-    (bpm) => (Math.abs(bpm - runAbove) <= margin ? null : bpm > runAbove),
-    { above: String(runAbove) },
-  );
+  return Math.abs(bpm - runAbove) <= TEMPLATES.margins.runBpm ? null : bpm > runAbove;
+}
+
+// Songs inside the margin are neither right nor wrong, so they are never options.
+function runTempoMulti(ctx: CheckContext, limits: Record<string, string>): Finding[] {
+  const clear = tempoTracks(ctx.tracks).filter((track) => runTruth(track.bpm) !== null);
+  const answer = pickManyWhere(clear, (track) => runTruth(track.bpm) === true, ctx.rng);
+
+  return answer
+    ? [tempoFinding(CHECK_ID.runTempo, shownTracks(clear, answer), answer, limits)]
+    : [];
+}
+
+export function runTempo(ctx: CheckContext): Finding[] {
+  const limits = { above: String(TEMPLATES.bpm.runAbove) };
+  const swipes = singleTempoCheck(ctx, CHECK_ID.runTempo, runTruth, limits);
+
+  return [...swipes, ...runTempoMulti(ctx, limits)];
 }
 
 export function cprTempo(ctx: CheckContext): Finding[] {
@@ -111,7 +135,7 @@ function pairTempoCheck(
     const truth = truthOf(a, b);
     const slots = { ...extraSlots, trackA: trackLabel(a), trackB: trackLabel(b) };
 
-    return truth === null ? [] : [tempoFinding(checkId, [a, b], truth, slots)];
+    return truth === null ? [] : [tempoFinding(checkId, [a, b], swipeAnswer(truth), slots)];
   });
 }
 
