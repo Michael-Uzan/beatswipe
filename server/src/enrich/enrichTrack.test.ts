@@ -42,6 +42,20 @@ describe('enrichTrack', () => {
     });
   });
 
+  it("a cover keeps its own year: the article is the original song's", async () => {
+    const deps = hurtSources();
+    const track = await seeded(deps);
+    const extract = 'Hurt is a song released on April 17, 1995, by Nine Inch Nails.';
+    const wikipedia = {
+      status: 'found' as const,
+      at: ENRICH_NOW,
+      data: { pageTitle: 'Hurt', url: 'https://en.wikipedia.org/wiki/Hurt', extract },
+    };
+    const { releaseYear } = await enrichTrack({ ...track, enrichment: { wikipedia } }, 1995, deps);
+
+    expect(releaseYear.year).toBe(2002);
+  });
+
   it('a second run makes no external calls', async () => {
     const deps = hurtSources();
     await enrichTrack(await seeded(deps), null, deps);

@@ -20,14 +20,21 @@ function artistNames(
   return unique(credited.flatMap((rel) => (rel.artist ? [rel.artist.name] : [])));
 }
 
+// Same ISRC = same master, so a duplicate entry dated by a compilation takes the earliest date.
+function earliestDate(refs: MbRecordingRef[]): string | null {
+  const dates = refs.flatMap((ref) => (ref.firstReleaseDate ? [ref.firstReleaseDate] : []));
+
+  return dates.sort()[0] ?? null;
+}
+
 // An ISRC can map to several recordings (edits, remasters); the closest length is the one we heard.
 export function pickRecording(refs: MbRecordingRef[], durationSec: number): MbRecordingRef | null {
   const wantedMs = durationSec * 1000;
   const gap = (ref: MbRecordingRef) =>
     ref.lengthMs === null ? Number.POSITIVE_INFINITY : Math.abs(ref.lengthMs - wantedMs);
-  const sorted = [...refs].sort((a, b) => gap(a) - gap(b));
+  const [closest] = [...refs].sort((a, b) => gap(a) - gap(b));
 
-  return sorted[0] ?? null;
+  return closest ? { ...closest, firstReleaseDate: earliestDate(refs) } : null;
 }
 
 export function toCredits(recording: MbRecording, ref: MbRecordingRef): MbData {

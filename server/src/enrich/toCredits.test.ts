@@ -69,6 +69,18 @@ describe('pickRecording', () => {
     expect(pickRecording(refs, 216)?.id).toBe('studio');
   });
 
+  // Real case: Pride and Joy has a second entry that only knows a 1992 box set.
+  it('takes the earliest date of all recordings with the isrc', () => {
+    const boxSet = { ...ref('box', 216_000), firstReleaseDate: '1992' };
+    const album = { ...ref('album', 220_000), firstReleaseDate: '1983-06-13' };
+    const undated = { ...ref('undated', 230_000), firstReleaseDate: null };
+
+    expect(pickRecording([boxSet, album, undated], 216)).toMatchObject({
+      id: 'box',
+      firstReleaseDate: '1983-06-13',
+    });
+  });
+
   it('ranks a recording without a length last', () => {
     expect(pickRecording([ref('none', null), ref('long', 400_000)], 216)?.id).toBe('long');
   });

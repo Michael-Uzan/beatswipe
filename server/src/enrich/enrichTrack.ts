@@ -73,10 +73,13 @@ export async function enrichTrack(
   const results = await Promise.all(
     sources.map(async (source) => [source, await runSource(source, track, deps, latest)] as const),
   );
+  const musicbrainz = foundData(latest.musicbrainz);
+  const article = foundData(latest.wikipedia)?.extract ?? null;
   const releaseYear = resolveReleaseYear({
-    musicbrainz: yearOf(foundData(latest.musicbrainz)?.firstReleaseDate ?? null),
+    musicbrainz: musicbrainz?.firstReleaseDate ?? null,
     deezer: yearOf(foundData(latest.deezerRelease)?.releaseDate ?? null),
     youtube: youtubeYear,
+    article: musicbrainz?.isCover ? null : article,
   });
   // A failed write only loses the cached year; it is recomputed on the next enrich.
   await deps.tracks.saveEnrichment(track.isrc, { releaseYear }).catch(() => undefined);

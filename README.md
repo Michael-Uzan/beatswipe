@@ -103,6 +103,8 @@ The first run on a fresh playlist takes about 30s. After that it's mostly cache:
 a `notFound` gets retried after 7 days, a `failed` one on the next run. MusicBrainz has been answering "server
 busy" to everyone a lot lately, so a run where it fails can take a few seconds longer. The release year comes from
 Deezer and MusicBrainz; a later year somewhere else counts as a reissue, but an earlier one makes the year untrusted.
+MusicBrainz is sometimes off (it dates "Kryptonite" by a 1997 demo), so the release date in the song's Wikipedia
+article can correct it.
 
 Full lyrics never go to Mongo. They sit in Redis for an hour, and Mongo only keeps the chorus quote. To check
 what got stored for one track:
