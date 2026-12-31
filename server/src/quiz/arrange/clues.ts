@@ -4,7 +4,8 @@ import { CHECK_ID } from '../../consts/templates.consts';
 import { blankHalfAlphabetClue } from './clue.blanks';
 import { sharedKeyClue } from './clue.keys';
 import { extremeDecadeClue, generationDecadeClue } from './clue.decades';
-import { blankLetterClue, blankTitleClue, keyClue, siblingClue, titleYearClue } from './clue.hints';
+import { blankLetterClue, blankTitleClue, keyClue, siblingClue } from './clue.hints';
+import { titleYearClue } from './clue.titleYear';
 import type { ClueInput, ClueMaker } from './clue.utils';
 import { correctLabelsOf } from './clue.utils';
 import { narrows } from './narrows';
@@ -43,8 +44,13 @@ function leaksAnswer(text: string, payoff: Finding, tracks: QuizTrack[]): boolea
 }
 
 // A true nudge toward the payoff: narrows the options, never contains or decides the answer.
-export function clueFor(payoff: Finding, tracks: QuizTrack[], rng: Rng): Clue | null {
-  const input: ClueInput = { payoff, tracks, rng };
+export function clueFor(
+  payoff: Finding,
+  tracks: QuizTrack[],
+  rng: Rng,
+  currentYear: number,
+): Clue | null {
+  const input: ClueInput = { payoff, tracks, rng, currentYear };
 
   for (const make of MAKERS[payoff.checkId] ?? []) {
     const clue = make(input);

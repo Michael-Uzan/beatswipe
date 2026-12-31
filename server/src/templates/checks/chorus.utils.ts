@@ -14,7 +14,10 @@ export function showLines(lines: string[]): string {
 // Fair blanks in first-seen order: long enough and not a filler word.
 export function candidateWords(lines: string[]): string[] {
   const words = chorusWords(lines).filter(
-    (word) => word.length >= TEMPLATES.lyrics.blankMinLetters && !STOP_WORDS.has(word),
+    (word) =>
+      word.length >= TEMPLATES.lyrics.blankMinLetters &&
+      !STOP_WORDS.has(word) &&
+      !/\p{N}/u.test(word),
   );
 
   return [...new Set(words)];

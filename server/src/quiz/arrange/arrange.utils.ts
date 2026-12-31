@@ -16,6 +16,7 @@ interface CandidateExtra {
   sourceUrl?: string | null | undefined;
   seenKey?: string;
   kindKey?: string | undefined;
+  placeIds?: string[];
 }
 
 export function makeCandidate(
@@ -24,9 +25,10 @@ export function makeCandidate(
   touches: CardFact[],
   extra: CandidateExtra = {},
 ): DykCandidate {
-  const { sourceUrl = null, seenKey = text, kindKey } = extra;
+  const { sourceUrl = null, seenKey = text, kindKey, placeIds } = extra;
+  const candidate = { text, sourceUrl, tier, touches, seenKey, kindKey };
 
-  return { text, sourceUrl, tier, touches, seenKey, kindKey };
+  return placeIds ? { ...candidate, placeIds } : candidate;
 }
 
 export function uniqueFacts(facts: CardFact[]): CardFact[] {

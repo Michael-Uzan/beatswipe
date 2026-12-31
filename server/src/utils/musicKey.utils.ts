@@ -15,11 +15,14 @@ export function sameKey(a: MusicalKey, b: MusicalKey): boolean {
 }
 
 // Display only: nothing that compares or shifts keys may use the spelled name.
-export function formatKey(key: MusicalKey): string {
+export function spelledTonic(key: MusicalKey): string {
   const spellings: Record<string, string> = KEY_SPELLING[key.mode];
-  const spelled = spellings[key.tonic] ?? key.tonic;
 
-  return `${spelled} ${key.mode}`;
+  return spellings[key.tonic] ?? key.tonic;
+}
+
+export function formatKey(key: MusicalKey): string {
+  return `${spelledTonic(key)} ${key.mode}`;
 }
 
 export function shiftKey(key: MusicalKey, semitones: number): MusicalKey {

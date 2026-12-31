@@ -2,6 +2,7 @@ import type { AnswerValue, QuizTrackListItem } from '@beatswipe/shared';
 
 import type { Anchor } from './anchor.types';
 import type { EnrichDeps } from './enrich.types';
+import type { Comparison } from './place.types';
 import type { PlayHistory, StoredCard } from './templates.types';
 
 export interface QuizAnswerEntry {
@@ -39,6 +40,8 @@ export interface BuildQuizContext {
   // Approved anchors only.
   anchors: Anchor[];
   history: PlayHistory;
+  comparisons: Comparison[];
+  playlistLengthsSec: number[];
 }
 
 export interface BuiltQuiz {
@@ -51,6 +54,8 @@ export interface QuizDeps {
   quizzes: QuizStore;
   // Approved anchors, loaded once at startup.
   anchors: Anchor[];
+  // Built once at startup from the approved places.
+  comparisons: Comparison[];
   newSeed: () => string;
   currentYear: () => number;
 }

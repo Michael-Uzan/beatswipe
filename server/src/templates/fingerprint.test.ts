@@ -18,4 +18,12 @@ describe('fingerprintOf', () => {
       fingerprintOf({ ...base, anchorId: 'stairway' }),
     );
   });
+
+  it('two missing words shared by the same songs are two cards, not one repeat', () => {
+    const base = { checkId: 'sharedBlank', trackIsrcs: ['A1', 'B2'], anchorId: null };
+
+    expect(fingerprintOf({ ...base, subject: 'lantern' })).not.toBe(
+      fingerprintOf({ ...base, subject: 'harbour' }),
+    );
+  });
 });

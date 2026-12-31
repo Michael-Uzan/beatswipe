@@ -5,7 +5,7 @@ select. Some cards come from plain templates (BPM, key, release year), the rest 
 Wikipedia, credits and lyrics in a bounded tool loop, with code checking every fact before it reaches you.
 
 **Status:** phase 4 — playable template quiz, no AI yet. Import a playlist, generate a 10-card quiz from templates
-plus [reviewed anchor facts](docs/anchors.md), answer each card (graded with an explanation), then get a summary.
+plus [reviewed anchor facts](docs/anchors.md) and [real places](docs/places.md), answer each card (graded with an explanation), then get a summary.
 
 ## Run it locally
 
@@ -150,6 +150,19 @@ curl -s localhost:4000/api/quiz/<quizId>/summary
 
 The summary lists every card with your answer and its reveal; both are `null` for cards you skipped.
 
+## Distances
+
+Some did-you-knows hold the music against a trip people really make: walk (5 km/h) or run (10 km/h) a street, park,
+bridge or some laps, or drive between two cities (100 km/h). One way or there and back (laps up to 4), and only when
+the trip and the music last the same within 3%, like "Drive from Jerusalem to Tel Aviv (Israel): 66 km at 100 km/h.
+That takes almost exactly as long as...". Others turn it around and ask how long sound takes: a song played off a
+tower or across a stadium, or on the Moon or the space station ("if space had air"). Those name a song or the playlist
+and show the sum ("Why: 828 m ÷ 343 m/s = 2.4 seconds..."). At most 2 per quiz.
+
+The places are JSON files in `server/src/config/places/`, and only rows marked `approved` reach a card.
+`pnpm places:fetch` refills them from Wikidata and OSRM (one request a second) and keeps the approval of rows that
+didn't change. The app itself never calls either.
+
 ## Where data goes
 
 | Store | What                                                                                             |
@@ -172,6 +185,8 @@ Redis down just means no cache; the import still works.
 | `pnpm eval:free`                            | import + match eval on recordings, offline                  |
 | `pnpm --filter server eval:enrich`          | enrichment coverage, live network, manual                   |
 | `pnpm anchors:review`                       | regenerates [docs/anchors.md](docs/anchors.md)              |
+| `pnpm places:review`                        | regenerates [docs/places.md](docs/places.md)                |
+| `pnpm places:fetch`                         | refreshes the places data, live network, manual             |
 | `pnpm cards:sample`                         | sample quizzes from the recorded fixture, with explanations |
 | `pnpm --filter server eval:record-enriched` | records the enriched fixture (keys + live sources)          |
 
@@ -235,6 +250,11 @@ Full design and build phases: [docs/superpowers/specs/2026-12-16-playlist-quiz-d
 ## Credits
 
 BPM and key data by [GetSongBPM](https://getsongbpm.com).
+
+City coordinates and most landmark sizes come from [Wikidata](https://www.wikidata.org) (CC0); the rest link their
+source in [docs/places.md](docs/places.md). Road lengths are © [OpenStreetMap](https://www.openstreetmap.org/copyright)
+contributors, available under the [ODbL](https://opendatacommons.org/licenses/odbl/), and were calculated with
+[OSRM](https://project-osrm.org).
 
 The enriched fixture in `server/evals/datasets/cards/` includes text excerpts from Wikipedia, licensed
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The link to each article is kept in the fixture

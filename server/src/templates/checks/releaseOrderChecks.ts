@@ -7,7 +7,9 @@ import type { DatedTrack, SongFindingInput } from './checks.utils';
 import { extremeFindings } from './extremeFindings';
 import {
   datedTracks,
+  pickManyWhere,
   samplePairs,
+  shownTracks,
   singleAnswer,
   songFinding,
   swipeAnswer,
@@ -117,16 +119,36 @@ function decadeLabel(decade: number): string {
   return shortForm ? `${decade % 100}s` : `${decade}s`;
 }
 
+function decadeOf(year: number): number {
+  return Math.floor(year / 10) * 10;
+}
+
+function decadeSongMulti(dated: DatedTrack[], ctx: CheckContext): Finding[] {
+  const decades = [...new Set(dated.map((track) => decadeOf(track.year)))];
+
+  return decades.flatMap((decade) => {
+    const answer = pickManyWhere(dated, (track) => decadeOf(track.year) === decade, ctx.rng);
+    if (!answer) {
+      return [];
+    }
+    const base = releaseFinding(CHECK_ID.decadeSong, shownTracks(dated, answer) as DatedTrack[]);
+    const slots = { decade: decadeLabel(decade) };
+
+    return [songFinding({ ...base, answer, slots })];
+  });
+}
+
 export function decadeSong(ctx: CheckContext): Finding[] {
   const nearEdge = TEMPLATES.release.decadeNearEdgeYears;
-
-  return datedTracks(ctx.tracks).flatMap((track) => {
-    const decade = Math.floor(track.year / 10) * 10;
+  const dated = datedTracks(ctx.tracks);
+  const swipes = dated.flatMap((track) => {
+    const decade = decadeOf(track.year);
     const base = releaseFinding(CHECK_ID.decadeSong, [track]);
     const claim = (claimed: number, truth: boolean, distance: number): Finding =>
       songFinding({
         ...base,
         answer: swipeAnswer(truth),
+        claimFrom: claimed,
         slots: { track: trackLabel(track), decade: decadeLabel(claimed) },
         difficulty: !truth && distance <= nearEdge ? DIFFICULTY.near : DIFFICULTY.obvious,
       });
@@ -137,4 +159,6 @@ export function decadeSong(ctx: CheckContext): Finding[] {
       claim(decade - 10, false, track.year - decade + 1),
     ];
   });
+
+  return [...swipes, ...decadeSongMulti(dated, ctx)];
 }

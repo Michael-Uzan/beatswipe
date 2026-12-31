@@ -6,7 +6,7 @@ import type { ArrangeItem } from '../../types/arrange.types';
 import { quizTrack } from '../../templates/checks/checks.fixtures';
 import { createRng } from '../../utils/random.utils';
 import { ARRANGE_WORDING } from './arrange.wording.consts';
-import { aiItemOf, fillerItem, itemOf, keyPayoffItem } from './arrange.fixtures';
+import { aiItemOf, arrangeContext, fillerItem, itemOf, keyPayoffItem } from './arrange.fixtures';
 import { arrangeQuiz } from './arrangeQuiz';
 import { findingOf, singleOf } from './clues.fixtures';
 
@@ -14,7 +14,7 @@ const MINOR = { tonic: 'A', mode: 'minor' } as const;
 const CLUE_WORDS = /^(Remember|Hold on to this)/;
 
 function arrange(items: ArrangeItem[], tracks = [quizTrack(1)], seed = 'arrange') {
-  return arrangeQuiz(items, { tracks, anchors: [], rng: createRng(seed) });
+  return arrangeQuiz(items, arrangeContext({ tracks, rng: createRng(seed) }));
 }
 
 function textsOf(items: ReturnType<typeof arrange>): (string | null)[] {

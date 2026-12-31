@@ -3,9 +3,10 @@ import { describe, expect, it } from 'vitest';
 import { CARD_FORMAT } from '@beatswipe/shared';
 
 import { KEY_MODE } from '../../consts/enrich.consts';
+import { clueFor } from '../../quiz/arrange/clues';
 import type { KeyMode } from '../../types/enrich.types';
 import type { Check, Finding, QuizTrack } from '../../types/templates.types';
-import { contextOf, quizTrack } from './checks.fixtures';
+import { contextOf, expectCorrectByData, quizTrack } from './checks.fixtures';
 import { minorMajor, relativeKeys, sharedKey, tuningNote, whichKey } from './keyChecks';
 import { cprTempo, dancefloorStops, djMix, houseTempo, runTempo } from './tempoChecks';
 
@@ -35,29 +36,36 @@ describe('key checks', () => {
     expect(labels.filter((label) => label === 'A minor')).toHaveLength(1);
   });
 
-  it('which-key options mix major and minor when the playlist has both', () => {
-    const tracks = [
-      keyed(1, 'D'),
-      keyed(2, 'G'),
-      keyed(3, 'A'),
-      keyed(4, 'F'),
-      keyed(5, 'A', KEY_MODE.minor),
-    ];
-    const singles = whichKey(contextOf(tracks));
-    const modesOf = (finding: Finding): string[] =>
-      finding.answer.format === CARD_FORMAT.single
-        ? finding.answer.options.map((option) => option.label.split(' ')[1] ?? '')
-        : [];
+  it.each([
+    ['mixed modes', [keyed(1, 'D'), keyed(2, 'G'), keyed(3, 'A#'), keyed(4, 'A#', KEY_MODE.minor)]],
+    ['only major songs', [keyed(1, 'C'), keyed(2, 'D'), keyed(3, 'E'), keyed(4, 'F')]],
+    [
+      'only minor songs',
+      [
+        keyed(1, 'A', KEY_MODE.minor),
+        keyed(2, 'B', KEY_MODE.minor),
+        keyed(3, 'C#', KEY_MODE.minor),
+      ],
+    ],
+    ['one shared key', [keyed(1, 'G'), keyed(2, 'G')]],
+  ])('the mode clue on which-key always leaves two options: %s', (_name, tracks) => {
+    for (let i = 0; i < 20; i += 1) {
+      const context = contextOf(tracks, `s${i}`);
+      const findings = whichKey(context);
 
-    expect(singles.length).toBeGreaterThan(0);
-    for (const single of singles) {
-      const modes = modesOf(single);
-      const answerId = single.answer.format === CARD_FORMAT.single ? single.answer.correctId : '';
-      const real = single.answer.format === CARD_FORMAT.single ? single.answer.options : [];
-      const realMode = real.find((option) => option.id === answerId)?.label.split(' ')[1];
+      expect(findings).toHaveLength(tracks.length);
+      for (const finding of findings) {
+        const { answer } = finding;
+        const labels =
+          answer.format === CARD_FORMAT.single ? answer.options.map((option) => option.label) : [];
 
-      expect(modes.filter((mode) => mode === realMode).length).toBeGreaterThanOrEqual(2);
-      expect(modes.filter((mode) => mode !== realMode).length).toBeGreaterThanOrEqual(1);
+        expect(new Set(labels).size).toBe(4);
+        expect(labels.filter((label) => label.endsWith(' major'))).toHaveLength(2);
+        expect(labels.filter((label) => label.endsWith(' minor'))).toHaveLength(2);
+        expect(clueFor(finding, tracks, context.rng, context.currentYear)?.rulesOut).toHaveLength(
+          2,
+        );
+      }
     }
   });
 
@@ -76,6 +84,32 @@ describe('key checks', () => {
 
     expect(truthOf(claim(KEY_MODE.minor))).toBe(true);
     expect(truthOf(claim(KEY_MODE.major))).toBe(false);
+  });
+
+  it('minor or major multi marks exactly the songs in the asked mode', () => {
+    const tracks = [
+      keyed(1, 'C'),
+      keyed(2, 'D', KEY_MODE.minor),
+      keyed(3, 'E'),
+      keyed(4, 'F', KEY_MODE.minor),
+      keyed(5, 'G'),
+      keyed(6, 'A', KEY_MODE.minor),
+    ];
+    const seen = new Set<string>();
+    for (let seed = 0; seed < 30; seed += 1) {
+      const multis = minorMajor(contextOf(tracks, `m${seed}`)).filter(
+        (finding) => finding.answer.format === CARD_FORMAT.multi,
+      );
+
+      expect(new Set(multis.map((finding) => finding.slots.mode)).size).toBe(multis.length);
+      for (const finding of multis) {
+        const mode = finding.slots.mode ?? '';
+        seen.add(mode);
+        expectCorrectByData(finding, tracks, (track) => track.key?.mode === mode);
+      }
+    }
+
+    expect([...seen].sort()).toEqual([KEY_MODE.major, KEY_MODE.minor].sort());
   });
 
   it('relatives are true for A minor and C major and false for a non-relative mixed pair', () => {

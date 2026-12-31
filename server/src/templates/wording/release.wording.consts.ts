@@ -52,6 +52,13 @@ export const RELEASE_WORDING: WordingTable = {
       prompts: ['{Track} is a {decade} song.', '{Track} came out in the {decade}.'],
       explanation: '{Track} came out in {A.year}.',
     },
+    multi: {
+      prompts: [
+        'Which of these came out in the {decade}? Pick all that fit.',
+        'Which are {decade} songs? Pick all that fit.',
+      ],
+      explanation: '{Answer}. Years: {all.year}.',
+    },
   },
   ageAnchorLegal: {
     swipe: {
@@ -68,7 +75,7 @@ export const RELEASE_WORDING: WordingTable = {
         "Say a parent is at least {parentGap} years older than their child. Is {trackA} old enough to be {trackB}'s parent?",
         '{TrackA} is at least {parentGap} years older than {trackB}, old enough to be its mom or dad.',
       ],
-      explanation: '{TrackA} is from {A.year}, {trackB} from {B.year}.',
+      explanation: '{TrackA} is from {A.year}, {trackB} from {B.year}: {gap} years apart.',
     },
   },
   siblings: {

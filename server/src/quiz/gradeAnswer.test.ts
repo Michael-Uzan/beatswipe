@@ -2,7 +2,7 @@ import { API_ERROR_CODE } from '@beatswipe/shared';
 import { describe, expect, it } from 'vitest';
 
 import { gradeAnswer } from './gradeAnswer';
-import { MULTI_AC, SINGLE_B, storedCard, SWIPE_TRUE } from './quiz.fixtures';
+import { MULTI_ABCD, MULTI_AC, SINGLE_B, storedCard, SWIPE_TRUE } from './quiz.fixtures';
 
 describe('gradeAnswer', () => {
   it('a swipe is correct when it matches the truth', () => {
@@ -26,6 +26,13 @@ describe('gradeAnswer', () => {
     expect(gradeAnswer(card, ['a']).correct).toBe(false);
     expect(gradeAnswer(card, ['a', 'c', 'd']).correct).toBe(false);
     expect(gradeAnswer(card, []).correct).toBe(false);
+  });
+
+  it('a multi with all 4 correct wants all 4, in any order', () => {
+    const card = storedCard('c1', MULTI_ABCD);
+
+    expect(gradeAnswer(card, ['a', 'b', 'c']).correct).toBe(false);
+    expect(gradeAnswer(card, ['d', 'b', 'a', 'c']).correct).toBe(true);
   });
 
   it('a boolean answer to a multi card is a wrong answer type', () => {

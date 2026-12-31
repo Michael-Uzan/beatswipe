@@ -7,7 +7,7 @@ export const CREDITS_WORDING: WordingTable = {
         'It took {atLeast} or more writers to make {track}.',
         '{Track} has at least {atLeast} credited writers.',
       ],
-      explanation: 'MusicBrainz lists {writers} writers for {track}.',
+      explanation: 'MusicBrainz lists {count} writers for {track}: {names}.',
     },
   },
   footballTeamWriters: {
@@ -16,7 +16,8 @@ export const CREDITS_WORDING: WordingTable = {
         '{Track} had more writers than a football team has players ({players}).',
         "You could field a full football team from {track}'s writers, with subs to spare.",
       ],
-      explanation: 'MusicBrainz lists {writers} writers for {track}; a team fields {players}.',
+      explanation:
+        'MusicBrainz lists {count} writers for {track}: {names}; a team fields {players}.',
     },
   },
   wroteAlone: {
@@ -48,6 +49,9 @@ export const CREDITS_WORDING: WordingTable = {
     },
   },
 };
+
+// Stands for the names past the ones listed.
+export const MORE_WRITERS = '{count} more';
 
 export const SHARED_WRITER_LINE = {
   singerAlone: '{singer} wrote both.',

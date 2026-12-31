@@ -1,5 +1,7 @@
 import type { Topic } from '@beatswipe/shared';
 
+import { PLACES } from '../../config/places.config';
+import { DISTANCE_KIND } from '../../consts/arrange.consts';
 import type { ArrangeItem, DykCandidate } from '../../types/arrange.types';
 import type { DidYouKnow, Rng } from '../../types/templates.types';
 import { spoilsOthers } from './spoilers';
@@ -14,16 +16,28 @@ function topicOf(item: ArrangeItem): Topic | null {
 interface Shown {
   facts: Set<string>;
   kinds: Set<string>;
+  places: Set<string>;
+  distances: number;
+}
+
+function isDistance({ kindKey }: DykCandidate): boolean {
+  return Object.values<string>(DISTANCE_KIND).includes(kindKey ?? '');
 }
 
 function isShown(option: DykCandidate, shown: Shown): boolean {
   const kindUsed = option.kindKey !== undefined && shown.kinds.has(option.kindKey);
 
-  return kindUsed || shown.facts.has(option.seenKey);
+  const placeUsed = (option.placeIds ?? []).some((id) => shown.places.has(id));
+
+  const full = isDistance(option) && shown.distances >= PLACES.maxDistanceFacts;
+
+  return full || kindUsed || placeUsed || shown.facts.has(option.seenKey);
 }
 
 function markShown(option: DykCandidate, shown: Shown): void {
   shown.facts.add(option.seenKey);
+  option.placeIds?.forEach((id) => shown.places.add(id));
+  shown.distances += isDistance(option) ? 1 : 0;
   if (option.kindKey !== undefined) {
     shown.kinds.add(option.kindKey);
   }
@@ -70,7 +84,7 @@ export function assignSlots(
   planted: { index: number; clue: DykCandidate } | null,
   rng: Rng,
 ): Slot[] {
-  const shown: Shown = { facts: new Set(), kinds: new Set() };
+  const shown: Shown = { facts: new Set(), kinds: new Set(), places: new Set(), distances: 0 };
   if (planted) {
     markShown(planted.clue, shown);
   }

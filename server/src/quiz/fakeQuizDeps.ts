@@ -15,6 +15,7 @@ export function fakeQuizDeps(overrides: Partial<FakeQuizDeps> = {}): FakeQuizDep
     enrich: fakeEnrichDeps(),
     quizzes: new FakeQuizStore(),
     anchors: [],
+    comparisons: [],
     newSeed: () => {
       seeds += 1;
 

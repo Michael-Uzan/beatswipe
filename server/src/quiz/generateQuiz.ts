@@ -52,6 +52,17 @@ async function quizTracksOf(enriched: EnrichPlaylistResponse, deps: QuizDeps) {
   return tracks;
 }
 
+// Every matched song of the playlist, each once, for the whole-playlist fact.
+async function playlistLengthsOf(playlistId: string, deps: QuizDeps): Promise<number[]> {
+  const playlist = await deps.enrich.playlists.findById(playlistId);
+  const isrcs = (playlist?.videos ?? []).flatMap(({ match }) =>
+    match.status === MATCH_STATUS.matched && match.track ? [match.track.isrc] : [],
+  );
+  const records = await deps.enrich.tracks.findMany([...new Set(isrcs)]);
+
+  return records.map((record) => record.durationSec);
+}
+
 export async function generateQuiz(
   playlistId: string,
   deps: QuizDeps,
@@ -63,11 +74,14 @@ export async function generateQuiz(
   const tracks = await quizTracksOf(enriched, deps);
   const seed = deps.newSeed();
   const history = await deps.quizzes.recentHistory(playlistId, TEMPLATES.recentQuizzesToSkip);
+  const playlistLengthsSec = await playlistLengthsOf(playlistId, deps);
   const built = buildQuiz(tracks, {
     currentYear: deps.currentYear(),
     seed,
     anchors: deps.anchors,
     history,
+    comparisons: deps.comparisons,
+    playlistLengthsSec,
   });
   const trackList = enriched.tracks.map(({ trackNumber, artist, title }) => ({
     trackNumber,

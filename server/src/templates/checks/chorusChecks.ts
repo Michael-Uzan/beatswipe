@@ -8,9 +8,11 @@ import type {
   CheckId,
   Finding,
   QuizTrack,
+  Rng,
 } from '../../types/templates.types';
 import { blankLines, candidateWords, chorusWords, showLines } from './chorus.utils';
 import { shownTracks, singleAnswer, songFinding, swipeAnswer, trackLabel } from './checks.utils';
+import { isSameWord, wrongWords } from './wrongWords.utils';
 
 export interface ChorusTrack extends QuizTrack {
   chorus: string[];
@@ -66,51 +68,75 @@ export function whichChorus(ctx: CheckContext): Finding[] {
 }
 
 // Wrong words come from other choruses and never appear anywhere in the shown lines.
-function distractorWords(shown: ChorusTrack[], choral: ChorusTrack[], answer: string): string[] {
+function blankAnswer(
+  word: string,
+  shown: ChorusTrack[],
+  choral: ChorusTrack[],
+  rng: Rng,
+): CardAnswer | null {
   const shownWords = new Set(shown.flatMap((track) => chorusWords(track.chorus)));
   const pool = choral
     .filter((track) => !shown.includes(track))
     .flatMap((track) => candidateWords(track.chorus));
+  const unseen = [...new Set(pool)].filter((other) => !shownWords.has(other));
 
-  return [...new Set(pool)].filter((word) => word !== answer && !shownWords.has(word));
+  return singleAnswer(word, wrongWords(word, unseen, rng), rng);
+}
+
+function titleGivesAway(track: ChorusTrack, word: string): boolean {
+  return chorusWords([track.title, track.label]).some((other) => isSameWord(other, word));
 }
 
 export function fillBlank(ctx: CheckContext): Finding[] {
   const choral = chorusTracks(ctx.tracks);
 
   return choral.flatMap((track) => {
-    const candidates = candidateWords(track.chorus);
+    const candidates = candidateWords(track.chorus).filter((word) => !titleGivesAway(track, word));
     if (candidates.length === 0) {
       return [];
     }
     const word = ctx.rng.pick(candidates);
-    const answer = singleAnswer(word, distractorWords([track], choral, word), ctx.rng);
+    const answer = blankAnswer(word, [track], choral, ctx.rng);
     const slots = { track: trackLabel(track), blanked: blankLines(track.chorus, word) };
 
     return answer ? [lyricFinding(CHECK_ID.fillBlank, [track], answer, slots)] : [];
   });
 }
 
-export function sharedBlank(ctx: CheckContext): Finding[] {
-  const choral = chorusTracks(ctx.tracks);
+// Words that 2+ choruses share, each with the songs whose title doesn't give the word away.
+function sharedWords(choral: ChorusTrack[]): [string, ChorusTrack[]][] {
   const byWord = new Map<string, ChorusTrack[]>();
   for (const track of choral) {
     for (const word of candidateWords(track.chorus)) {
-      byWord.set(word, [...(byWord.get(word) ?? []), track]);
+      if (!titleGivesAway(track, word)) {
+        byWord.set(word, [...(byWord.get(word) ?? []), track]);
+      }
     }
   }
-  const shared = [...byWord.entries()].filter(([, tracks]) => tracks.length >= 2);
+
+  return [...byWord.entries()].filter(([, tracks]) => tracks.length >= 2);
+}
+
+export function sharedBlank(ctx: CheckContext): Finding[] {
+  const choral = chorusTracks(ctx.tracks);
 
   return ctx.rng
-    .shuffle(shared)
+    .shuffle(sharedWords(choral))
     .slice(0, TEMPLATES.maxPairsPerCheck)
     .flatMap(([word, tracks]) => {
-      const shown = tracks.slice(0, TEMPLATES.lyrics.sharedBlankMaxChoruses);
-      const answer = singleAnswer(word, distractorWords(shown, choral, word), ctx.rng);
+      const shown = ctx.rng
+        .shuffle(tracks)
+        .slice(0, TEMPLATES.lyrics.sharedBlankMaxChoruses)
+        .sort((first, second) => first.number - second.number);
+      const answer = blankAnswer(word, shown, choral, ctx.rng);
+      if (!answer) {
+        return [];
+      }
       const choruses = shown
         .map((track) => `${trackLabel(track)}: "${blankLines(track.chorus, word)}"`)
         .join('\n');
+      const finding = lyricFinding(CHECK_ID.sharedBlank, shown, answer, { choruses });
 
-      return answer ? [lyricFinding(CHECK_ID.sharedBlank, shown, answer, { choruses })] : [];
+      return [{ ...finding, subject: word }];
     });
 }

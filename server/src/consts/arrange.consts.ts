@@ -16,16 +16,27 @@ export const DYK_KIND = {
   linkAlbum: 'link:album',
   linkKey: 'link:key',
   linkArtist: 'link:artist',
-  mathsSound: 'maths:sound',
-  mathsWalk: 'maths:walk',
+} as const;
+
+// A quiz shows one of each, and only PLACES.maxDistanceFacts of them together.
+export const DISTANCE_KIND = {
+  cardTrip: 'distance:cardTrip',
+  playlistTrip: 'distance:playlistTrip',
+  cardSound: 'distance:cardSound',
+  tower: 'distance:tower',
+  stadium: 'distance:stadium',
+  space: 'distance:space',
 } as const;
 
 export const ARRANGE_MATHS = {
   secondsPerMinute: 60,
-  secondsPerHour: 3600,
+  secondsPerDay: 86_400,
   metresPerKm: 1000,
   minTracks: 2,
   decimals: 1,
+  wholeBeatsFrom: 2,
+  // Distances from here up show no decimal.
+  wholeKmFrom: 10,
 } as const;
 
 export const CHORUS_JOINER = ' / ';
@@ -38,6 +49,13 @@ export const LABEL_TITLE = /^"(.*?)"/;
 
 // A year shown in a title: 1988, 2005 or the short '88 form.
 export const TITLE_YEAR = /\b(?:19|20)\d{2}\b|'\d{2}\b/g;
+
+export const REMASTER_TITLE = /remaster/i;
+
+// Splits a title into parts: each bracketed group and each " - " segment.
+export const TITLE_PART_BREAK = /[()[\]]|\s[-–—]\s/;
+
+export const DOUBLE_QUOTES = /["“”]/g;
 
 export const CLUE_YEARS = {
   decade: 10,

@@ -1,0 +1,1055 @@
+[
+  {
+    "id": "amsterdam",
+    "name": "Amsterdam",
+    "country": "Netherlands",
+    "region": "europe",
+    "famous": true,
+    "lat": 52.3667,
+    "lon": 4.8833,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q727"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "athens",
+    "name": "Athens",
+    "country": "Greece",
+    "region": "europe",
+    "famous": false,
+    "lat": 37.9842,
+    "lon": 23.7281,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1524"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "belgrade",
+    "name": "Belgrade",
+    "country": "Serbia",
+    "region": "europe",
+    "famous": false,
+    "lat": 44.8178,
+    "lon": 20.4569,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q3711"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "berlin",
+    "name": "Berlin",
+    "country": "Germany",
+    "region": "europe",
+    "famous": true,
+    "lat": 52.5167,
+    "lon": 13.3833,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q64"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "bern",
+    "name": "Bern",
+    "country": "Switzerland",
+    "region": "europe",
+    "famous": false,
+    "lat": 46.948,
+    "lon": 7.4474,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q70"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "bucharest",
+    "name": "Bucharest",
+    "country": "Romania",
+    "region": "europe",
+    "famous": false,
+    "lat": 44.4134,
+    "lon": 26.0978,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q19660"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "budapest",
+    "name": "Budapest",
+    "country": "Hungary",
+    "region": "europe",
+    "famous": false,
+    "lat": 47.4983,
+    "lon": 19.0408,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1781"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "copenhagen",
+    "name": "Copenhagen",
+    "country": "Denmark",
+    "region": "europe",
+    "famous": false,
+    "lat": 55.6761,
+    "lon": 12.5689,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1748"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "dublin",
+    "name": "Dublin",
+    "country": "Ireland",
+    "region": "europe",
+    "famous": false,
+    "lat": 53.3497,
+    "lon": -6.2603,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1761"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "helsinki",
+    "name": "Helsinki",
+    "country": "Finland",
+    "region": "europe",
+    "famous": false,
+    "lat": 60.1708,
+    "lon": 24.9375,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1757"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "kyiv",
+    "name": "Kyiv",
+    "country": "Ukraine",
+    "region": "europe",
+    "famous": false,
+    "lat": 50.45,
+    "lon": 30.5236,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1899"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "lisbon",
+    "name": "Lisbon",
+    "country": "Portugal",
+    "region": "europe",
+    "famous": false,
+    "lat": 38.708,
+    "lon": -9.139,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q597"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "london",
+    "name": "London",
+    "country": "UK",
+    "region": "europe",
+    "famous": true,
+    "lat": 51.5072,
+    "lon": -0.1275,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q84"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "luxembourg",
+    "name": "Luxembourg",
+    "country": "Luxembourg",
+    "region": "europe",
+    "famous": false,
+    "lat": 49.6114,
+    "lon": 6.13,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1842"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "madrid",
+    "name": "Madrid",
+    "country": "Spain",
+    "region": "europe",
+    "famous": true,
+    "lat": 40.4169,
+    "lon": -3.7033,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q2807"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "minsk",
+    "name": "Minsk",
+    "country": "Belarus",
+    "region": "europe",
+    "famous": false,
+    "lat": 53.9022,
+    "lon": 27.5618,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q2280"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "monaco",
+    "name": "Monaco",
+    "country": "Monaco",
+    "region": "europe",
+    "famous": false,
+    "lat": 43.7311,
+    "lon": 7.42,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q235"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "moscow",
+    "name": "Moscow",
+    "country": "Russia",
+    "region": "europe",
+    "famous": false,
+    "lat": 55.7506,
+    "lon": 37.6175,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q649"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "nicosia",
+    "name": "Nicosia",
+    "country": "Cyprus",
+    "region": "europe",
+    "famous": false,
+    "lat": 35.1725,
+    "lon": 33.365,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q3856"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "paris",
+    "name": "Paris",
+    "country": "France",
+    "region": "europe",
+    "famous": true,
+    "lat": 48.8567,
+    "lon": 2.3522,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q90"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "prague",
+    "name": "Prague",
+    "country": "Czech Republic",
+    "region": "europe",
+    "famous": false,
+    "lat": 50.0875,
+    "lon": 14.4214,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1085"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "riga",
+    "name": "Riga",
+    "country": "Latvia",
+    "region": "europe",
+    "famous": false,
+    "lat": 56.9475,
+    "lon": 24.1069,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1773"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "rome",
+    "name": "Rome",
+    "country": "Italy",
+    "region": "europe",
+    "famous": true,
+    "lat": 41.8931,
+    "lon": 12.4828,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q220"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "sanMarino",
+    "name": "San Marino",
+    "country": "San Marino",
+    "region": "europe",
+    "famous": false,
+    "lat": 43.932,
+    "lon": 12.4484,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1848"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "sofia",
+    "name": "Sofia",
+    "country": "Bulgaria",
+    "region": "europe",
+    "famous": false,
+    "lat": 42.6979,
+    "lon": 23.3217,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q472"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "stockholm",
+    "name": "Stockholm",
+    "country": "Sweden",
+    "region": "europe",
+    "famous": false,
+    "lat": 59.3294,
+    "lon": 18.0686,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1754"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "vienna",
+    "name": "Vienna",
+    "country": "Austria",
+    "region": "europe",
+    "famous": false,
+    "lat": 48.2083,
+    "lon": 16.3725,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1741"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "warsaw",
+    "name": "Warsaw",
+    "country": "Poland",
+    "region": "europe",
+    "famous": false,
+    "lat": 52.23,
+    "lon": 21.0111,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q270"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "albany",
+    "name": "Albany",
+    "country": "USA",
+    "region": "usa",
+    "famous": false,
+    "lat": 42.65,
+    "lon": -73.7667,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q24861"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "annapolis",
+    "name": "Annapolis",
+    "country": "USA",
+    "region": "usa",
+    "famous": false,
+    "lat": 38.9786,
+    "lon": -76.4919,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q28271"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "atlanta",
+    "name": "Atlanta",
+    "country": "USA",
+    "region": "usa",
+    "famous": false,
+    "lat": 33.7544,
+    "lon": -84.3897,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q23556"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "austin",
+    "name": "Austin",
+    "country": "USA",
+    "region": "usa",
+    "famous": false,
+    "lat": 30.3,
+    "lon": -97.7333,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q16559"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "boston",
+    "name": "Boston",
+    "country": "USA",
+    "region": "usa",
+    "famous": true,
+    "lat": 42.3603,
+    "lon": -71.0578,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q100"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "charleston",
+    "name": "Charleston",
+    "country": "USA",
+    "region": "usa",
+    "famous": false,
+    "lat": 38.3472,
+    "lon": -81.6333,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q44564"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "columbia",
+    "name": "Columbia",
+    "country": "USA",
+    "region": "usa",
+    "famous": false,
+    "lat": 34.0006,
+    "lon": -81.0442,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q38453"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "columbus",
+    "name": "Columbus",
+    "country": "USA",
+    "region": "usa",
+    "famous": false,
+    "lat": 39.9622,
+    "lon": -83.0006,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q16567"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "denver",
+    "name": "Denver",
+    "country": "USA",
+    "region": "usa",
+    "famous": false,
+    "lat": 39.7392,
+    "lon": -104.9847,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q16554"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "dover",
+    "name": "Dover",
+    "country": "USA",
+    "region": "usa",
+    "famous": false,
+    "lat": 39.1617,
+    "lon": -75.5257,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q33518"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "frankfort",
+    "name": "Frankfort",
+    "country": "USA",
+    "region": "usa",
+    "famous": false,
+    "lat": 38.197,
+    "lon": -84.863,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q28603"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "harrisburg",
+    "name": "Harrisburg",
+    "country": "USA",
+    "region": "usa",
+    "famous": false,
+    "lat": 40.2646,
+    "lon": -76.8834,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q25280"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "hartford",
+    "name": "Hartford",
+    "country": "USA",
+    "region": "usa",
+    "famous": false,
+    "lat": 41.7633,
+    "lon": -72.685,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q33486"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "helena",
+    "name": "Helena",
+    "country": "USA",
+    "region": "usa",
+    "famous": false,
+    "lat": 46.5928,
+    "lon": -112.035,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q38733"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "honolulu",
+    "name": "Honolulu",
+    "country": "USA",
+    "region": "usa",
+    "famous": false,
+    "lat": 21.3047,
+    "lon": -157.8572,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q18094"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "indianapolis",
+    "name": "Indianapolis",
+    "country": "USA",
+    "region": "usa",
+    "famous": false,
+    "lat": 39.7686,
+    "lon": -86.1581,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q6346"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "jackson",
+    "name": "Jackson",
+    "country": "USA",
+    "region": "usa",
+    "famous": false,
+    "lat": 32.2989,
+    "lon": -90.1847,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q28198"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "jeffersonCity",
+    "name": "Jefferson City",
+    "country": "USA",
+    "region": "usa",
+    "famous": false,
+    "lat": 38.5767,
+    "lon": -92.1736,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q28180"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "juneau",
+    "name": "Juneau",
+    "country": "USA",
+    "region": "usa",
+    "famous": false,
+    "lat": 58.3019,
+    "lon": -134.4197,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q29445"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "lansing",
+    "name": "Lansing",
+    "country": "USA",
+    "region": "usa",
+    "famous": false,
+    "lat": 42.7335,
+    "lon": -84.5467,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q28237"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "lincoln",
+    "name": "Lincoln",
+    "country": "USA",
+    "region": "usa",
+    "famous": false,
+    "lat": 40.8092,
+    "lon": -96.6781,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q28260"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "littleRock",
+    "name": "Little Rock",
+    "country": "USA",
+    "region": "usa",
+    "famous": false,
+    "lat": 34.7444,
+    "lon": -92.2881,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q33405"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "madison",
+    "name": "Madison",
+    "country": "USA",
+    "region": "usa",
+    "famous": false,
+    "lat": 43.0747,
+    "lon": -89.3842,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q43788"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "montgomery",
+    "name": "Montgomery",
+    "country": "USA",
+    "region": "usa",
+    "famous": false,
+    "lat": 32.3675,
+    "lon": -86.3,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q29364"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "montpelier",
+    "name": "Montpelier",
+    "country": "USA",
+    "region": "usa",
+    "famous": false,
+    "lat": 44.2659,
+    "lon": -72.5717,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q26426"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "nashville",
+    "name": "Nashville",
+    "country": "USA",
+    "region": "usa",
+    "famous": false,
+    "lat": 36.1622,
+    "lon": -86.7744,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q23197"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "newYork",
+    "name": "New York",
+    "country": "USA",
+    "region": "usa",
+    "famous": true,
+    "lat": 40.7128,
+    "lon": -74.0061,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q60"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "oklahomaCity",
+    "name": "Oklahoma City",
+    "country": "USA",
+    "region": "usa",
+    "famous": false,
+    "lat": 35.4822,
+    "lon": -97.5353,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q34863"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "olympia",
+    "name": "Olympia",
+    "country": "USA",
+    "region": "usa",
+    "famous": false,
+    "lat": 47.0425,
+    "lon": -122.8931,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q42735"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "phoenix",
+    "name": "Phoenix",
+    "country": "USA",
+    "region": "usa",
+    "famous": false,
+    "lat": 33.4483,
+    "lon": -112.0739,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q16556"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "raleigh",
+    "name": "Raleigh",
+    "country": "USA",
+    "region": "usa",
+    "famous": false,
+    "lat": 35.78,
+    "lon": -78.64,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q41087"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "richmond",
+    "name": "Richmond",
+    "country": "USA",
+    "region": "usa",
+    "famous": false,
+    "lat": 37.5408,
+    "lon": -77.4367,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q43421"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "sacramento",
+    "name": "Sacramento",
+    "country": "USA",
+    "region": "usa",
+    "famous": false,
+    "lat": 38.5811,
+    "lon": -121.4939,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q18013"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "saintPaul",
+    "name": "Saint Paul",
+    "country": "USA",
+    "region": "usa",
+    "famous": false,
+    "lat": 44.9442,
+    "lon": -93.0936,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q28848"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "salem",
+    "name": "Salem",
+    "country": "USA",
+    "region": "usa",
+    "famous": false,
+    "lat": 44.94,
+    "lon": -123.0389,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q43919"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "springfield",
+    "name": "Springfield",
+    "country": "USA",
+    "region": "usa",
+    "famous": false,
+    "lat": 39.7975,
+    "lon": -89.645,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q28515"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "washington",
+    "name": "Washington",
+    "country": "USA",
+    "region": "usa",
+    "famous": true,
+    "lat": 38.895,
+    "lon": -77.0367,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q61"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "brasilia",
+    "name": "Brasília",
+    "country": "Brazil",
+    "region": "southAmerica",
+    "famous": false,
+    "lat": -15.7939,
+    "lon": -47.8828,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q2844"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "buenosAires",
+    "name": "Buenos Aires",
+    "country": "Argentina",
+    "region": "southAmerica",
+    "famous": true,
+    "lat": -34.5997,
+    "lon": -58.3819,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1486"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "cusco",
+    "name": "Cusco",
+    "country": "Peru",
+    "region": "southAmerica",
+    "famous": false,
+    "lat": -13.5169,
+    "lon": -71.9786,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q5582862"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "georgetown",
+    "name": "Georgetown",
+    "country": "Guyana",
+    "region": "southAmerica",
+    "famous": false,
+    "lat": 6.8058,
+    "lon": -58.1508,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q10717"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "guayaquil",
+    "name": "Guayaquil",
+    "country": "Ecuador",
+    "region": "southAmerica",
+    "famous": false,
+    "lat": -2.19,
+    "lon": -79.8875,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q43509"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "laPaz",
+    "name": "La Paz",
+    "country": "Bolivia",
+    "region": "southAmerica",
+    "famous": false,
+    "lat": -16.4958,
+    "lon": -68.1333,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1491"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "lima",
+    "name": "Lima",
+    "country": "Peru",
+    "region": "southAmerica",
+    "famous": false,
+    "lat": -12.06,
+    "lon": -77.0375,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q2868"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "maracaibo",
+    "name": "Maracaibo",
+    "country": "Venezuela",
+    "region": "southAmerica",
+    "famous": false,
+    "lat": 10.6333,
+    "lon": -71.6333,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q171632"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "montevideo",
+    "name": "Montevideo",
+    "country": "Uruguay",
+    "region": "southAmerica",
+    "famous": false,
+    "lat": -34.9059,
+    "lon": -56.1913,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1335"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "paramaribo",
+    "name": "Paramaribo",
+    "country": "Suriname",
+    "region": "southAmerica",
+    "famous": false,
+    "lat": 5.8667,
+    "lon": -55.1667,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q3001"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "rioDeJaneiro",
+    "name": "Rio de Janeiro",
+    "country": "Brazil",
+    "region": "southAmerica",
+    "famous": true,
+    "lat": -22.9111,
+    "lon": -43.2056,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q8678"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "salvador",
+    "name": "Salvador",
+    "country": "Brazil",
+    "region": "southAmerica",
+    "famous": false,
+    "lat": -12.9831,
+    "lon": -38.4928,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q36947"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "santiago",
+    "name": "Santiago",
+    "country": "Chile",
+    "region": "southAmerica",
+    "famous": false,
+    "lat": -33.4375,
+    "lon": -70.65,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q2887"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "saoPaulo",
+    "name": "São Paulo",
+    "country": "Brazil",
+    "region": "southAmerica",
+    "famous": false,
+    "lat": -23.5504,
+    "lon": -46.6339,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q174"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "jerusalem",
+    "name": "Jerusalem",
+    "country": "Israel",
+    "region": "israel",
+    "famous": false,
+    "lat": 31.7767,
+    "lon": 35.2342,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q1218"
+    ],
+    "status": "approved"
+  },
+  {
+    "id": "telAviv",
+    "name": "Tel Aviv",
+    "country": "Israel",
+    "region": "israel",
+    "famous": true,
+    "lat": 32.08,
+    "lon": 34.78,
+    "sources": [
+      "https://www.wikidata.org/wiki/Q33935"
+    ],
+    "status": "approved"
+  }
+]

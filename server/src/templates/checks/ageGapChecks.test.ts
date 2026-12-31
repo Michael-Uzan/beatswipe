@@ -6,6 +6,8 @@ import { TEMPLATES } from '../../config/templates.config';
 import { CHECK_ID } from '../../consts/templates.consts';
 import type { CheckId, Finding } from '../../types/templates.types';
 import { parentSiblings } from './ageGapChecks';
+import { createRng } from '../../utils/random.utils';
+import { renderCard } from '../render/renderCard';
 import { contextOf, tracksWithYears } from './checks.fixtures';
 
 function truthOf(finding: Finding | undefined): boolean | null {
@@ -37,8 +39,9 @@ describe('parentSiblings', () => {
     [14, false],
     [20, false],
     [21, null],
-    [22, null],
-    [23, true],
+    [23, null],
+    [25, null],
+    [26, true],
     [40, true],
   ])('a parent card is never obviously false: gap %i gives %s', (gap, truth) => {
     const expected = truth === null ? [] : [truth];
@@ -107,6 +110,39 @@ describe('parentSiblings', () => {
     });
 
     expect(missed).toEqual([]);
+  });
+
+  it('a parent card asks about 23 years and its reveal states the real gap', () => {
+    const tracks = tracksWithYears([1980, 2006, ...PARENT_COMPANIONS]);
+    const parent = SEEDS.flatMap((seed) => parentSiblings(contextOf(tracks, seed))).find(
+      (finding) =>
+        finding.checkId === CHECK_ID.parent && finding.trackNumbers.every((number) => number <= 2),
+    );
+    if (!parent) {
+      throw new Error('expected a parent finding');
+    }
+
+    for (const seed of SEEDS) {
+      const ctx = { tracks, rng: createRng(seed), anchors: [] };
+      const { card, reveal } = renderCard(parent, 'c', ctx);
+
+      expect(card.text).toContain('at least 23 years');
+      expect(reveal.explanation).toBe('"Song 1" is from 1980, "Song 2" from 2006: 26 years apart.');
+    }
+  });
+
+  it('a siblings reveal keeps to the two years', () => {
+    const tracks = tracksWithYears([1980, 1982, ...SIBLINGS_COMPANIONS]);
+    const siblings = SEEDS.flatMap((seed) => parentSiblings(contextOf(tracks, seed))).find(
+      (finding) =>
+        finding.checkId === CHECK_ID.siblings &&
+        finding.trackNumbers.every((number) => number <= 2),
+    );
+    const ctx = { tracks, rng: createRng('s'), anchors: [] };
+
+    expect(siblings && renderCard(siblings, 'c', ctx).reveal.explanation).toBe(
+      '"Song 1" is from 1980, "Song 2" from 1982.',
+    );
   });
 
   it('a 30-year gap is a true parent card naming the older song first', () => {

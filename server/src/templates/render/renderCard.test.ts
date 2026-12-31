@@ -8,6 +8,8 @@ import { contextOf } from '../checks/checks.fixtures';
 import { ANCHOR_CHECKS } from '../anchors/anchorChecks';
 import { fingerprintOf } from '../fingerprint';
 import { decadeSong } from '../checks/releaseOrderChecks';
+import type { Finding } from '../../types/templates.types';
+import { cardSlots } from './cardSlots';
 import { RENDER_ANCHORS, RICH_TRACKS } from './render.fixtures';
 import { renderCard, renderCards } from './renderCard';
 
@@ -80,6 +82,18 @@ describe('renderCard', () => {
         expect(stored.reveal.correctOptionIds).toBeNull();
       }
     }
+  });
+
+  it('a three-answer multi explains them as a list, not "A and B and C"', () => {
+    const [finding] = findings.filter((one) => one.answer.format === CARD_FORMAT.multi);
+    const answer = {
+      format: CARD_FORMAT.multi,
+      options: ['"A"', '"B"', '"C"', '"D"'].map((label, index) => ({ id: `${index}`, label })),
+      correctIds: ['0', '1', '2'],
+    };
+    const slots = cardSlots(firstOf([{ ...finding, answer } as Finding]), RICH_TRACKS);
+
+    expect(slots.answer).toBe('"A", "B" and "C"');
   });
 
   it('same seed gives the same wording; fingerprint ignores wording', () => {

@@ -1,15 +1,11 @@
 import type { Clue } from '../../types/arrange.types';
 import { CARD_FORMAT } from '@beatswipe/shared';
 
-import { CLUE_YEARS, TITLE_YEAR } from '../../consts/arrange.consts';
-import type { QuizTrack } from '../../types/templates.types';
 import { normalizeForCompare } from '../../utils/text.utils';
 import { phrase } from './arrange.utils';
 import { ARRANGE_WORDING } from './arrange.wording.consts';
 import type { ClueInput } from './clue.utils';
 import { buildClue, correctLabelsOf, idsWhere, optionsOf, payoffTracks } from './clue.utils';
-
-const { century: CENTURY } = CLUE_YEARS;
 
 function wordsOf(text: string): string[] {
   return normalizeForCompare(text).split(' ');
@@ -62,49 +58,6 @@ export function keyClue(input: ClueInput): Clue | null {
     phrase(ARRANGE_WORDING.clueKey, { label: song.label, mode }, rng),
     rulesOut,
   );
-}
-
-// A year in the title that is not the release year, as a full year ('88 -> 1988).
-function misleadingYear(track: QuizTrack): number | null {
-  if (track.year === null) {
-    return null;
-  }
-  const { year } = track;
-  const years = [...track.title.matchAll(TITLE_YEAR)].flatMap(([token]) => {
-    const digits = Number(token.replace("'", ''));
-    const isShort = token.startsWith("'");
-    const pivotYear =
-      digits >= CLUE_YEARS.shortPivot ? CLUE_YEARS.nineteenHundreds : CLUE_YEARS.twoThousands;
-    const full = isShort ? pivotYear + digits : digits;
-    const differs = isShort ? year % CENTURY !== digits : year !== digits;
-
-    return differs ? [full] : [];
-  });
-
-  return years[0] ?? null;
-}
-
-export function titleYearClue(input: ClueInput): Clue | null {
-  const { payoff, rng } = input;
-  // "Not from 1988" cannot rule an option out for the player, so only swipe cards get it.
-  if (payoff.answer.format !== CARD_FORMAT.swipe) {
-    return null;
-  }
-  const found = payoffTracks(input).flatMap((track) => {
-    const shown = misleadingYear(track);
-
-    return shown === null ? [] : [{ track, shown }];
-  })[0];
-  if (!found) {
-    return null;
-  }
-  const text = phrase(
-    ARRANGE_WORDING.clueTitleYear,
-    { label: found.track.label, year: String(found.shown) },
-    rng,
-  );
-
-  return buildClue(payoff, text, []);
 }
 
 export function siblingClue(input: ClueInput): Clue | null {

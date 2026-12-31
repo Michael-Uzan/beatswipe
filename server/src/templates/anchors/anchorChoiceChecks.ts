@@ -5,14 +5,12 @@ import { MEASURE_FACT } from '../../consts/cardFacts.consts';
 import { DIFFICULTY } from '../../consts/templates.consts';
 import type { Anchor, Comparison, Measure } from '../../types/anchor.types';
 import type { CardAnswer, CheckContext, CheckId, Finding, Rng } from '../../types/templates.types';
-import { multiAnswer, singleAnswer } from '../checks/checks.utils';
+import { pickMany, singleAnswer } from '../checks/checks.utils';
 import { playlistRanges, usableMeasure } from './anchorRange';
 import { anchorCheckId, anchorSlots, compareToAnchor, formatMeasureValue } from './compareToAnchor';
 import { measuresFor } from './measuresOf';
 
 type ChoiceFormat = typeof CARD_FORMAT.single | typeof CARD_FORMAT.multi;
-
-const MULTI_CORRECT = 2;
 
 // The one comparison single/multi cards ask about ("Which songs are older than MTV?").
 function mainComparison(anchor: Anchor): Comparison {
@@ -79,7 +77,7 @@ function choiceAnswer(
   rng: Rng,
 ): CardAnswer | null {
   if (format === CARD_FORMAT.multi) {
-    return multiAnswer(correct.slice(0, MULTI_CORRECT), wrong, rng);
+    return pickMany(correct, wrong, rng);
   }
 
   return correct[0] === undefined ? null : singleAnswer(correct[0], wrong, rng);

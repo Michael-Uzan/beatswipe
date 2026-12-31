@@ -31,13 +31,33 @@ function swipeOf<T extends { answer: { format: string } }>(findings: T[]): T {
 }
 
 describe('reveal wording', () => {
-  it('the tuning-note reveal says why A 440 matters', () => {
-    const tracks = [quizTrack(1, { key: { tonic: 'A', mode: KEY_MODE.minor } })];
+  it.each([
+    ['F#', 'The home note of "Song 1" is F#, not A.'],
+    ['A', 'The home note of "Song 1" is A.'],
+    ['A#', 'The home note of "Song 1" is Bb, not A.'],
+  ])('the home-note reveal answers in one line for %s, spelled like a musician', (tonic, line) => {
+    const tracks = [quizTrack(1, { key: { tonic, mode: KEY_MODE.minor } })];
     const [finding] = tuningNote(contextOf(tracks));
 
-    expect(finding && explain(finding, tracks)).toMatch(
-      /Orchestras tune to A \(440 Hz\) so every instrument plays in tune together\.$/,
-    );
+    expect(finding && explain(finding, tracks)).toBe(line);
+  });
+
+  it('the home-note card never brings up 440 or orchestras', () => {
+    const tracks = [quizTrack(1, { key: { tonic: 'F#', mode: KEY_MODE.minor } })];
+    const [finding] = tuningNote(contextOf(tracks));
+    if (!finding) {
+      throw new Error('expected a tuning-note finding');
+    }
+
+    for (const seed of ['a', 'b', 'c', 'd', 'e', 'f']) {
+      const ctx = { tracks, rng: createRng(seed), anchors: [] };
+      const { card, reveal } = renderCard(finding, 'card-1', ctx);
+
+      expect(['"Song 1"\'s home note is A.', 'The home note of "Song 1" is A.']).toContain(
+        card.text,
+      );
+      expect(`${card.text} ${reveal.explanation}`).not.toMatch(/440|rchestra/);
+    }
   });
 
   it('the shared-writer reveal names every shared writer, singer first', () => {

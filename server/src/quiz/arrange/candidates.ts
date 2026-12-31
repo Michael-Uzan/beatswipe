@@ -2,11 +2,11 @@ import { DYK_TIER, LABEL_TITLE, SUBJECT_SWAP } from '../../consts/arrange.consts
 import { NO_SUBJECT_START } from '../../consts/didYouKnow.consts';
 import { FACT_KEY } from '../../consts/templates.consts';
 import type { Anchor } from '../../types/anchor.types';
-import type { DykCandidate } from '../../types/arrange.types';
+import type { ArrangeContext, DykCandidate } from '../../types/arrange.types';
 import type { Finding, QuizTrack, Rng } from '../../types/templates.types';
 import { unquoted } from '../../utils/text.utils';
 import { quotedTitle } from '../../templates/checks/checks.utils';
-import { ARRANGE_WORDING } from './arrange.wording.consts';
+import { ARRANGE_WORDING, CHECK_DID_YOU_KNOW } from './arrange.wording.consts';
 import { factsOnTracks, makeCandidate, phrase, spoilerTouches, uniqueFacts } from './arrange.utils';
 import { chorusLines } from './chorusLine';
 import { funMaths } from './funMaths';
@@ -48,6 +48,12 @@ function anchorCandidates(finding: Finding, anchors: Anchor[]): DykCandidate[] {
     : [];
 }
 
+function checkCandidates(finding: Finding): DykCandidate[] {
+  const fact = CHECK_DID_YOU_KNOW[finding.checkId];
+
+  return fact ? [makeCandidate(DYK_TIER.anchor, fact.text, [], { sourceUrl: fact.sourceUrl })] : [];
+}
+
 function wikiCandidates(track: QuizTrack, cardNumbers: number[]): DykCandidate[] {
   const { wiki } = track;
 
@@ -85,11 +91,10 @@ function originalCandidate(track: QuizTrack, cardNumbers: number[], rng: Rng): D
 // Tiers 1–6, best first. The arranger drops what is seen or spoils another card.
 export function candidatesFor(
   finding: Finding,
-  tracks: QuizTrack[],
-  anchors: Anchor[],
-  rng: Rng,
+  ctx: ArrangeContext,
   otherCards: number[][] = [],
 ): DykCandidate[] {
+  const { tracks, anchors, rng } = ctx;
   const own = finding.trackNumbers.flatMap(
     (number) => tracks.find((track) => track.number === number) ?? [],
   );
@@ -97,10 +102,11 @@ export function candidatesFor(
 
   return [
     ...anchorCandidates(finding, anchors),
+    ...checkCandidates(finding),
     ...own.flatMap((track) => wikiCandidates(track, numbers)),
     ...own.flatMap((track) => originalCandidate(track, numbers, rng)),
     ...playlistLinks(own, tracks, rng, [...otherCards, numbers]),
-    ...funMaths(own, rng),
+    ...funMaths(own, ctx),
     ...chorusLines(own, rng),
   ];
 }

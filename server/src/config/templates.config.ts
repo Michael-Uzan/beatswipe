@@ -52,13 +52,17 @@ export const TEMPLATES = {
   quizTtlDays: 7,
   chorusMaxLines: 2,
   optionsPerCard: 4,
+  // How often a multi card asks for all four, so two isn't a safe guess.
+  multi: { allCorrectShare: 0.2 },
+  // Wrong options by mode, so naming the mode leaves two standing.
+  whichKey: { sameModeWrong: 1, otherModeWrong: 2 },
   maxPairsPerCheck: 10,
   release: {
     laterYears: 10,
     decadeNearEdgeYears: 2,
     drinkingAgeUs: 21,
     legalAgeSkipYears: 1,
-    parentGap: { trueFrom: 23, falseFrom: 14, falseUpTo: 20 },
+    parentGap: { statedYears: 23, trueFrom: 26, falseFrom: 14, falseUpTo: 20 },
     siblingsGap: { trueUpTo: 3, falseFrom: 6, falseUpTo: 12 },
     generationEdgeSkipYears: 1,
     // Pew Research Center birth-year ranges.
@@ -77,21 +81,29 @@ export const TEMPLATES = {
     house: { min: 120, max: 130 },
   },
   arrange: { linkMaxShare: 0.2, linkMinCount: 2 },
-  tuningNote: { tonic: 'A', hz: 440 },
+  tuningNote: { tonic: 'A' },
   anchors: {
     soundMetresPerSec: 343,
     walkingKmPerHour: 5,
+    runningKmPerHour: 10,
+    drivingKmPerHour: 100,
     tracksBackToBack: 3,
     maxGapPairs: 10,
     ratioMargin: 0.1,
     minFitsTimes: 2,
     maxRatio: 2,
   },
-  credits: { manyWriters: 4, footballTeamPlayers: 11 },
+  credits: { manyWriters: 4, footballTeamPlayers: 11, namedWriters: 6 },
   lyrics: {
     blankMinLetters: 4,
     sharedBlankMaxChoruses: 3,
+    // A wrong word this close to the answer's length passes for "similar".
+    wrongWordLengthGap: 2,
+    // Below this a cut suffix leaves no word: "thing" is not a form of "th".
+    shortestStem: 3,
   },
+  // Kinds that get one seat (when a fresh one fits) right after the multi cards.
+  seatFirstChecks: [CHECK_ID.sharedBlank] as CheckId[],
   margins: {
     years: 0,
     durationSec: 10,

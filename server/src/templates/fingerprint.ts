@@ -4,5 +4,7 @@ import type { FingerprintSource } from '../types/templates.types';
 export function fingerprintOf(finding: FingerprintSource): string {
   const isrcs = [...finding.trackIsrcs].sort().join(',');
 
-  return `${finding.checkId}|${isrcs}|${finding.anchorId ?? '-'}`;
+  const base = `${finding.checkId}|${isrcs}|${finding.anchorId ?? '-'}`;
+
+  return finding.subject ? `${base}|${finding.subject}` : base;
 }

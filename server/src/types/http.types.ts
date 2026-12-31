@@ -18,6 +18,8 @@ export interface ThrottleConfig {
 
 export interface RequestOptions {
   headers?: Record<string, string>;
+  // Per attempt; defaults to SOURCES.timeoutMs.
+  timeoutMs?: number;
   // One delay per retry; defaults to SOURCES' single retry.
   retryDelaysMs?: readonly number[];
   // Extra retry check, for APIs that signal "slow down" without a 5xx.

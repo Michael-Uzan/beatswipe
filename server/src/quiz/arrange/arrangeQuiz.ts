@@ -16,7 +16,7 @@ function candidatesOf(items: ArrangeItem[], ctx: ArrangeContext): DykCandidate[]
       at !== index && other.finding ? [other.finding.trackNumbers] : [],
     );
 
-    return finding ? candidatesFor(finding, ctx.tracks, ctx.anchors, ctx.rng, otherCards) : [];
+    return finding ? candidatesFor(finding, ctx, otherCards) : [];
   });
 }
 

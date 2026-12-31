@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 
 import { CARD_FORMAT } from '@beatswipe/shared';
 
-import { CHECK_ID } from '../../consts/templates.consts';
+import { CHECK_ID, FACT_KEY } from '../../consts/templates.consts';
+import { factsOf } from '../factsOf';
 import { createRng } from '../../utils/random.utils';
 import { renderCard } from '../render/renderCard';
 import type { Finding } from '../../types/templates.types';
@@ -41,6 +42,61 @@ describe('length checks', () => {
     );
 
     expect(longest?.slots.value).toBe('4:12');
+  });
+});
+
+describe('length reveals', () => {
+  const tracks = [
+    quizTrack(1, { title: 'X', durationSec: 213 }),
+    quizTrack(2, { title: 'Y', durationSec: 376 }),
+  ];
+
+  function explanations(checkId: string, format: string, truth?: boolean): string[] {
+    return longestShortest(contextOf(tracks))
+      .filter((finding) => finding.checkId === checkId && finding.answer.format === format)
+      .filter(({ answer }) => answer.format !== CARD_FORMAT.swipe || answer.truth === truth)
+      .map(
+        (finding) =>
+          renderCard(finding, 'c', { tracks, rng: createRng('s'), anchors: [] }).reveal.explanation,
+      );
+  }
+
+  it('a false longest swipe names the song that really is longest', () => {
+    expect(explanations(CHECK_ID.longest, CARD_FORMAT.swipe, false)).toEqual([
+      '"X" runs 3:33; the longest song here is "Y" at 6:16.',
+    ]);
+  });
+
+  it('a true longest swipe does not repeat its own length', () => {
+    expect(explanations(CHECK_ID.longest, CARD_FORMAT.swipe, true)).toEqual([
+      '"Y" runs 6:16; the longest song here is this one.',
+    ]);
+  });
+
+  it('a false shortest swipe names the song that really is shortest', () => {
+    expect(explanations(CHECK_ID.shortest, CARD_FORMAT.swipe, false)).toEqual([
+      '"Y" runs 6:16; the shortest song here is "X" at 3:33.',
+    ]);
+  });
+
+  it('a true shortest swipe does not repeat its own length', () => {
+    expect(explanations(CHECK_ID.shortest, CARD_FORMAT.swipe, true)).toEqual([
+      '"X" runs 3:33; the shortest song here is this one.',
+    ]);
+  });
+
+  it('the single-choice length reveal still lists the winner and every length', () => {
+    const four = withLengths([252, 180, 150, 61]);
+    const single = longestShortest(contextOf(four)).find(
+      (finding) =>
+        finding.checkId === CHECK_ID.longest && finding.answer.format === CARD_FORMAT.single,
+    );
+    const text =
+      single &&
+      renderCard(single, 'c', { tracks: four, rng: createRng('s'), anchors: [] }).reveal
+        .explanation;
+
+    expect(text).toMatch(/^"Song 1" — 4:12\. Lengths: .*"Song 4": 1:01/);
   });
 });
 
@@ -128,5 +184,31 @@ describe('popularity checks', () => {
     expect(explain(CHECK_ID.hiddenGem, false, hiddenGem)).toMatch(/the lowest 100,000\./);
     expect(explain(CHECK_ID.mostPopular, true, mostPopular)).toContain('the highest here.');
     expect(explain(CHECK_ID.mostPopular, false, mostPopular)).toMatch(/the highest 900,000\./);
+  });
+});
+
+describe('off-card winners', () => {
+  const findings = longestShortest(contextOf(withLengths([300, 200, 190, 100])));
+
+  function swipeOn(checkId: string, number: number): Finding | undefined {
+    return findings.find(
+      (finding) =>
+        finding.checkId === checkId &&
+        finding.answer.format === CARD_FORMAT.swipe &&
+        finding.trackNumbers[0] === number,
+    );
+  }
+
+  it.each([
+    [CHECK_ID.longest, 1],
+    [CHECK_ID.shortest, 4],
+  ])('a false %s reveal declares the named winner’s length as shown', (checkId, winner) => {
+    const finding = swipeOn(checkId, 2) as Finding;
+
+    expect(factsOf(finding)).toContainEqual({ trackNumber: winner, key: FACT_KEY.length });
+  });
+
+  it('a true swipe names no other song, so declares nothing extra', () => {
+    expect(swipeOn(CHECK_ID.longest, 1)?.extraFacts).toBeUndefined();
   });
 });

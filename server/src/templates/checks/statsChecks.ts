@@ -8,6 +8,8 @@ import { formatNumber } from '../../utils/number.utils';
 import type { DatedTrack } from './checks.utils';
 import { datedTracks, pairsWhere, songFinding, swipeAnswer, trackLabel } from './checks.utils';
 import { isReissueTagged } from '../reissue';
+import { fillSlots } from '../render/fillSlots';
+import { TOP_SONG_WORDING } from '../wording/stats.wording.consts';
 import { extremeFindings } from './extremeFindings';
 
 // Deezer rank 0 means "no data", not "nobody listens"; a re-recording's rank is not the song's.
@@ -30,6 +32,12 @@ export function longestShortest(ctx: CheckContext): Finding[] {
     topic: TOPIC.songStats,
     usedFacts: [],
     valueOf: (track: QuizTrack): string => formatDuration(track.durationSec),
+    topLabel: TOP_SONG_WORDING.itself,
+    topText: (top: QuizTrack): string =>
+      fillSlots(TOP_SONG_WORDING.named, {
+        track: trackLabel(top),
+        value: formatDuration(top.durationSec),
+      }),
   };
   const longest = extremeFindings(
     {

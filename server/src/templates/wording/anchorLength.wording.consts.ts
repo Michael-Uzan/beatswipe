@@ -21,8 +21,8 @@ export const ANCHOR_LENGTH_WORDING: AnchorWordingTable = {
       },
       multi: {
         prompts: [
-          '{fact} Which of these songs last longer than that? Pick all.',
-          '{fact} Pick every song that outlasts {subject}.',
+          '{fact} Which of these songs last longer than that? Pick all that fit.',
+          '{fact} Which songs outlast {subject}? Pick all that fit.',
         ],
         explanation: '{Answer}. Lengths: {values}; {subject}: {anchorValue}.',
       },
@@ -61,8 +61,8 @@ export const ANCHOR_LENGTH_WORDING: AnchorWordingTable = {
       },
       multi: {
         prompts: [
-          '{fact} Which of these songs are older than {subject}? Pick all.',
-          '{fact} Pick every song released before that.',
+          '{fact} Which of these songs are older than {subject}? Pick all that fit.',
+          '{fact} Which songs were released before that? Pick all that fit.',
         ],
         explanation: '{Answer}. Years: {values}; {subject}: {anchorValue}.',
       },

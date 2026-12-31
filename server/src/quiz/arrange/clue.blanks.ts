@@ -15,7 +15,8 @@ export function blankHalfAlphabetClue(input: ClueInput): Clue | null {
   const { payoff, rng } = input;
   const [word] = correctLabelsOf(payoff);
   const [song] = payoffTracks(input);
-  if (!song || !word) {
+  // "A to M" or "N to Z" says nothing true about a word in another script.
+  if (!song || !word || !/^[a-z]/.test(normalizeForCompare(word))) {
     return null;
   }
   const first = inFirstHalf(word);

@@ -8,3 +8,6 @@ docs
 server/evals/datasets/import/recordings
 server/evals/datasets/cards
 server/evals/results
+
+# machine-written by places:fetch
+server/src/config/places/*.json

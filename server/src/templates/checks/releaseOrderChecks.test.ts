@@ -4,7 +4,7 @@ import { CARD_FORMAT } from '@beatswipe/shared';
 
 import { CHECK_ID, DIFFICULTY } from '../../consts/templates.consts';
 import type { Finding } from '../../types/templates.types';
-import { contextOf, tracksWithYears } from './checks.fixtures';
+import { contextOf, expectCorrectByData, tracksWithYears } from './checks.fixtures';
 import { decadeSong, oldestNewest, orderOfThree, tenYearsLater } from './releaseOrderChecks';
 
 function swipes(findings: Finding[]): Finding[] {
@@ -118,5 +118,32 @@ describe('decadeSong', () => {
     expect(truths).toContainEqual(['2000s', true, DIFFICULTY.obvious]);
     expect(truths).toContainEqual(['2010s', false, DIFFICULTY.obvious]);
     expect(truths).toContainEqual(['90s', false, DIFFICULTY.obvious]);
+  });
+});
+
+describe('decadeSong multi', () => {
+  it('asks once per decade and marks only songs from that decade, never an undated one', () => {
+    const tracks = tracksWithYears([1981, 1985, 1989, 1992, 1995, 1999, null]);
+    const seen = new Set<string>();
+    for (let seed = 0; seed < 30; seed += 1) {
+      const multis = decadeSong(contextOf(tracks, `d${seed}`)).filter(
+        (finding) => finding.answer.format === CARD_FORMAT.multi,
+      );
+
+      expect(new Set(multis.map((finding) => finding.slots.decade)).size).toBe(multis.length);
+      for (const finding of multis) {
+        const decade = finding.slots.decade ?? '';
+        const start = decade === '80s' ? 1980 : 1990;
+        seen.add(decade);
+        expect(finding.trackNumbers).not.toContain(7);
+        expectCorrectByData(
+          finding,
+          tracks,
+          (track) => track.year !== null && track.year >= start && track.year < start + 10,
+        );
+      }
+    }
+
+    expect([...seen].sort()).toEqual(['80s', '90s']);
   });
 });

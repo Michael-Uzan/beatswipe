@@ -12,6 +12,7 @@ export interface ClueInput {
   payoff: Finding;
   tracks: QuizTrack[];
   rng: Rng;
+  currentYear: number;
 }
 
 export type ClueMaker = (input: ClueInput) => Clue | null;

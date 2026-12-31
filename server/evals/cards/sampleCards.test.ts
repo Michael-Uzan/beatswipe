@@ -81,6 +81,8 @@ describe('formatQuiz', () => {
     seed: 'sample-1',
     anchors: [],
     history: { recent: [] },
+    comparisons: [],
+    playlistLengthsSec: [],
   });
   const lines = formatQuiz(quiz, [], 'Quiz 1').split('\n');
 

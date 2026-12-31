@@ -51,6 +51,8 @@ export interface FingerprintSource {
   checkId: string;
   trackIsrcs: readonly string[];
   anchorId: string | null;
+  // What the card asks about, when the same songs can carry different questions.
+  subject?: string;
 }
 
 export type CheckId = (typeof CHECK_ID)[keyof typeof CHECK_ID];
@@ -90,6 +92,12 @@ export interface Finding {
   anchorId: string | null;
   anchorWorld: AnchorWorld | null;
   usedFacts: FactKey[];
+  // Facts about songs the card is not about, which its reveal still gives away.
+  extraFacts?: CardFact[];
+  // Earliest release year that makes a swipe's claim true.
+  claimFrom?: number;
+  // The missing word, so two words shared by the same songs are two cards.
+  subject?: string;
 }
 
 export type Check = (ctx: CheckContext) => Finding[];

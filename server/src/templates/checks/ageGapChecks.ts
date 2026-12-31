@@ -49,7 +49,8 @@ function gapFinding(checkId: CheckId, pair: TrackPair, truth: boolean): Finding 
   const slots = {
     trackA: trackLabel(older),
     trackB: trackLabel(newer),
-    parentGap: String(parentGap.trueFrom),
+    parentGap: String(parentGap.statedYears),
+    gap: String(newer.year - older.year),
     siblingsGap: String(siblingsGap.trueUpTo),
   };
 

@@ -4,7 +4,7 @@ import { CARD_FORMAT } from '@beatswipe/shared';
 
 import { KEY_MODE } from '../../consts/enrich.consts';
 import type { Finding, QuizTrack } from '../../types/templates.types';
-import { contextOf, quizTrack } from './checks.fixtures';
+import { contextOf, expectCorrectByData, quizTrack } from './checks.fixtures';
 import { cprTempo, dancefloorStops, djMix, houseTempo, runTempo } from './tempoChecks';
 
 function truthOf(finding: Finding | undefined): boolean | null {
@@ -32,6 +32,25 @@ describe('single-song tempo checks', () => {
   it('run tempo skips songs within 5 bpm of 150', () => {
     expect(runTempo(contextOf(withBpm([153, 146])))).toEqual([]);
     expect(truthOf(runTempo(contextOf(withBpm([170])))[0])).toBe(true);
+  });
+
+  it('run tempo multi never offers a song within 5 bpm of 150, and marks only the faster ones', () => {
+    const tracks = withBpm([170, 180, 190, 145, 150, 155, 100, 120, 130]);
+    let made = 0;
+    for (let seed = 0; seed < 30; seed += 1) {
+      const multis = runTempo(contextOf(tracks, `r${seed}`)).filter(
+        (finding) => finding.answer.format === CARD_FORMAT.multi,
+      );
+
+      expect(multis.length).toBeLessThanOrEqual(1);
+      for (const finding of multis) {
+        made += 1;
+        expect(finding.trackNumbers.filter((number) => [4, 5, 6].includes(number))).toEqual([]);
+        expectCorrectByData(finding, tracks, (track) => (track.bpm ?? 0) > 150);
+      }
+    }
+
+    expect(made).toBeGreaterThan(0);
   });
 
   it('house tempo is true at 125 and skipped at 121', () => {
