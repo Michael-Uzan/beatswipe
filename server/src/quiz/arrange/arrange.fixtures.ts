@@ -4,7 +4,7 @@ import type { Topic } from '@beatswipe/shared';
 import type { ArrangeContext, ArrangeItem } from '../../types/arrange.types';
 import { secondsFor } from '../../places/speed';
 import type { Comparison } from '../../types/place.types';
-import type { CardAnswer, Finding, QuizTrack } from '../../types/templates.types';
+import type { Finding, QuizTrack } from '../../types/templates.types';
 import { CHECK_ID } from '../../consts/templates.consts';
 import { factsOf } from '../../templates/factsOf';
 import { createRng } from '../../utils/random.utils';
@@ -26,7 +26,7 @@ export function aiItemOf(id: string, topic: Topic, facts: ArrangeItem['facts'] =
 }
 
 export function fillerItem(id: string, track: QuizTrack, topic?: Topic): ArrangeItem {
-  const answer: CardAnswer = singleOf(['one', 'two', 'three', 'four'], 'one');
+  const answer = singleOf(['one', 'two', 'three', 'four'], 'one');
 
   return itemOf(id, findingOf(CHECK_ID.longest, [track], answer), topic);
 }

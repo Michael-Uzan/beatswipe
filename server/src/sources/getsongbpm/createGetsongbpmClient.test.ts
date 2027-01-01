@@ -7,7 +7,7 @@ import { GetsongbpmError } from './GetsongbpmError';
 
 function messageChain(error: unknown): string {
   const parts: string[] = [];
-  let current: unknown = error;
+  let current = error;
   while (current instanceof Error) {
     parts.push(current.message);
     current = current.cause;
