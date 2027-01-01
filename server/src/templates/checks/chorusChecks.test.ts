@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { CARD_FORMAT } from '@beatswipe/shared';
 
 import { CHECK_ID } from '../../consts/templates.consts';
-import type { Finding } from '../../types/templates.types';
+import type { Finding, QuizTrack } from '../../types/templates.types';
 import { contextOf, quizTrack } from './checks.fixtures';
 import { chorusTrack } from './chorus.fixtures';
 import { fingerprintOf } from '../fingerprint';
@@ -50,6 +50,49 @@ describe('whichChorus', () => {
 
     expect(falseSwipe?.trackNumbers).toHaveLength(2);
     expect(falseSwipe?.slots.chorus).not.toBe('');
+  });
+});
+
+// Every song a card shows, offers or reveals.
+function namedOn({ slots, answer }: Finding): string {
+  const labels = answer.format === CARD_FORMAT.single ? answer.options.map((one) => one.label) : [];
+
+  return [slots.track, slots.owner, ...labels].join(' ');
+}
+
+function titled(number: number, title: string, chorus: string[]): QuizTrack {
+  return quizTrack(number, { title, label: `"${title}"`, chorus });
+}
+
+describe('whichChorus and the title', () => {
+  const seeds = Array.from({ length: 20 }, (_, index) => `giveaway-${index}`);
+
+  function findingsOf(tracks: QuizTrack[]): Finding[] {
+    return seeds.flatMap((seed) => whichChorus(contextOf(tracks, seed)));
+  }
+
+  it('does not quote a chorus that nearly spells a song the card names', () => {
+    const findings = findingsOf([titled(5, 'Chapati', ['Chapti', 'Chapti']), ...FOUR]);
+    const quoting = findings.filter(({ slots }) => slots.chorus?.includes('Chapti'));
+
+    expect(quoting).toEqual([]);
+    expect(findings.some((finding) => namedOn(finding).includes('Chapati'))).toBe(true);
+  });
+
+  it('does not offer or name another song whose title is in the shown chorus', () => {
+    const findings = findingsOf([titled(5, 'Garden Wall', ['Nothing to see here']), ...FOUR]);
+    const quoting = findings.filter(({ slots }) => slots.chorus?.includes('garden wall'));
+
+    expect(quoting.length).toBeGreaterThan(0);
+    expect(quoting.filter((finding) => namedOn(finding).includes('Garden Wall'))).toEqual([]);
+  });
+
+  it('does not drop a chorus because a short title resembles a common word', () => {
+    const tracks = [titled(5, 'Mine', ['Give me an hour', 'Time on the line']), ...FOUR];
+    const own = findingsOf(tracks).filter(({ slots }) => slots.chorus?.includes('Time on'));
+
+    expect(own.some(({ answer }) => answer.format === CARD_FORMAT.single)).toBe(true);
+    expect(own.some(({ slots }) => slots.track === '"Mine"')).toBe(true);
   });
 });
 

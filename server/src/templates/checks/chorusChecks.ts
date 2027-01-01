@@ -11,6 +11,7 @@ import type {
   Rng,
 } from '../../types/templates.types';
 import { blankLines, candidateWords, chorusWords, showLines } from './chorus.utils';
+import { titlesSungIn } from './chorusTitle.utils';
 import { shownTracks, singleAnswer, songFinding, swipeAnswer, trackLabel } from './checks.utils';
 import { isSameWord, wrongWords } from './wrongWords.utils';
 
@@ -35,24 +36,38 @@ export function lyricFinding(
 
 export function whichChorus(ctx: CheckContext): Finding[] {
   const choral = chorusTracks(ctx.tracks);
+  const sungIn = titlesSungIn(choral);
+  const singsTitleOf = (owner: ChorusTrack, song: ChorusTrack) =>
+    sungIn.get(owner)?.has(song) ?? false;
 
   return choral.flatMap((track) => {
     const chorus = showLines(track.chorus);
     const others = choral.filter((other) => showLines(other.chorus) !== chorus);
-    const answer = singleAnswer(trackLabel(track), others.map(trackLabel), ctx.rng);
+    const wrong = others.filter((other) => !singsTitleOf(track, other));
+    const answer = singsTitleOf(track, track)
+      ? null
+      : singleAnswer(trackLabel(track), wrong.map(trackLabel), ctx.rng);
     const single = answer
       ? [
-          lyricFinding(CHECK_ID.whichChorus, shownTracks([track, ...others], answer), answer, {
+          lyricFinding(CHECK_ID.whichChorus, shownTracks([track, ...wrong], answer), answer, {
             chorus,
           }),
         ]
       : [];
-    const trueSwipe = lyricFinding(CHECK_ID.whichChorus, [track], swipeAnswer(true), {
-      track: trackLabel(track),
-      chorus,
-      owner: trackLabel(track),
-    });
-    const swapped = others.length > 0 ? ctx.rng.pick(others) : null;
+    const trueSwipe = singsTitleOf(track, track)
+      ? []
+      : [
+          lyricFinding(CHECK_ID.whichChorus, [track], swipeAnswer(true), {
+            track: trackLabel(track),
+            chorus,
+            owner: trackLabel(track),
+          }),
+        ];
+    // The reveal names the swapped chorus's owner, so neither title may be in it.
+    const swappable = others.filter(
+      (other) => !singsTitleOf(other, other) && !singsTitleOf(other, track),
+    );
+    const swapped = swappable.length > 0 ? ctx.rng.pick(swappable) : null;
     const falseSwipe = swapped
       ? [
           lyricFinding(CHECK_ID.whichChorus, [track, swapped], swipeAnswer(false), {
@@ -63,7 +78,7 @@ export function whichChorus(ctx: CheckContext): Finding[] {
         ]
       : [];
 
-    return [trueSwipe, ...falseSwipe, ...single];
+    return [...trueSwipe, ...falseSwipe, ...single];
   });
 }
 

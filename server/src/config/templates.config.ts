@@ -107,6 +107,8 @@ export const TEMPLATES = {
     wrongWordLengthGap: 2,
     // Below this a cut suffix leaves no word: "thing" is not a form of "th".
     shortestStem: 3,
+    // Shorter titles must be sung exactly: one typo turns "Mine" into "time", "line" and "fine".
+    titleTypoMinLetters: 6,
   },
   // Kinds that get one seat (when a fresh one fits) right after the multi cards.
   seatFirstChecks: [CHECK_ID.sharedBlank] as CheckId[],
