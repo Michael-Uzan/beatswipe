@@ -127,7 +127,7 @@ Camelot compatibility: same code, ±1 number same letter, or same number other l
 ### LYRICS (chorus quote; max 2 lines shown)
 | id | Formats | Rule |
 |---|---|---|
-| `whichChorus` | 1, S | "Which song has these chorus lyrics?" / false S: Track B's chorus shown as Track A's |
+| `whichChorus` | 1, S | "Which song has these chorus lyrics?" / false S: Track B's chorus shown as Track A's. Never when the shown chorus contains or nearly spells the title of a song the card names or offers (changed 2027-01-01) |
 | `fillBlank` | 1 | blank one word (not a stop word, ≥ 4 letters); 3 distractors from other choruses, none appearing in that line |
 | `sharedBlank` | 1 | 2–3 choruses containing the same non-stop word, all blanked: "Fill the blank in all of these" (rare bonus) |
 | `wordListMention` | S | one listed word hidden in the chorus: "Is it a day of the week?" — fixed word lists: days, colors, numbers two–ten, body parts (changed 2026-12-28, no multi) |
