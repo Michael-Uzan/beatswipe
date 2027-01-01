@@ -52,7 +52,7 @@ export function createQuizStore(db: Db): QuizStore {
       return result.modifiedCount === 1;
     },
     // One update, so two requests can't both use the same try.
-    recordTry: async (id, cardId, usedTries, entry, final) => {
+    recordTry: async (id, cardId, usedTries, added, final) => {
       if (!OBJECT_ID_PATTERN.test(id)) {
         return false;
       }
@@ -64,7 +64,7 @@ export function createQuizStore(db: Db): QuizStore {
       };
       const answer = final ? { answers: final } : {};
       const result = await collection.updateOne(filter, {
-        $push: { [triesPath]: entry, ...answer },
+        $push: { [triesPath]: { $each: added }, ...answer },
       });
 
       return result.modifiedCount === 1;

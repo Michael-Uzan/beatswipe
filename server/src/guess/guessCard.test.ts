@@ -60,11 +60,46 @@ describe('guessCard', () => {
     ]);
   });
 
-  it('a skip uses up a try and a skipped last try is stored as no answer', async () => {
-    const quizzes = guessQuizzes();
+  it.each([
+    ['the first try', []],
+    ['the second try', ['Linger']],
+  ])(
+    'a skip on %s goes straight to the second clip, not the same one again',
+    async (_n, before) => {
+      const quizzes = guessQuizzes();
+      for (const text of before) {
+        await guess(quizzes, text);
+      }
 
-    await expect(guess(quizzes, null)).resolves.toMatchObject({ clue: { triesLeft: 2 } });
+      await expect(guess(quizzes, null)).resolves.toEqual({
+        status: GUESS_STATUS.tryAgain,
+        clue: { triesLeft: 1, blanks: 'z____e', clip: 2 },
+      });
+      expect(quizzes.quizzes.get('q1')?.tries.c1).toHaveLength(2);
+    },
+  );
+
+  it('a right guess after a skip counts as the third try', async () => {
+    const quizzes = guessQuizzes();
     await guess(quizzes, null);
+
+    await expect(guess(quizzes, 'Zombie')).resolves.toMatchObject({
+      reveal: { correct: true, song: { solvedOnTry: 3 } },
+    });
+  });
+
+  it('does not let a double click on skip give the card up', async () => {
+    const quizzes = guessQuizzes();
+    const results = await Promise.allSettled([guess(quizzes, null), guess(quizzes, null)]);
+
+    expect(results.map(({ status }) => status)).toEqual(['fulfilled', 'rejected']);
+    expect(quizzes.quizzes.get('q1')?.answers).toEqual([]);
+  });
+
+  it('a skip on the second clip ends the card and is stored as no answer', async () => {
+    const quizzes = guessQuizzes();
+    await guess(quizzes, null);
+
     await expect(guess(quizzes, null)).resolves.toMatchObject({ status: GUESS_STATUS.done });
     expect(quizzes.quizzes.get('q1')?.answers).toEqual([
       { cardId: 'c1', answer: null, correct: false },

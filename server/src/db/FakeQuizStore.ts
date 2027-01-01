@@ -46,7 +46,7 @@ export class FakeQuizStore implements QuizStore {
     id: string,
     cardId: string,
     usedTries: number,
-    entry: GuessTry,
+    added: GuessTry[],
     final: QuizAnswerEntry | null,
   ): Promise<boolean> {
     const quiz = this.quizzes.get(id);
@@ -55,7 +55,7 @@ export class FakeQuizStore implements QuizStore {
     if (!quiz || used?.length !== usedTries || answered) {
       return Promise.resolve(false);
     }
-    const tries = { ...quiz.tries, [cardId]: [...used, entry] };
+    const tries = { ...quiz.tries, [cardId]: [...used, ...added] };
     const answers = final ? [...quiz.answers, final] : quiz.answers;
     this.quizzes.set(id, { ...quiz, tries, answers });
 

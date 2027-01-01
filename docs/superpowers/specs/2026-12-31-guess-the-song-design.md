@@ -24,7 +24,8 @@ Try 3   ▶ new 2.3 s  z____e      wrong → card failed
 ```
 
 - A correct answer on any try scores 1 point. The reveal says which try.
-- "Skip" uses up a try, so a stuck player can reach the next clue without typing nonsense.
+- "Hear another part" skips straight to try 3 (clip 2 and the letters) from try 1 or 2, so a player who doesn't know the
+  song never guesses just to move on. On try 3 the button is "Give up". It used to cost one try and replay the same clip.
 - 3 of the 10 cards when the quiz has 12+ songs, otherwise 1. One in each third of the quiz, never next to each other.
   It was 2 at first; Michael asked for a third after playing.
 - The other 7 cards aim for 3 swipe, 2 single, 2 multi (without guess cards: 5 / 3 / 2). If only two or one can be
@@ -88,7 +89,7 @@ song (1.7 and 2.3 seconds), never the preview or its link, and no clips in git.
 |---|---|
 | `POST /api/quiz/generate` | Stops sending `tracks`. A guess card has format `guess`, neutral text ("Which song is this?"), the blanks, `options: null` and empty `trackNumbers`. |
 | `GET /api/quiz/:quizId/cards/:cardId/clips/:n` | New. Returns the WAV, not cached by the browser. Clip 2 is refused until two tries are used or the card is finished. |
-| `POST /api/quiz/:quizId/guess` | New. `{ cardId, guess }`, where `guess: null` means skip. Returns either "try again" (tries left, blanks, which clip) or "done" with the reveal. |
+| `POST /api/quiz/:quizId/guess` | New. `{ cardId, guess }`, where `guess: null` skips to clip 2, or gives up on it. Returns either "try again" (tries left, blanks, which clip) or "done" with the reveal. |
 | `POST /api/quiz/:quizId/answer` | Unchanged. Refuses guess cards with `WRONG_ANSWER_TYPE`. |
 | `GET /api/quiz/:quizId/summary` | Sends `tracks` only once every card is answered. |
 
@@ -162,7 +163,7 @@ test page. Listen to every clip, check every reveal fact, and confirm in the net
 Michael decided: typing, three tries, blanks, a different second on try 3, cover art and facts on the reveal, varied
 impact, cutting in Node. He okayed the 1 point, 2 cards and typo ideas in chat. These are new here:
 
-1. Skip button that uses up a try.
+1. Skip button (after the first play it jumps straight to clip 2).
 2. 1 guess card instead of 3 when the quiz has under 12 songs.
 3. The 3 / 2 / 2 mix for the other cards.
 4. Artist photo when Deezer matched the wrong album.
