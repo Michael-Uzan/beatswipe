@@ -7,7 +7,7 @@ before it reaches you.
 
 **Status:** phase 4 — playable template quiz, no AI yet. Import a playlist, generate a 10-card quiz from templates
 plus [reviewed anchor facts](docs/anchors.md) and [real places](docs/places.md), answer each card (graded with an explanation), then get a summary.
-Up to two of the cards play a clip and ask for the song title.
+Up to three of the cards play a clip and ask for the song title.
 
 ## Run it locally
 
@@ -169,8 +169,9 @@ radio from Wikipedia, else cover count or YouTube views) and the try you got it 
 imported before view counts need a re-import to get the views line.
 
 A quiz gets 3 guess cards with 12+ songs, otherwise 1, and fewer if no good clip turns up. No other card names those
-songs. The clips are cut from Deezer's 30s preview when the quiz is built and kept in Mongo. Deezer's terms on
-saving clips aren't checked yet, so that needs doing before any public launch.
+songs. The clips are cut from Deezer's 30s preview when the quiz is built and kept in Mongo. Deezer's
+[guidelines](https://developers.deezer.com/guidelines) don't allow storing audio, so this is a local demo only: a public
+version needs their written permission or songs licensed for it.
 
 ### Summary
 

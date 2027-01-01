@@ -81,7 +81,10 @@ the version in config makes songs get cut again. No expiry.
 **Rule change:** phase 2 said previews are not stored. New rule for `data-privacy.md`: at most two short clips per
 song (1.7 and 2.3 seconds), never the preview or its link, and no clips in git.
 
-**Open risk:** Deezer's terms on saving clips are not checked. Fine for local use, check before any public launch.
+**Deezer's terms don't allow saving clips,** and we found no exception for local or learning use. Their
+[developer guidelines](https://developers.deezer.com/guidelines) say: "Local Storage/Offline Storage of audio data is
+strictly forbidden." So this is a local demo only. Any public version needs Deezer's written permission or songs licensed
+for it.
 
 ## API
 
