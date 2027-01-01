@@ -21,6 +21,7 @@ const CONTEXT: BuildQuizContext = {
   history: { recent: [] },
   comparisons: [],
   playlistLengthsSec: [],
+  guesses: [],
 };
 
 describe('buildQuiz', () => {

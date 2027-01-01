@@ -1,7 +1,8 @@
-import type { Topic } from '@beatswipe/shared';
+import { REVEAL_NOTE } from '@beatswipe/shared';
+import type { RevealNote, Topic } from '@beatswipe/shared';
 
 import { PLACES } from '../../config/places.config';
-import { DISTANCE_KIND } from '../../consts/arrange.consts';
+import { DISTANCE_KIND, DYK_TIER } from '../../consts/arrange.consts';
 import type { ArrangeItem, DykCandidate } from '../../types/arrange.types';
 import type { DidYouKnow, Rng } from '../../types/templates.types';
 import { spoilsOthers } from './spoilers';
@@ -73,8 +74,16 @@ function addTeasers(items: ArrangeItem[], slots: Slot[], rng: Rng): Slot[] {
   });
 }
 
+function noteOf({ tier }: DykCandidate): RevealNote {
+  if (tier === DYK_TIER.clue) {
+    return REVEAL_NOTE.hint;
+  }
+
+  return tier === DYK_TIER.teaser ? REVEAL_NOTE.teaser : REVEAL_NOTE.fact;
+}
+
 export function toDidYouKnow(slot: Slot): DidYouKnow | null {
-  return slot ? { text: slot.text, sourceUrl: slot.sourceUrl } : null;
+  return slot ? { text: slot.text, sourceUrl: slot.sourceUrl, kind: noteOf(slot) } : null;
 }
 
 // Cards are in final order. `planted` is the clue, forced onto its host slot.

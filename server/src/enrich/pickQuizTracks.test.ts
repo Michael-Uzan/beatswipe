@@ -23,6 +23,7 @@ function video(
     rawTitle: 'x',
     channelTitle: 'ch',
     durationSec: 200,
+    viewCount: null,
     artist: 'A',
     title: 'T',
     releaseYear: null,

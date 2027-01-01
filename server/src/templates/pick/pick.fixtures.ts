@@ -1,5 +1,5 @@
 import { CARD_FORMAT, TOPIC } from '@beatswipe/shared';
-import type { CardFormat, Topic } from '@beatswipe/shared';
+import type { Topic } from '@beatswipe/shared';
 
 import { TEMPLATES } from '../../config/templates.config';
 import { CHECK_ID, DIFFICULTY } from '../../consts/templates.consts';
@@ -29,8 +29,11 @@ function itemAt<T>(items: readonly T[], index: number): T {
 
 export const NO_HISTORY: PlayHistory = { recent: [] };
 
+// The mix of a quiz without guess cards.
+export const PLAIN_MIX = TEMPLATES.cardMixes[0];
+
 interface FindingSpec {
-  format?: CardFormat;
+  format?: CardAnswer['format'];
   truth?: boolean;
   topic?: Topic;
   near?: boolean;
@@ -38,7 +41,7 @@ interface FindingSpec {
   tracks?: number[];
 }
 
-function answerOf(format: CardFormat, truth: boolean): CardAnswer {
+function answerOf(format: CardAnswer['format'], truth: boolean): CardAnswer {
   if (format === CARD_FORMAT.swipe) {
     return { format, truth };
   }
@@ -71,10 +74,10 @@ export function pickFinding(index: number, spec: FindingSpec = {}): Finding {
 
 // A pool with more of every format than a quiz needs: 8 swipe, 5 single, 4 multi.
 export function richFindings(start = 0): Finding[] {
-  const formats: CardFormat[] = [
-    ...Array<CardFormat>(8).fill(CARD_FORMAT.swipe),
-    ...Array<CardFormat>(5).fill(CARD_FORMAT.single),
-    ...Array<CardFormat>(4).fill(CARD_FORMAT.multi),
+  const formats: CardAnswer['format'][] = [
+    ...Array<CardAnswer['format']>(8).fill(CARD_FORMAT.swipe),
+    ...Array<CardAnswer['format']>(5).fill(CARD_FORMAT.single),
+    ...Array<CardAnswer['format']>(4).fill(CARD_FORMAT.multi),
   ];
   const findings = formats.map((format, offset) =>
     pickFinding(start + offset, { format, near: offset % 5 === 1 }),
@@ -85,17 +88,17 @@ export function richFindings(start = 0): Finding[] {
 
 // Exactly one quiz worth: 5 swipe (3 true, 2 false), 3 single, 2 multi.
 export function exactQuiz(start = 0): Finding[] {
-  const formats: CardFormat[] = [
-    ...Array<CardFormat>(5).fill(CARD_FORMAT.swipe),
-    ...Array<CardFormat>(3).fill(CARD_FORMAT.single),
-    ...Array<CardFormat>(2).fill(CARD_FORMAT.multi),
+  const formats: CardAnswer['format'][] = [
+    ...Array<CardAnswer['format']>(5).fill(CARD_FORMAT.swipe),
+    ...Array<CardAnswer['format']>(3).fill(CARD_FORMAT.single),
+    ...Array<CardAnswer['format']>(2).fill(CARD_FORMAT.multi),
   ];
   const findings = formats.map((format, offset) => pickFinding(start + offset, { format }));
 
   return findings;
 }
 
-export function formatCounts(findings: Finding[]): Record<CardFormat, number> {
+export function formatCounts(findings: Finding[]): Record<CardAnswer['format'], number> {
   const counts = { swipe: 0, single: 0, multi: 0 };
   for (const finding of findings) {
     counts[finding.answer.format] += 1;

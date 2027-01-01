@@ -27,6 +27,7 @@ export function fakePlaylistVideo(overrides: Partial<PlaylistVideo> = {}): Playl
     channelTitle: 'JohnnyCashVEVO',
     description: '',
     durationSec: 218,
+    viewCount: null,
   };
 
   return { ...base, ...overrides };

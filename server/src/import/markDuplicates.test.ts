@@ -18,6 +18,7 @@ function video(videoId: string, position: number, match: Partial<VideoMatch> = {
     rawTitle: 'Johnny Cash - Hurt',
     channelTitle: 'ch',
     durationSec: 216,
+    viewCount: null,
     artist: 'Johnny Cash',
     title: 'Hurt',
     releaseYear: null,

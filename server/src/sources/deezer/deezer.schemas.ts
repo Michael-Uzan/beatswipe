@@ -23,6 +23,17 @@ export const deezerTrackResponseSchema = z.object({
   release_date: z.string().optional(),
 });
 
+export const deezerMediaTrackSchema = z.object({
+  preview: z.string().nullish(),
+  album: z.object({ id: z.number().int(), title: z.string(), cover_big: z.string().nullish() }),
+  artist: z.object({ picture_big: z.string().nullish() }),
+});
+
+export const deezerAlbumSchema = z.object({
+  record_type: z.string(),
+  artist: z.object({ name: z.string() }),
+});
+
 export const deezerErrorBodySchema = z.object({ error: z.object({ code: z.number() }) });
 
 // The cached shape of a search result (what withDeezerCache stores).

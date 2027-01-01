@@ -42,7 +42,13 @@ export const TEMPLATES = {
     [CHECK_ID.hiddenGem]: 'rank',
   } as Partial<Record<CheckId, string>>,
   cardsPerQuiz: 10,
-  formatCounts: { swipe: 5, single: 3, multi: 2 },
+  // Index = number of guess cards; the rest of the quiz is filled with these.
+  cardMixes: [
+    { cards: 10, formats: { swipe: 5, single: 3, multi: 2 } },
+    { cards: 9, formats: { swipe: 5, single: 2, multi: 2 } },
+    { cards: 8, formats: { swipe: 4, single: 2, multi: 2 } },
+    { cards: 7, formats: { swipe: 3, single: 2, multi: 2 } },
+  ],
   maxAnchorCards: 3,
   maxCardsPerTrack: 3,
   maxCardsPerTopic: 3,

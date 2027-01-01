@@ -1,7 +1,8 @@
 # BeatSwipe
 
 A music quiz built from a YouTube playlist. Paste a playlist link, the server builds a 10-card quiz about those
-songs (swipe true/false, single choice, multi select), and grades each answer with an explanation and evidence.
+songs (swipe true/false, single choice, multi select, and "guess the song" from a 2-second clip), and grades each
+answer with an explanation and evidence.
 About a third of the cards come from deterministic templates, the rest from Claude running in a bounded tool
 loop. Design: [docs/superpowers/specs/2026-12-16-playlist-quiz-design.md](docs/superpowers/specs/2026-12-16-playlist-quiz-design.md).
 
@@ -16,7 +17,7 @@ ESLint (flat, strictTypeChecked) + Prettier · knip · tsx · docker compose. Fr
 shared/src/     schemas/ types/ consts/ — used by server and (later) frontend
 server/src/
   app/          express app, startup, error middleware
-  routes/       *.routes.ts
+  routes/       *.routes.ts (quiz: generate, answer, guess, cards/:cardId/clips/:n, summary)
   sources/      one folder per external API: http/ (fetchJson, throttle), youtube/, deezer/, musicbrainz/,
                 getsongbpm/, wikipedia/, lrclib/ (+ cache decorators)
   import/       playlist url, title parsing, Deezer matcher, importPlaylist, manualMatch
@@ -25,9 +26,10 @@ server/src/
                 fingerprint, toQuizTrack
   places/       distances held against real places: buildComparisons, findComparison (data in config/places/)
   quiz/         buildQuiz, arrange/ (clues, did-you-know), generateQuiz, answerCard, gradeAnswer, summarizeQuiz
+  guess/        "guess the song" card: pick songs, cut clips (audio/), blanks, check guesses, reveal facts
   prescan/ agent/ verify/ pool/   (later phases; prescan moved to phase 5)
   cache/        redis key-value store, readThrough, key builders
-  db/           mongo stores (tracks, playlists, quizzes) behind interfaces + fakes, indexes
+  db/           mongo stores (tracks, playlists, quizzes, guessSongs) behind interfaces + fakes, indexes
   config/       *.config.ts — tuning (timeouts, ratios, TTLs)
   consts/       *.consts.ts — fixed value sets
   types/        *.types.ts

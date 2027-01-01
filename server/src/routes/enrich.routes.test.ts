@@ -31,6 +31,7 @@ function playlist(): NewPlaylist {
     rawTitle: 'Johnny Cash - Hurt',
     channelTitle: 'Johnny Cash',
     durationSec: 216,
+    viewCount: null,
     artist: 'Johnny Cash',
     title: 'Hurt',
     releaseYear: null,

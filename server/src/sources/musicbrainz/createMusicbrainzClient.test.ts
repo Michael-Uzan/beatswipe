@@ -2,7 +2,16 @@ import { describe, expect, it } from 'vitest';
 
 import { countingThrottle, fakeHttp, ok, type FakeReply } from '../http/fakeHttp';
 import { createMusicbrainzClient } from './createMusicbrainzClient';
-import { busyBody, daftIsrcBody, daftRecordingBody, notFoundBody } from './musicbrainz.fixtures';
+import {
+  busyBody,
+  daftIsrcBody,
+  daftRecordingBody,
+  linkedRecordingBody,
+  notFoundBody,
+  release,
+  releasesBody,
+  workBody,
+} from './musicbrainz.fixtures';
 import { MusicbrainzError } from './MusicbrainzError';
 
 function setup(replies: Array<FakeReply | Error>) {
@@ -98,5 +107,147 @@ describe('createMusicbrainzClient', () => {
       .catch((caught: unknown) => caught);
 
     expect(String(error)).not.toContain('GBDUW0000059');
+  });
+});
+
+describe('createMusicbrainzClient firstAlbum', () => {
+  async function albumFrom(releases: ReturnType<typeof release>[]) {
+    const { client } = setup([ok(releasesBody(releases))]);
+
+    return client.firstAlbum('rec1', 'Johnny Cash');
+  }
+
+  it('picks the earliest dated album, not the first listed', async () => {
+    const { client, urls } = setup([
+      ok(
+        releasesBody([
+          release({ title: 'Later', date: '2003-01-01' }),
+          release({ title: 'Undated' }),
+          release({ title: 'Blank', date: '' }),
+          release({ title: 'First', date: '2002' }),
+        ]),
+      ),
+    ]);
+
+    await expect(client.firstAlbum('rec1', 'Johnny Cash')).resolves.toBe('First');
+    expect(urls).toEqual([
+      'https://musicbrainz.org/ws/2/release?recording=rec1&type=album&status=official' +
+        '&inc=release-groups+artist-credits&limit=100&offset=0&fmt=json',
+    ]);
+  });
+
+  it('never calls a single, a compilation or a tribute the first album', async () => {
+    const releases = [
+      release({ title: 'Single', date: '1990', type: 'Single' }),
+      release({ title: 'Hits', date: '1991', secondary: ['Compilation'] }),
+      release({ title: 'Tribute', date: '1992', artist: 'Various Artists' }),
+    ];
+
+    await expect(albumFrom(releases)).resolves.toBeNull();
+  });
+
+  it('matches the artist despite case and accents', async () => {
+    const { client } = setup([ok(releasesBody([release({ date: '2002', artist: 'Beyoncé' })]))]);
+
+    await expect(client.firstAlbum('rec1', 'BEYONCE')).resolves.toBe('American IV');
+  });
+
+  it('does not match every symbol-only artist name to each other', async () => {
+    const { client } = setup([ok(releasesBody([release({ date: '2002', artist: '???' })]))]);
+
+    await expect(client.firstAlbum('rec1', '!!!')).resolves.toBeNull();
+  });
+
+  it('finds the earliest album when it is only on page 2', async () => {
+    const { client, urls } = setup([
+      ok(releasesBody([release({ title: 'Reissue', date: '2005' })], 101)),
+      ok(releasesBody([release({ title: 'Original', date: '1994' })], 101)),
+    ]);
+
+    await expect(client.firstAlbum('rec1', 'Johnny Cash')).resolves.toBe('Original');
+    expect(urls).toHaveLength(2);
+    expect(urls[1]).toContain('&offset=100&');
+  });
+
+  it('does not ask for an empty second page at exactly 100 releases', async () => {
+    const { client, urls } = setup([ok(releasesBody([release({ date: '2002' })], 100))]);
+
+    await expect(client.firstAlbum('rec1', 'Johnny Cash')).resolves.toBe('American IV');
+    expect(urls).toHaveLength(1);
+  });
+
+  it('reads all three pages at 300 releases, each through the throttle', async () => {
+    const page = ok(releasesBody([release({ date: '2002' })], 300));
+    const { client, urls, counter } = setup([page, page, page]);
+
+    await expect(client.firstAlbum('rec1', 'Johnny Cash')).resolves.toBe('American IV');
+    expect(urls).toHaveLength(3);
+    expect(urls[2]).toContain('&offset=200&');
+    expect(counter.count).toBe(3);
+  });
+
+  it('gives up after one request when there are too many releases to read', async () => {
+    const { client, urls } = setup([ok(releasesBody([release({ date: '2002' })], 301))]);
+
+    await expect(client.firstAlbum('rec1', 'Johnny Cash')).resolves.toBeNull();
+    expect(urls).toHaveLength(1);
+  });
+
+  it('fails instead of guessing from page 1 when page 2 fails', async () => {
+    const { client } = setup([
+      ok(releasesBody([release({ date: '2002' })], 101)),
+      { status: 404, body: notFoundBody },
+    ]);
+
+    await expect(client.firstAlbum('rec1', 'Johnny Cash')).rejects.toBeInstanceOf(MusicbrainzError);
+  });
+
+  it('fails on a malformed body instead of reporting no album', async () => {
+    const { client } = setup([ok({ releases: [] })]);
+
+    await expect(client.firstAlbum('rec1', 'x')).rejects.toBeInstanceOf(MusicbrainzError);
+  });
+});
+
+describe('createMusicbrainzClient coverCount', () => {
+  it('counts only covers of the first performed work', async () => {
+    const { client, urls, counter } = setup([
+      ok(linkedRecordingBody([{ id: 'other', type: 'medley' }, { id: 'work1' }, { id: 'work2' }])),
+      ok(
+        workBody([
+          { attributes: ['cover'] },
+          { attributes: ['live', 'cover'] },
+          { attributes: ['live'] },
+          {},
+          { type: 'arrangement', attributes: ['cover'] },
+        ]),
+      ),
+    ]);
+
+    await expect(client.coverCount('rec1')).resolves.toBe(2);
+    expect(urls[1]).toBe('https://musicbrainz.org/ws/2/work/work1?inc=recording-rels&fmt=json');
+    expect(counter.count).toBe(2);
+  });
+
+  it('a work nobody covered is 0, not unknown', async () => {
+    const { client } = setup([ok(linkedRecordingBody([{ id: 'work1' }])), ok(workBody([{}]))]);
+
+    await expect(client.coverCount('rec1')).resolves.toBe(0);
+  });
+
+  it('is unknown, not 0, without a linked work', async () => {
+    const { client, urls } = setup([ok(linkedRecordingBody([]))]);
+
+    await expect(client.coverCount('rec1')).resolves.toBeNull();
+    expect(urls).toHaveLength(1);
+  });
+
+  it('fails on a work body without relations instead of reporting 0', async () => {
+    const { client } = setup([
+      ok(linkedRecordingBody([{ id: 'work1' }])),
+      ok({ id: 'work1', title: 'Hurt' }),
+    ]);
+
+    await expect(client.coverCount('rec1')).rejects.toBeInstanceOf(MusicbrainzError);
   });
 });

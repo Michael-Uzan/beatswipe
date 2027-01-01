@@ -21,5 +21,7 @@ export function withDeezerCache(client: DeezerClient, store: KeyValueStore): Dee
       }),
     // Not cached here: the date lands in the track document.
     getTrack: (deezerId) => client.getTrack(deezerId),
+    // Never cached: the preview link expires.
+    getMedia: (deezerId) => client.getMedia(deezerId),
   };
 }

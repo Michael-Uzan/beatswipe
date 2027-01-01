@@ -34,11 +34,13 @@ export function renderCard(finding: Finding, id: string, ctx: RenderContext): St
     topics: [finding.topic],
     origin: CARD_ORIGIN.template,
     anchorWorld: finding.anchorWorld,
+    guess: null,
   };
   const reveal: StoredCard['reveal'] = {
     ...revealAnswer(answer),
     explanation: fillSlots(wording.explanation, slots),
     didYouKnow: null,
+    song: null,
   };
   const stored: StoredCard = {
     card,

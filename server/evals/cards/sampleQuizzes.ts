@@ -23,7 +23,15 @@ export function sampleQuizzes(
     const playlistLengthsSec = playlist?.lengthsSec ?? [];
     const seed = `${CARDS_EVAL.seedPrefix}-${index + 1}`;
     const history = { recent: [] };
-    const ctx = { currentYear, seed, anchors, history, comparisons, playlistLengthsSec };
+    const ctx = {
+      currentYear,
+      seed,
+      anchors,
+      history,
+      comparisons,
+      playlistLengthsSec,
+      guesses: [],
+    };
     const quiz = buildQuizDetailed(tracks, ctx);
 
     return formatQuiz(quiz, anchors, `Quiz ${index + 1} (${seed})`);

@@ -1,8 +1,15 @@
-import { API_ERROR_CODE } from '@beatswipe/shared';
+import { API_ERROR_CODE, REVEAL_NOTE } from '@beatswipe/shared';
 import { describe, expect, it } from 'vitest';
 
 import { gradeAnswer } from './gradeAnswer';
-import { MULTI_ABCD, MULTI_AC, SINGLE_B, storedCard, SWIPE_TRUE } from './quiz.fixtures';
+import {
+  GUESS_ZOMBIE,
+  MULTI_ABCD,
+  MULTI_AC,
+  SINGLE_B,
+  storedCard,
+  SWIPE_TRUE,
+} from './quiz.fixtures';
 
 describe('gradeAnswer', () => {
   it('a swipe is correct when it matches the truth', () => {
@@ -49,6 +56,15 @@ describe('gradeAnswer', () => {
     );
   });
 
+  it('a guess card cannot be answered here, so its tries cannot be skipped', () => {
+    const card = storedCard('c1', GUESS_ZOMBIE);
+    const wrongType: unknown = expect.objectContaining({ code: API_ERROR_CODE.wrongAnswerType });
+
+    expect(() => gradeAnswer(card, true)).toThrow(wrongType);
+    expect(() => gradeAnswer(card, 'Zombie')).toThrow(wrongType);
+    expect(() => gradeAnswer(card, ['Zombie'])).toThrow(wrongType);
+  });
+
   it('the reveal carries the stored explanation and did-you-know', () => {
     const reveal = gradeAnswer(storedCard('c1', SINGLE_B), 'b');
 
@@ -57,7 +73,8 @@ describe('gradeAnswer', () => {
       correctAnswer: 'b',
       correctOptionIds: [],
       explanation: 'Because c1.',
-      didYouKnow: { text: 'Fact c1.', sourceUrl: null },
+      didYouKnow: { text: 'Fact c1.', sourceUrl: null, kind: REVEAL_NOTE.fact },
+      song: null,
     });
   });
 });

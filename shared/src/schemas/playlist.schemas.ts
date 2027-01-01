@@ -40,6 +40,8 @@ export const importedVideoSchema = z
     rawTitle: z.string(),
     channelTitle: z.string(),
     durationSec: z.number().int().min(0),
+    // Playlists stored before view counts have none.
+    viewCount: z.number().int().min(0).nullable().default(null),
     artist: z.string().min(1),
     title: z.string().min(1),
     releaseYear: z.number().int().nullable(),

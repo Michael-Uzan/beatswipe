@@ -41,6 +41,7 @@ export function contextFor(tracks: QuizTrack[], seed: string): BuildQuizContext 
     history: { recent: [] },
     comparisons: COMPARISONS,
     playlistLengthsSec,
+    guesses: [],
   };
 }
 

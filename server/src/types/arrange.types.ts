@@ -1,5 +1,6 @@
 import type { DYK_TIER } from '../consts/arrange.consts';
 import type { Anchor } from './anchor.types';
+import type { HiddenSong } from './guess.types';
 import type { Comparison } from './place.types';
 import type { CardFact, Finding, QuizTrack, Rng, StoredCard } from './templates.types';
 
@@ -41,6 +42,7 @@ export interface ArrangeContext {
   playlistLengthsSec: number[];
   currentYear: number;
   rng: Rng;
+  hidden: HiddenSong[];
 }
 
 // An arranged card with the did-you-know candidate that was picked for it.

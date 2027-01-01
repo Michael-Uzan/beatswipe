@@ -4,9 +4,9 @@ import type { AnswerValue, Reveal } from '@beatswipe/shared';
 import { AppError } from '../app/AppError';
 import { API_ERROR_MESSAGE } from '../consts/apiError.consts';
 import { HTTP_STATUS } from '../consts/http.consts';
-import type { CardAnswer, StoredCard } from '../types/templates.types';
+import type { StoredAnswer, StoredCard } from '../types/templates.types';
 
-function wrongAnswerType(): AppError {
+export function wrongAnswerType(): AppError {
   return new AppError(
     API_ERROR_CODE.wrongAnswerType,
     HTTP_STATUS.badRequest,
@@ -22,7 +22,11 @@ function sameSet(picked: string[], correct: string[]): boolean {
   return same;
 }
 
-function isCorrect(cardAnswer: CardAnswer, answer: AnswerValue): boolean {
+function isCorrect(cardAnswer: StoredAnswer, answer: AnswerValue): boolean {
+  // Guess cards are graded try by try on their own route.
+  if (cardAnswer.format === CARD_FORMAT.guess) {
+    throw wrongAnswerType();
+  }
   if (cardAnswer.format === CARD_FORMAT.swipe) {
     if (typeof answer !== 'boolean') {
       throw wrongAnswerType();
@@ -47,5 +51,5 @@ function isCorrect(cardAnswer: CardAnswer, answer: AnswerValue): boolean {
 export function gradeAnswer(stored: StoredCard, answer: AnswerValue): Reveal {
   const correct = isCorrect(stored.answer, answer);
 
-  return { correct, ...stored.reveal };
+  return { correct, ...stored.reveal, song: null };
 }

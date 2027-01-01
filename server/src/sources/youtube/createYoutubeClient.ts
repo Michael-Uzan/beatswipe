@@ -56,6 +56,10 @@ function parseBody<T>(response: JsonResponse, schema: ZodType<T>, label: string)
   return parsed.data;
 }
 
+function toViewCount(raw: string | undefined): number | null {
+  return raw !== undefined && /^\d+$/.test(raw) ? Number(raw) : null;
+}
+
 export function createYoutubeClient(config: YoutubeClientConfig): YoutubeClient {
   async function get(path: string, params: Record<string, string>): Promise<JsonResponse> {
     const url = new URL(`${YOUTUBE.baseUrl}/${path}`);
@@ -87,7 +91,10 @@ export function createYoutubeClient(config: YoutubeClientConfig): YoutubeClient 
   }
 
   async function fetchVideos(ids: string[]): Promise<Map<string, YoutubeVideo>> {
-    const response = await get('videos', { part: 'snippet,contentDetails', id: ids.join(',') });
+    const response = await get('videos', {
+      part: 'snippet,contentDetails,statistics',
+      id: ids.join(','),
+    });
     const body = parseBody(response, videosResponseSchema, 'YouTube videos');
     const entries = body.items.map((item): [string, YoutubeVideo] => [
       item.id,
@@ -97,6 +104,7 @@ export function createYoutubeClient(config: YoutubeClientConfig): YoutubeClient 
         channelTitle: item.snippet.channelTitle,
         description: item.snippet.description,
         durationSec: parseIsoDuration(item.contentDetails.duration),
+        viewCount: toViewCount(item.statistics?.viewCount),
       },
     ]);
 

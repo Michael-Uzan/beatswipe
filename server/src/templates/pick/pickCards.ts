@@ -4,7 +4,7 @@ import { TEMPLATES } from '../../config/templates.config';
 import { fingerprintOf } from '../fingerprint';
 import { fitsRules, isNear, RELAX_LEVELS } from './pickRules';
 import { isSeatFirst, takeMultiFirst, takeSeatFirst } from './seatFirst';
-import type { Finding, PlayHistory, Rng } from '../../types/templates.types';
+import type { CardMix, Finding, PlayHistory, Rng } from '../../types/templates.types';
 import type { RuleLevel } from './pickRules';
 
 export interface PickResult {
@@ -37,85 +37,94 @@ function freshThenStale(findings: Finding[], history: PlayHistory): Finding[][] 
   return [fresh, stale];
 }
 
-function take(pool: Finding[], picked: Finding[], level: RuleLevel, wanted: number): void {
+function take(pool: Finding[], picked: Finding[], level: RuleLevel, mix: CardMix): void {
   for (const finding of pool) {
-    if (picked.length >= wanted) {
+    if (picked.length >= mix.cards) {
       return;
     }
-    if (fitsRules(picked, finding, level)) {
+    if (fitsRules(picked, finding, level, mix)) {
       picked.push(finding);
     }
   }
 }
 
 // Near misses go in first so the quiz gets its 2 before obvious cards fill the formats.
-function takeNearFirst(pool: Finding[], picked: Finding[], level: RuleLevel): void {
+function takeNearFirst(pool: Finding[], picked: Finding[], level: RuleLevel, mix: CardMix): void {
   for (const finding of pool) {
     const nearPicked = picked.filter(isNear).length;
     if (nearPicked >= TEMPLATES.nearMissCards.min) {
       return;
     }
-    if (isNear(finding) && fitsRules(picked, finding, level)) {
+    if (isNear(finding) && fitsRules(picked, finding, level, mix)) {
       picked.push(finding);
     }
   }
 }
 
 // Filled in order: multi cards, the seat-first kinds, then near misses and the rest.
-function fill(pools: Finding[][], wanted: Finding[]): Finding[] {
+function fill(pools: Finding[][], wanted: Finding[], mix: CardMix): Finding[] {
   const picked: Finding[] = [];
-  takeMultiFirst(pools, picked, wanted);
-  takeSeatFirst(wanted, picked);
+  takeMultiFirst(pools, picked, wanted, mix);
+  takeSeatFirst(wanted, picked, mix);
   for (const level of RELAX_LEVELS) {
     for (const pool of pools) {
-      takeNearFirst(pool, picked, level);
-      take(pool, picked, level, TEMPLATES.cardsPerQuiz);
+      takeNearFirst(pool, picked, level, mix);
+      take(pool, picked, level, mix);
     }
   }
 
   return picked;
 }
 
-// Card count first, then multi cards, then how much of the 5/3/2 mix is met.
-function scoreOf(picked: Finding[]): number[] {
-  const met = Object.entries(TEMPLATES.formatCounts).map(([format, target]) =>
+// Card count first, then multi cards, then how much of the format mix is met.
+function scoreOf(picked: Finding[], mix: CardMix): number[] {
+  const met = Object.entries(mix.formats).map(([format, target]) =>
     Math.min(target, picked.filter((finding) => finding.answer.format === format).length),
   );
   const multis = picked.filter((finding) => finding.answer.format === CARD_FORMAT.multi).length;
-  const mix = met.reduce((sum, count) => sum + count, 0);
+  const metCount = met.reduce((sum, count) => sum + count, 0);
 
-  return [picked.length, Math.min(multis, TEMPLATES.formatCounts.multi), mix];
+  return [picked.length, Math.min(multis, mix.formats.multi), metCount];
 }
 
-function isWorse(picked: Finding[], other: Finding[]): boolean {
-  const theirs = scoreOf(other);
+function isWorse(picked: Finding[], other: Finding[], mix: CardMix): boolean {
+  const theirs = scoreOf(other, mix);
 
-  return scoreOf(picked).some((score, index) => score < (theirs[index] ?? 0));
+  return scoreOf(picked, mix).some((score, index) => score < (theirs[index] ?? 0));
 }
 
 // A seat-first card never costs the quiz a card or its format mix.
-function fillWithSeats(pools: Finding[][]): Finding[] {
+function fillWithSeats(pools: Finding[][], mix: CardMix): Finding[] {
   const [fresh = []] = pools;
   const wanted = fresh.filter(isSeatFirst);
-  const seated = fill(pools, wanted);
+  const seated = fill(pools, wanted, mix);
   if (wanted.length === 0) {
     return seated;
   }
   // What the quiz would be with nothing seated early, and with no such card at all.
-  const plain = fill(pools, []);
+  const plain = fill(pools, [], mix);
   const without = fill(
     pools.map((pool) => pool.filter((finding) => !isSeatFirst(finding))),
     [],
+    mix,
   );
 
-  return [plain, without].reduce((best, other) => (isWorse(best, other) ? other : best), seated);
+  return [plain, without].reduce(
+    (best, other) => (isWorse(best, other, mix) ? other : best),
+    seated,
+  );
 }
 
-export function pickCards(findings: Finding[], history: PlayHistory, rng: Rng): PickResult {
-  const picked = fillWithSeats(freshThenStale(rng.shuffle(findings), history));
+export function pickCards(
+  findings: Finding[],
+  history: PlayHistory,
+  rng: Rng,
+  mix: CardMix,
+): PickResult {
+  const picked = fillWithSeats(freshThenStale(rng.shuffle(findings), history), mix);
   const result: PickResult = {
     picked: rng.shuffle(picked),
-    partial: picked.length < TEMPLATES.cardsPerQuiz,
+    partial: picked.length < mix.cards,
   };
 
   return result;

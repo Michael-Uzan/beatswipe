@@ -2,7 +2,14 @@ export { API_ERROR_CODE } from './consts/apiError.consts';
 export { ENRICH_SOURCE, SOURCE_OUTCOME } from './consts/enrich.consts';
 export { MATCH_STATUS, MATCH_VIA } from './consts/match.consts';
 export { PARSE_RULE } from './consts/parseRule.consts';
-export { ANCHOR_WORLD, CARD_FORMAT, CARD_ORIGIN, TOPIC } from './consts/quiz.consts';
+export {
+  ANCHOR_WORLD,
+  CARD_FORMAT,
+  CARD_ORIGIN,
+  GUESS_STATUS,
+  REVEAL_NOTE,
+  TOPIC,
+} from './consts/quiz.consts';
 export { PLAYLIST_SOURCE } from './consts/source.consts';
 export { apiErrorBodySchema } from './schemas/apiError.schemas';
 export { enrichPlaylistResponseSchema } from './schemas/enrich.schemas';
@@ -16,6 +23,8 @@ export {
   answerRequestSchema,
   generateQuizRequestSchema,
   generateQuizResponseSchema,
+  guessRequestSchema,
+  guessResponseSchema,
   quizCardSchema,
   quizSummaryResponseSchema,
   revealSchema,
@@ -50,9 +59,15 @@ export type {
   CardOrigin,
   GenerateQuizRequest,
   GenerateQuizResponse,
+  GuessClue,
+  GuessRequest,
+  GuessResponse,
+  Impact,
   QuizCard,
   QuizSummaryResponse,
   QuizTrackListItem,
   Reveal,
+  RevealNote,
+  SongReveal,
   Topic,
 } from './types/quiz.types';

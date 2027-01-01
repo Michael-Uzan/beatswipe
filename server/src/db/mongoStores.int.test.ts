@@ -26,6 +26,7 @@ function video(videoId: string): ImportedVideo {
     rawTitle: 'x',
     channelTitle: 'ch',
     durationSec: 200,
+    viewCount: null,
     artist: 'A',
     title: 'T',
     releaseYear: null,

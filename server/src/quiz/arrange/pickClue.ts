@@ -1,4 +1,5 @@
 import { CLUE_HOST_SLOTS, PROTECTED_TIER_MAX } from '../../consts/arrange.consts';
+import { candidateNamesHidden } from '../../guess/hideSongs';
 import type { ArrangeContext, ArrangeItem, Clue, DykCandidate } from '../../types/arrange.types';
 import { clueFor } from './clues';
 import { spoilsOthers } from './spoilers';
@@ -46,7 +47,11 @@ export function planClue(
   for (const payoff of order) {
     const finding = items[payoff]?.finding;
     const clue = finding ? clueFor(finding, ctx.tracks, ctx.rng, ctx.currentYear) : null;
-    if (!clue || spoilsOthers(clue.touches, items, [payoff])) {
+    if (
+      !clue ||
+      candidateNamesHidden(clue, ctx.hidden) ||
+      spoilsOthers(clue.touches, items, [payoff])
+    ) {
       continue;
     }
     const rest = items.map((_, index) => index).filter((index) => index !== payoff);

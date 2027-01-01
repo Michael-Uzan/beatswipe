@@ -13,6 +13,7 @@ import type { Finding, Wording } from '../../types/templates.types';
 import { MEASURE_UNIT } from '../../consts/anchor.consts';
 import { CHECK_ID } from '../../consts/templates.consts';
 import { ANCHOR_WORDING, SONG_WORDING } from './allWording';
+import { LYRICS_WORDING } from './lyrics.wording.consts';
 
 const SEEDS = ['seed-1', 'seed-2', 'seed-3', 'seed-4', 'seed-5', 'seed-6'];
 
@@ -114,6 +115,15 @@ describe('wording tables', () => {
     expect(counted).toEqual([]);
     expect(Object.keys(CHECK_ID)).not.toContain('fewWords');
     expect(Object.values(MEASURE_UNIT)).not.toContain('different words in its chorus');
+  });
+
+  it('no lyrics prompt leaves the player guessing that the quote is a chorus', () => {
+    const entries = Object.values(LYRICS_WORDING).flatMap((formats) => Object.values(formats));
+
+    expect(entries.length).toBeGreaterThan(0);
+    for (const prompt of entries.flatMap((wording) => wording.prompts)) {
+      expect(prompt).toMatch(/chorus lyrics/i);
+    }
   });
 
   it('every generation prompt states the birth years', () => {

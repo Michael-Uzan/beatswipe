@@ -101,7 +101,8 @@ describe('quiz guard: sound facts', () => {
       const multis = arranged.filter(({ stored }) => stored.card.format === CARD_FORMAT.multi);
 
       return (
-        arranged.length !== TEMPLATES.cardsPerQuiz || multis.length !== TEMPLATES.formatCounts.multi
+        arranged.length !== TEMPLATES.cardsPerQuiz ||
+        multis.length !== TEMPLATES.cardMixes[0].formats.multi
       );
     });
 

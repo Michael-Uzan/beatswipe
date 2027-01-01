@@ -20,6 +20,7 @@ import { buildComparisons } from '../places/buildComparisons';
 import { sleep } from '../utils/async.utils';
 import { redactUrl } from '../utils/redactUrl.utils';
 import { buildEnrichDeps } from './buildEnrichDeps';
+import { buildGuessDeps } from './buildGuessDeps';
 import { buildImportDeps } from './buildImportDeps';
 import { createApp } from './createApp';
 
@@ -71,6 +72,7 @@ function buildServices(deps: StartDeps, mongo: MongoClient, redis: RedisClientTy
   const quizDeps = {
     enrich: enrichDeps,
     quizzes: createQuizStore(db),
+    guess: buildGuessDeps({ db, fetch: deps.fetch, enrich: enrichDeps }),
     anchors: loadAnchors(),
     comparisons: buildComparisons(loadPlaces()),
     newSeed: () => randomUUID(),

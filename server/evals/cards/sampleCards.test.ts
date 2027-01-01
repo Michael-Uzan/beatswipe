@@ -83,6 +83,7 @@ describe('formatQuiz', () => {
     history: { recent: [] },
     comparisons: [],
     playlistLengthsSec: [],
+    guesses: [],
   });
   const lines = formatQuiz(quiz, [], 'Quiz 1').split('\n');
 

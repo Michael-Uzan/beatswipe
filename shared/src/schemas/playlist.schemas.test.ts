@@ -87,4 +87,10 @@ describe('playlist schemas', () => {
     expect(importPlaylistResponseSchema.safeParse(noId).success).toBe(false);
     expect(importPlaylistResponseSchema.safeParse(noSummary).success).toBe(false);
   });
+
+  it('still loads a video stored without a view count, as unknown', () => {
+    const parsed = importPlaylistResponseSchema.parse(response([video]));
+
+    expect(parsed.videos[0]?.viewCount).toBeNull();
+  });
 });

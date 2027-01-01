@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { answerRequestSchema, quizCardSchema, revealSchema } from './quiz.schemas';
+import {
+  answerRequestSchema,
+  generateQuizResponseSchema,
+  guessRequestSchema,
+  quizCardSchema,
+  revealSchema,
+} from './quiz.schemas';
 
 const swipeCard = {
   id: 'c1',
@@ -11,6 +17,7 @@ const swipeCard = {
   topics: ['RELEASE_HISTORY'],
   origin: 'template',
   anchorWorld: null,
+  guess: null,
 };
 
 const singleCard = {
@@ -23,6 +30,16 @@ const singleCard = {
     { id: 'b', label: 'Track 2' },
   ],
   trackNumbers: [1, 2],
+};
+
+const guessCard = {
+  ...swipeCard,
+  id: 'c3',
+  format: 'guess',
+  text: 'Which song is this?',
+  trackNumbers: [],
+  topics: ['STORIES'],
+  guess: { triesLeft: 3, blanks: '______', clip: 1 },
 };
 
 describe('quizCardSchema', () => {
@@ -54,6 +71,31 @@ describe('quizCardSchema', () => {
     expect(quizCardSchema.safeParse(swipeWithOptions).success).toBe(false);
     expect(quizCardSchema.safeParse(singleWithoutOptions).success).toBe(false);
   });
+
+  it('a guess card has a clue and no options', () => {
+    const withOptions = { ...guessCard, options: singleCard.options };
+    const withoutClue = { ...guessCard, guess: null };
+
+    expect(quizCardSchema.safeParse(guessCard).success).toBe(true);
+    expect(quizCardSchema.safeParse(withOptions).success).toBe(false);
+    expect(quizCardSchema.safeParse(withoutClue).success).toBe(false);
+  });
+
+  it('a clue on a card that is not a guess card is rejected', () => {
+    const swipeWithClue = { ...swipeCard, guess: guessCard.guess };
+
+    expect(quizCardSchema.safeParse(swipeWithClue).success).toBe(false);
+  });
+});
+
+describe('generateQuizResponseSchema', () => {
+  it('rejects a song list, which would name the guess songs', () => {
+    const response = { quizId: 'q1', cards: [swipeCard], partial: false };
+    const tracks = [{ trackNumber: 1, artist: 'Cranberries', title: 'Zombie' }];
+
+    expect(generateQuizResponseSchema.safeParse(response).success).toBe(true);
+    expect(generateQuizResponseSchema.safeParse({ ...response, tracks }).success).toBe(false);
+  });
 });
 
 describe('answerRequestSchema', () => {
@@ -66,6 +108,18 @@ describe('answerRequestSchema', () => {
   });
 });
 
+describe('guessRequestSchema', () => {
+  it('accepts a skipped try but not an empty or over-long guess', () => {
+    const parse = (guess: string | null) => guessRequestSchema.safeParse({ cardId: 'c1', guess });
+
+    expect(parse(null).success).toBe(true);
+    expect(parse('Zombie').success).toBe(true);
+    expect(parse('').success).toBe(false);
+    expect(parse('   ').success).toBe(false);
+    expect(parse('z'.repeat(201)).success).toBe(false);
+  });
+});
+
 describe('revealSchema', () => {
   it('accepts a null didYouKnow', () => {
     const reveal = {
@@ -74,6 +128,7 @@ describe('revealSchema', () => {
       explanation: 'Track 3 is from 1994.',
       didYouKnow: null,
       correctOptionIds: null,
+      song: null,
     };
 
     expect(revealSchema.safeParse(reveal).success).toBe(true);
@@ -85,10 +140,13 @@ describe('revealSchema', () => {
       correctAnswer: true,
       explanation: 'Track 3 is from 1994, Track 5 from 2002.',
       correctOptionIds: null,
+      song: null,
     };
-    const withFact = { ...reveal, didYouKnow: { text: 'A fact.', sourceUrl: null } };
+    const withFact = { ...reveal, didYouKnow: { text: 'A fact.', sourceUrl: null, kind: 'fact' } };
+    const unlabelled = { ...reveal, didYouKnow: { text: 'A fact.', sourceUrl: null } };
 
     expect(revealSchema.safeParse(reveal).success).toBe(false);
     expect(revealSchema.safeParse(withFact).success).toBe(true);
+    expect(revealSchema.safeParse(unlabelled).success).toBe(false);
   });
 });

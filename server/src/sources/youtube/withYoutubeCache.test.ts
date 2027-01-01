@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { FakeKeyValueStore } from '../../cache/FakeKeyValueStore';
+import { youtubePlaylistKey } from '../../cache/cacheKeys';
 import { FakeYoutubeClient, fakePlaylistVideo } from './FakeYoutubeClient';
 import { withYoutubeCache } from './withYoutubeCache';
 
@@ -16,6 +17,17 @@ describe('withYoutubeCache', () => {
 
     expect(second).toEqual(reply);
     expect(fake.calls).toEqual(['PL1']);
+  });
+
+  it('loads a playlist cached before view counts existed instead of refetching it', async () => {
+    const store = new FakeKeyValueStore();
+    const { viewCount: _viewCount, ...old } = fakePlaylistVideo();
+    await store.set(youtubePlaylistKey('PL1'), JSON.stringify({ ...reply, videos: [old] }), 60);
+    const fake = new FakeYoutubeClient(reply);
+    const result = await withYoutubeCache(fake, store).getPlaylistVideos('PL1');
+
+    expect(result.videos[0]?.viewCount).toBeNull();
+    expect(fake.calls).toEqual([]);
   });
 
   it('still works when redis is down', async () => {

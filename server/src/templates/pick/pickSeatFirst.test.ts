@@ -6,7 +6,7 @@ import { CHECK_ID, FACT_KEY } from '../../consts/templates.consts';
 import type { Finding, PlayHistory } from '../../types/templates.types';
 import { createRng } from '../../utils/random.utils';
 import { fingerprintOf } from '../fingerprint';
-import { formatCounts, NO_HISTORY, pickFinding } from './pick.fixtures';
+import { formatCounts, NO_HISTORY, pickFinding, PLAIN_MIX } from './pick.fixtures';
 import { pickCards } from './pickCards';
 
 const SEEDS = Array.from({ length: 50 }, (_, index) => `seat-${index}`);
@@ -42,7 +42,7 @@ function multi(index: number, tracks: number[]): Finding {
 }
 
 function quizzes(pool: Finding[], history: PlayHistory = NO_HISTORY): Finding[][] {
-  return SEEDS.map((seed) => pickCards(pool, history, createRng(seed)).picked);
+  return SEEDS.map((seed) => pickCards(pool, history, createRng(seed), PLAIN_MIX).picked);
 }
 
 describe('pickCards: cards seated first', () => {

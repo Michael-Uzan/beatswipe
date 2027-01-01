@@ -4,6 +4,7 @@ interface FakeVideo {
   channelTitle?: string;
   description?: string;
   duration?: string;
+  viewCount?: string;
 }
 
 export function playlistItemsBody(videoIds: string[]) {
@@ -26,6 +27,7 @@ export function videosBody(videos: FakeVideo[]) {
       tags: ['ignored'],
     },
     contentDetails: { duration: video.duration ?? 'PT3M30S' },
+    statistics: video.viewCount === undefined ? undefined : { viewCount: video.viewCount },
   }));
 
   return { kind: 'youtube#videoListResponse', items };

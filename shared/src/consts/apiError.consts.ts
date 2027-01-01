@@ -12,6 +12,9 @@ export const API_ERROR_CODE = {
   cardNotFound: 'CARD_NOT_FOUND',
   alreadyAnswered: 'ALREADY_ANSWERED',
   wrongAnswerType: 'WRONG_ANSWER_TYPE',
+  clipLocked: 'CLIP_LOCKED',
+  clipNotFound: 'CLIP_NOT_FOUND',
+  tryConflict: 'TRY_CONFLICT',
   upstream: 'UPSTREAM_ERROR',
   internal: 'INTERNAL',
 } as const;

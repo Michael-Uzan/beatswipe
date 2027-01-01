@@ -44,43 +44,43 @@ export const ARRANGE_WORDING = {
   sameArtist: ['{a} and {b} are both by {artist}.', '{artist} is behind both {a} and {b}.'],
   chorus: ['From {label}: "{lines}"', 'The chorus of {label} goes: "{lines}"'],
   clueBlankTitle: [
-    "Hold on to this: that chorus of {label} keeps coming back to the song's own title.",
-    "Remember: the chorus of {label} circles back to the song's own title.",
+    "That chorus of {label} keeps coming back to the song's own title.",
+    "The chorus of {label} circles back to the song's own title.",
   ],
   clueBlankLetter: [
-    "Remember: in the chorus of {label}, the missing word starts with '{letter}'.",
-    "Hold on to this: the word missing from the chorus of {label} begins with '{letter}'.",
+    "In the chorus of {label}, the missing word starts with '{letter}'.",
+    "The word missing from the chorus of {label} begins with '{letter}'.",
   ],
   clueBlankFirstHalf: [
-    'Remember: the word missing from the chorus of {label} starts in the first half of the alphabet.',
-    'Hold on to this: the missing word in the chorus of {label} begins with a letter from A to M.',
+    'The word missing from the chorus of {label} starts in the first half of the alphabet.',
+    'The missing word in the chorus of {label} begins with a letter from A to M.',
   ],
   clueBlankSecondHalf: [
-    'Remember: the word missing from the chorus of {label} starts in the second half of the alphabet.',
-    'Hold on to this: the missing word in the chorus of {label} begins with a letter from N to Z.',
+    'The word missing from the chorus of {label} starts in the second half of the alphabet.',
+    'The missing word in the chorus of {label} begins with a letter from N to Z.',
   ],
   clueKey: [
-    'Remember: {label} is written in the {mode} mode.',
-    'Hold on to this: {label} lives in the {mode} mode.',
-    'Remember: {label} sticks to the {mode} mode.',
+    '{label} is written in the {mode} mode.',
+    '{label} lives in the {mode} mode.',
+    '{label} sticks to the {mode} mode.',
   ],
   clueSharedKey: [
-    'Remember: two songs in this playlist share a {mode} key.',
-    'Hold on to this: a pair of songs here are in the same {mode} key.',
-    'Remember: somewhere in this playlist, two songs sit in the same {mode} key.',
+    'Two songs in this playlist share a {mode} key.',
+    'A pair of songs here are in the same {mode} key.',
+    'Somewhere in this playlist, two songs sit in the same {mode} key.',
   ],
   clueTitleYear: [
-    "Remember: {label} isn't from {year}, whatever the title says.",
-    'Hold on to this: despite the title, {label} was not released in {year}.',
+    "{label} isn't from {year}, whatever the title says.",
+    'Despite the title, {label} was not released in {year}.',
   ],
   clueRemaster: ['The version of {label} here is a {year} remaster. The song itself is older.'],
   clueSameDecade: [
-    'Remember: {label} came out the same decade as {other}.',
-    'Hold on to this: {label} and {other} are from the same decade.',
+    '{label} came out the same decade as {other}.',
+    '{label} and {other} are from the same decade.',
   ],
   clueSibling: [
-    'Remember: {label} has a sibling in this playlist.',
-    'Hold on to this: {label} has a sibling somewhere in this playlist.',
+    '{label} has a sibling in this playlist.',
+    '{label} has a sibling somewhere in this playlist.',
   ],
   // Names the topic of a later card, never a fact or a song.
   teasers: {

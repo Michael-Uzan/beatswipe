@@ -5,7 +5,7 @@ import {
   WIKI_HOOKS,
 } from '../consts/didYouKnow.consts';
 
-function sentencesOf(paragraph: string): string[] {
+export function sentencesOf(paragraph: string): string[] {
   const pieces = paragraph.split(/(?<=[.!?]["”]?)\s+/).filter(Boolean);
   const sentences: string[] = [];
   for (const piece of pieces) {

@@ -9,7 +9,13 @@ import type {
   MusicbrainzClientConfig,
 } from '../../types/musicbrainz.types';
 import { fetchJson } from '../http/fetchJson';
-import { mbIsrcResponseSchema, mbRecordingSchema } from './musicbrainz.schemas';
+import {
+  mbIsrcResponseSchema,
+  mbRecordingSchema,
+  mbReleasesResponseSchema,
+  mbWorkSchema,
+} from './musicbrainz.schemas';
+import { countCovers, firstAlbumTitle, performedWorkId } from './musicbrainz.utils';
 import { MusicbrainzError } from './MusicbrainzError';
 
 // Never names the isrc or id: the message may reach logs.
@@ -63,5 +69,53 @@ export function createMusicbrainzClient(config: MusicbrainzClientConfig): Musicb
     return parsed.data;
   }
 
-  return { lookupIsrc, getRecording };
+  async function releasePage(recordingId: string, offset: number) {
+    const filters = `recording=${encodeURIComponent(recordingId)}&type=album&status=official`;
+    const paging = `limit=${MUSICBRAINZ.releaseLimit}&offset=${offset}`;
+    const path = `/release?${filters}&inc=release-groups+artist-credits&${paging}&fmt=json`;
+    const response = await request(`${MUSICBRAINZ.baseUrl}${path}`);
+    const parsed = mbReleasesResponseSchema.safeParse(response.body);
+    if (response.status !== HTTP_STATUS.ok || !parsed.success) {
+      throw new MusicbrainzError(LOOKUP_FAILED);
+    }
+
+    return parsed.data;
+  }
+
+  async function firstAlbum(recordingId: string, artist: string): Promise<string | null> {
+    const first = await releasePage(recordingId, 0);
+    const total = first['release-count'];
+    // The earliest release could be on any page, so it is all of them or no answer.
+    if (total > MUSICBRAINZ.releaseLimit * MUSICBRAINZ.releaseMaxPages) {
+      return null;
+    }
+    const releases = [...first.releases];
+    for (
+      let offset = MUSICBRAINZ.releaseLimit;
+      offset < total;
+      offset += MUSICBRAINZ.releaseLimit
+    ) {
+      const page = await releasePage(recordingId, offset);
+      releases.push(...page.releases);
+    }
+
+    return firstAlbumTitle(releases, artist);
+  }
+
+  async function coverCount(recordingId: string): Promise<number | null> {
+    const workId = performedWorkId(await getRecording(recordingId));
+    if (workId === null) {
+      return null;
+    }
+    const path = `/work/${encodeURIComponent(workId)}?inc=recording-rels&fmt=json`;
+    const response = await request(`${MUSICBRAINZ.baseUrl}${path}`);
+    const parsed = mbWorkSchema.safeParse(response.body);
+    if (response.status !== HTTP_STATUS.ok || !parsed.success) {
+      throw new MusicbrainzError(LOOKUP_FAILED);
+    }
+
+    return countCovers(parsed.data);
+  }
+
+  return { lookupIsrc, getRecording, firstAlbum, coverCount };
 }

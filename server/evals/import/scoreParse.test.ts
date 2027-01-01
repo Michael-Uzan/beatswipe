@@ -11,6 +11,7 @@ function row(videoId: string, artist: string, title: string, rule: ImportedVideo
     rawTitle: `${artist} - ${title}`,
     channelTitle: 'ch',
     durationSec: 200,
+    viewCount: null,
     artist,
     title,
     releaseYear: null,

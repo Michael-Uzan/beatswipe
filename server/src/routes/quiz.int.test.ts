@@ -1,4 +1,5 @@
 import {
+  CARD_FORMAT,
   generateQuizResponseSchema,
   quizSummaryResponseSchema,
   revealSchema,
@@ -9,9 +10,11 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { startServer } from '../app/startServer';
 import { connectRedis } from '../cache/connectRedis';
+import { GUESS } from '../config/guess.config';
 import { loadEnv } from '../config/loadEnv';
 import { SOURCE_STATUS } from '../consts/enrich.consts';
 import { connectMongo } from '../db/connectMongo';
+import { createGuessSongStore } from '../db/createGuessSongStore';
 import { createMongoStores } from '../db/createMongoStores';
 import { quizPlaylist, releaseDateOf } from '../quiz/generateQuiz.fixtures';
 import type { RunningServer } from '../types/server.types';
@@ -23,6 +26,26 @@ function noFetch(input: string | URL | Request): Promise<Response> {
   const url = input instanceof Request ? input.url : input.toString();
 
   return Promise.reject(new Error(`unexpected fetch ${url}`));
+}
+
+// A song already cut and saved, so guessing it needs no preview.
+async function seedGuessSongs(mongoUrl: string): Promise<void> {
+  const client = await MongoClient.connect(mongoUrl);
+  const songs = createGuessSongStore(client.db());
+  for (const { isrc } of quizPlaylist(10).records) {
+    await songs.save({
+      isrc,
+      version: GUESS.recordVersion,
+      clips: [],
+      album: null,
+      albumPending: false,
+      imageUrl: null,
+      coverCount: null,
+      factsDone: true,
+      savedAt: new Date(),
+    });
+  }
+  await client.close();
 }
 
 async function seedPlaylist(mongoUrl: string): Promise<string> {
@@ -102,5 +125,16 @@ describe('quiz routes against real mongo and redis', () => {
 
     expect(reveals.every((reveal) => reveal.correct)).toBe(true);
     expect(body).toMatchObject({ quizId, score: 10, total: 10, bestStreak: 10 });
+  });
+
+  it('puts a saved guess song in the quiz', async () => {
+    const url = mongoUrl.toString();
+    const playlistId = await seedPlaylist(url);
+    await seedGuessSongs(url);
+    const api = request(`http://localhost:${server.port}`);
+    const generated = await api.post('/api/quiz/generate').send({ playlistId });
+    const { cards } = generateQuizResponseSchema.parse(generated.body);
+
+    expect(cards.filter((card) => card.format === CARD_FORMAT.guess)).toHaveLength(1);
   });
 });

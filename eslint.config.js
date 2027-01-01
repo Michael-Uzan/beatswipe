@@ -14,7 +14,7 @@ const functionsOnlySyntax = [
 ];
 
 export default defineConfig([
-  globalIgnores(['**/node_modules', 'coverage', 'dist', 'docs', '.superpowers']),
+  globalIgnores(['**/node_modules', 'coverage', 'dist', 'docs', '.superpowers', 'playground']),
   {
     files: ['**/*.ts'],
     extends: [js.configs.recommended, tseslint.configs.strictTypeChecked],
