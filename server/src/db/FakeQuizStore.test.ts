@@ -28,9 +28,9 @@ describe('FakeQuizStore', () => {
     const { id } = await store.create({ ...newQuiz('pl1', 1), tries: { c1: [] } });
     const entry = { guess: null, correct: false };
 
-    expect(await store.recordTry(id, 'c1', 1, entry, null)).toBe(false);
-    expect(await store.recordTry(id, 'c1', 0, entry, null)).toBe(true);
-    expect(await store.recordTry(id, 'c1', 0, entry, null)).toBe(false);
+    expect(await store.recordTry(id, 'c1', 1, [entry], null)).toBe(false);
+    expect(await store.recordTry(id, 'c1', 0, [entry], null)).toBe(true);
+    expect(await store.recordTry(id, 'c1', 0, [entry], null)).toBe(false);
     expect((await store.findById(id))?.tries.c1).toEqual([entry]);
   });
 
@@ -40,8 +40,8 @@ describe('FakeQuizStore', () => {
     const entry = { guess: 'Zombie', correct: true };
     const final = { cardId: 'c1', answer: 'Zombie', correct: true };
 
-    expect(await store.recordTry(id, 'c1', 0, entry, final)).toBe(true);
-    expect(await store.recordTry(id, 'c1', 1, entry, final)).toBe(false);
+    expect(await store.recordTry(id, 'c1', 0, [entry], final)).toBe(true);
+    expect(await store.recordTry(id, 'c1', 1, [entry], final)).toBe(false);
     expect((await store.findById(id))?.answers).toEqual([final]);
   });
 

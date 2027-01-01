@@ -39,6 +39,13 @@ function editDistance(left: string, right: string): number {
   return previous[right.length] ?? 0;
 }
 
+// Both already without spaces, case and punctuation. A length gap alone is that many typos.
+export function isNearKey(typed: string, wanted: string): boolean {
+  const limit = typoLimit(wanted.length);
+
+  return Math.abs(typed.length - wanted.length) <= limit && editDistance(typed, wanted) <= limit;
+}
+
 export function isCorrectGuess(guess: string, accepted: string[], otherTitles: string[]): boolean {
   const typed = compareKey(guess);
   if (typed === '') {
@@ -52,5 +59,5 @@ export function isCorrectGuess(guess: string, accepted: string[], otherTitles: s
     return false;
   }
 
-  return wanted.some((key) => editDistance(typed, key) <= typoLimit(key.length));
+  return wanted.some((key) => isNearKey(typed, key));
 }

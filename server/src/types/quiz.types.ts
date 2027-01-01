@@ -48,13 +48,13 @@ export interface QuizStore {
   recentHistory: (playlistId: string, limit: number) => Promise<PlayHistory>;
   // false when that card already has an answer.
   recordAnswer: (id: string, entry: QuizAnswerEntry) => Promise<boolean>;
-  // Adds a try, and the answer when `final` is set. false when the card no longer has
+  // Adds the tries, and the answer when `final` is set. false when the card no longer has
   // `usedTries` tries or already has an answer.
   recordTry: (
     id: string,
     cardId: string,
     usedTries: number,
-    entry: GuessTry,
+    added: GuessTry[],
     final: QuizAnswerEntry | null,
   ) => Promise<boolean>;
 }
