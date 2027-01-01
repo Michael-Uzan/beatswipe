@@ -1,0 +1,18 @@
+export const GUESS = {
+  tries: 3,
+  lettersFromTry: 3,
+  secondClipFromTry: 3,
+  songsPerQuiz: { full: 3, small: 1, fullFromTracks: 12 },
+  maxSongsTried: 5,
+  minTitleLetters: 3,
+  firstLetterOnlyUpTo: 3,
+  typos: { noneUpTo: 3, oneUpTo: 7, max: 2 },
+  clip: { seconds: [1.7, 2.3], floorDb: -35, withinMedianDb: 6, minGapSec: 8, fadeMs: 10 },
+  preview: { hostSuffix: '.dzcdn.net', timeoutMs: 5000, maxBytes: 2_000_000 },
+  impactMaxChars: 200,
+  minCovers: 5,
+  minViews: 10_000_000,
+  recordVersion: 2,
+  factsTimeoutMs: 10_000,
+  albumMaxYearsLate: 1,
+} as const;

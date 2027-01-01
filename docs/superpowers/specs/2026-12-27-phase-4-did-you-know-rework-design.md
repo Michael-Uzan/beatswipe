@@ -59,7 +59,8 @@ The random library fallback and `FALLBACK_DID_YOU_KNOW` go away. Plain year/albu
 - **A clue narrows, never answers.** Code checks it is true, and for single/multi payoffs that it rules out
   at least one wrong option and leaves at least two options standing. Swipe payoffs: the clue is a related
   true relation that does not decide the statement alone.
-- Phrased as a memory nudge, without saying which card it is for. Examples:
+- Without saying which card it is for. The reveal marks it `kind: hint` and the page labels it ("You earned a hint"),
+  so the text no longer opens with "Remember" or "Hold on to this" as in these first examples:
   - fill-blank, blank word in the title → "Hold on to this: that chorus of 'Caught Somewhere in Time' keeps
     coming back to the song's own title."
   - key → "Remember: 'Fear of the Dark' sounds as dark as its name — it's in a minor key."

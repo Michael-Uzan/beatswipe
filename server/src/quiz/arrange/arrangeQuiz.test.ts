@@ -1,4 +1,4 @@
-import { TOPIC } from '@beatswipe/shared';
+import { REVEAL_NOTE, TOPIC } from '@beatswipe/shared';
 import { describe, expect, it } from 'vitest';
 
 import { CHECK_ID } from '../../consts/templates.consts';
@@ -11,7 +11,6 @@ import { arrangeQuiz } from './arrangeQuiz';
 import { findingOf, singleOf } from './clues.fixtures';
 
 const MINOR = { tonic: 'A', mode: 'minor' } as const;
-const CLUE_WORDS = /^(Remember|Hold on to this)/;
 
 function arrange(items: ArrangeItem[], tracks = [quizTrack(1)], seed = 'arrange') {
   return arrangeQuiz(items, arrangeContext({ tracks, rng: createRng(seed) }));
@@ -19,6 +18,10 @@ function arrange(items: ArrangeItem[], tracks = [quizTrack(1)], seed = 'arrange'
 
 function textsOf(items: ReturnType<typeof arrange>): (string | null)[] {
   return items.map((stored) => stored.reveal.didYouKnow?.text ?? null);
+}
+
+function kindsOf(items: ReturnType<typeof arrange>): (string | null)[] {
+  return items.map((stored) => stored.reveal.didYouKnow?.kind ?? null);
 }
 
 function keyQuiz(extra: Partial<Parameters<typeof quizTrack>[1]> = {}) {
@@ -42,17 +45,17 @@ describe('arrangeQuiz', () => {
     const out = arrange(items, tracks);
 
     expect(out).toHaveLength(3);
-    expect(textsOf(out).some((text) => text !== null && CLUE_WORDS.test(text))).toBe(false);
+    expect(kindsOf(out)).not.toContain(REVEAL_NOTE.hint);
   });
 
   it('the payoff is last and the clue sits on card 3, 4 or 5', () => {
     const { tracks, items } = keyQuiz();
     const out = arrange(items, tracks);
-    const clueAt = textsOf(out).findIndex((text) => text !== null && CLUE_WORDS.test(text));
+    const clueAt = kindsOf(out).indexOf(REVEAL_NOTE.hint);
 
     expect(out.at(-1)?.card.id).toBe('pay');
     expect([2, 3, 4]).toContain(clueAt);
-    expect(textsOf(out).filter((text) => text !== null && CLUE_WORDS.test(text))).toHaveLength(1);
+    expect(kindsOf(out).filter((kind) => kind === REVEAL_NOTE.hint)).toHaveLength(1);
   });
 
   it('the clue never replaces an anchor or wikipedia fact', () => {
@@ -60,7 +63,7 @@ describe('arrangeQuiz', () => {
     const { tracks, items } = keyQuiz({ wiki });
     const out = arrange(items, tracks);
 
-    expect(textsOf(out).some((text) => text !== null && CLUE_WORDS.test(text))).toBe(false);
+    expect(kindsOf(out)).not.toContain(REVEAL_NOTE.hint);
     expect(textsOf(out)[2]).toContain('written in one night');
   });
 
@@ -78,12 +81,14 @@ describe('arrangeQuiz', () => {
   it('a teaser only names a topic that comes later', () => {
     const topics = [TOPIC.lyrics, TOPIC.releaseHistory, TOPIC.songStats];
     const items = topics.map((topic, index) => aiItemOf(`a${index}`, topic));
-    const out = textsOf(arrange(items));
+    const quiz = arrange(items);
+    const out = textsOf(quiz);
     const teasers = ARRANGE_WORDING.teasers;
 
     expect(teasers[TOPIC.releaseHistory] as readonly string[]).toContain(out[0]);
     expect(teasers[TOPIC.songStats] as readonly string[]).toContain(out[1]);
     expect(out[2]).toBeNull();
+    expect(kindsOf(quiz)).toEqual([REVEAL_NOTE.teaser, REVEAL_NOTE.teaser, null]);
   });
 
   it('the same album link shows once, whatever the phrasing or pair', () => {
@@ -129,6 +134,15 @@ describe('arrangeQuiz', () => {
 
     expect(out[0]?.card.id).toBe('ai');
     expect(out.at(-1)?.card.id).toBe('pay');
+  });
+
+  it('no hint brings its own "Remember", since the page labels it', () => {
+    const clues = Object.entries(ARRANGE_WORDING).flatMap(([name, phrasings]) =>
+      name.startsWith('clue') ? (phrasings as readonly string[]) : [],
+    );
+
+    expect(clues.length).toBeGreaterThan(0);
+    expect(clues.filter((clue) => /^(remember|hold on)/i.test(clue))).toEqual([]);
   });
 
   it('same seed gives the same arrangement', () => {

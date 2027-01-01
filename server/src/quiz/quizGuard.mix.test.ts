@@ -12,6 +12,7 @@ import { buildQuizDetailed } from './buildQuiz';
 import { BARE_TRACKS, SMALL_TRACKS, WIDE_TRACKS } from './guard.playlists.fixtures';
 import { GUARD_TRACKS } from './guard.fixtures';
 import { ANCHORS, CURRENT_YEAR, SEEDS, contextFor } from './quizGuard.helpers';
+import { PLAIN_MIX } from '../templates/pick/pick.fixtures';
 
 // Below this the pair rule would pass on too few seeds to mean anything.
 const MIN_PAIR_SHARE = 0.5;
@@ -38,7 +39,8 @@ function hasStrictPair(findings: Finding[]): boolean {
 
   return multis.some(
     (first) =>
-      fitsRules([], first, strict) && multis.some((other) => fitsRules([first], other, strict)),
+      fitsRules([], first, strict, PLAIN_MIX) &&
+      multis.some((other) => fitsRules([first], other, strict, PLAIN_MIX)),
   );
 }
 
@@ -53,7 +55,7 @@ describe('quiz guard: format mix', () => {
       const { arranged } = quizFor(tracks, seed);
       const multis = arranged.filter(({ stored }) => stored.card.format === CARD_FORMAT.multi);
 
-      return multis.length !== TEMPLATES.formatCounts.multi;
+      return multis.length !== TEMPLATES.cardMixes[0].formats.multi;
     });
 
     expect(paired.length / SEEDS.length).toBeGreaterThanOrEqual(MIN_PAIR_SHARE);

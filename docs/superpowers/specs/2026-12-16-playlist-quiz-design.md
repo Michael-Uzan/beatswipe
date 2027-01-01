@@ -4,7 +4,7 @@ Date: 2026-12-16 · Status: draft, awaiting approval
 
 ## 1. What and why
 
-A Tinder-style music quiz. The user pastes a YouTube / YouTube Music playlist link; the backend builds a 10-card quiz about those songs. Cards are **swipe true/false**, **single choice**, or **multi select**. The frontend sends each answer, the backend grades it and returns the explanation + evidence.
+A Tinder-style music quiz. The user pastes a YouTube / YouTube Music playlist link; the backend builds a 10-card quiz about those songs. Cards are **swipe true/false**, **single choice**, **multi select**, or **guess the song** (type the title after hearing 1 second of it, see the [guess the song design](2026-12-31-guess-the-song-design.md)). The frontend sends each answer, the backend grades it and returns the explanation + evidence.
 
 Example cards:
 - "Track 2 (Hurt) and Track 7 (All Along the Watchtower) are both covers of songs first recorded by other artists." → swipe
@@ -59,6 +59,7 @@ server/src/
   verify/       checks + judge
   pool/         card pool + replay selection
   quiz/         sessions, grading, summary
+  guess/        the guess-the-song card
   cache/        redis wrapper + key builders
   db/           mongo collections + indexes
   config/       *.config.ts — tuning (ratios, TTLs, limits, timeouts)
@@ -106,6 +107,8 @@ frontend/src/   portfolio-style layout (phase 8)
 | Facts / stories | **Wikipedia** REST summary + Action API search | none | English only. Extract trimmed to ~1400 chars. |
 | Credits (writers, producers, covers) | **MusicBrainz** | none (User-Agent required, 1 req/s) | App User-Agent with the public repo url as contact (decided 2026-12-20), no personal info. |
 
+The preview is also downloaded to cut two short clips (1.7 and 2.3 seconds) for the guess card. Only the clips are saved, never the preview or its link ([guess the song design](2026-12-31-guess-the-song-design.md)).
+
 **Why not Spotify:** since Feb 2026, dev-mode apps get playlist items only for the logged-in user's own playlists, the app owner needs Premium, and max 5 users. `audio-features` (BPM/key) has been closed to new apps since Nov 2024. Spotify OAuth may come later as a second input adapter (§10).
 
 ## 5. Approaches considered
@@ -135,10 +138,12 @@ POST /api/quiz/generate      { playlistId }
        Template engine  → 4 cards (35%, rounded)
        Agent loop       → 6 cards (65%)
   8. Verifier: Zod, grounding, balance, dedupe → backfill rejected AI cards with extra template cards
-  9. Seeded shuffle, store quiz session, return cards WITHOUT answers
+  9. Seeded shuffle, store quiz session, return cards WITHOUT answers or the track list
 
 POST /api/quiz/:quizId/answer   { cardId, answer }  → { correct, correctAnswer, explanation, evidence }
-GET  /api/quiz/:quizId/summary  → score, streak, per-card review
+GET  /api/quiz/:quizId/cards/:cardId/clips/:n               → WAV (guess cards)
+POST /api/quiz/:quizId/guess    { cardId, guess }            → try again, or done + reveal (guess cards)
+GET  /api/quiz/:quizId/summary  → score, streak, per-card review; track list once every card is answered
 POST /api/playlists/:id/tracks/manual  { videoId, artist, title }  → re-match one unmatched track
 ```
 
@@ -223,6 +228,7 @@ Future quiz modes by topic (music theory, lyrics, guess the year…) need no red
 **MongoDB (durable)**
 - `tracks` — keyed by ISRC: Deezer data, BPM/key, Wikipedia summary ref, credits, chorus quote (≤25 words), lyric theme tags, `enrichedAt` per source.
 - `playlists` — source (`youtube`), source id, `NormalizedTrack[]` refs, unmatched list.
+- `guessSongs` — keyed by ISRC: two short WAV clips (1.7 and 2.3 seconds), cover link, album, cover count. No expiry.
 - `cards` — the AI card pool: placeholder text, answers, evidence, `scope`, `trackKey` (sorted ISRCs) or `playlistId`, judge verdict, model, promptVersion. Indexed on `trackKey`.
 - `playHistory` — per playlist: card ids shown in recent plays.
 - `quizzes` — quizId, playlistId, cards **with** answers, answers given, score, createdAt (TTL index, e.g. 7 days).
@@ -242,6 +248,8 @@ Plus Claude prompt caching on the frozen system prompt + tools prefix.
 
 ## 8. Config (one file, `as const`)
 `totalQuestions 10` · `sourceRatio { templates 0.35, ai 0.65 }` · `formatDistribution { swipe 0.5, single 0.3, multi 0.2 }` · `trueFalseBalance 0.5` · `agent { model, maxToolRounds 5, maxParallelCallsPerRound 3, maxWikiExtractChars 1400, maxLyricsChars 2200, tokenBudgetPerQuiz }` · `cacheTtlSeconds {…}` · `match { durationToleranceSec 5, minScore }`.
+
+`formatDistribution` is for a quiz with no guess card. With one, two or three guess cards the other cards are split 5/2/2, 4/2/2 or 3/2/2 (swipe/single/multi), see the [guess the song design](2026-12-31-guess-the-song-design.md).
 
 ## 9. Timeouts, retries and limits
 | Call | Timeout | Retries | On final failure |
@@ -314,7 +322,7 @@ Each phase ends with a **review gate**: files explained, a proof (Postman reques
 ## 13. Calls made during review (Claude's calls — check these)
 - **Playlist size:** import reads the first 50 videos. A quiz uses up to 15 matched tracks, picked deterministically (best match score first, then playlist order). `/generate` stays synchronous (cold ≈ 30–60s, warm ≈ instant); an async job + polling is a later upgrade if it proves too slow.
 - **Release year:** the original release year wins — MusicBrainz first-release-date first, then Deezer album date, then the YouTube `Released on:` line. If sources disagree by more than 1 year, that track is excluded from year cards.
-- **Unmatched tracks** are dropped from the quiz. "Track N" is the number in the quiz's own track list (matched tracks, numbered 1..n in playlist order). The API returns that list with the quiz so the frontend can show it.
+- **Unmatched tracks** are dropped from the quiz. "Track N" is the number in the quiz's own track list (matched tracks, numbered 1..n in playlist order). The API returns that list with the summary, once every card is answered, so it can't give away a guess card.
 - **Multi select** is all-or-nothing: `correct` is a boolean; the response also shows which options were right so the user sees what they missed.
 
 ## 14. Left to the builder

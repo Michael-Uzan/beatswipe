@@ -19,6 +19,7 @@ function row(videoId: string, match: VideoMatch): ImportedVideo {
     rawTitle: 'x',
     channelTitle: 'ch',
     durationSec: 200,
+    viewCount: null,
     artist: 'a',
     title: 't',
     releaseYear: null,

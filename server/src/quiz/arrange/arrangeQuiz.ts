@@ -5,6 +5,7 @@ import type {
   DykCandidate,
 } from '../../types/arrange.types';
 import type { StoredCard } from '../../types/templates.types';
+import { candidateNamesHidden } from '../../guess/hideSongs';
 import { assignSlots, toDidYouKnow } from './assignDyk';
 import { candidatesFor } from './candidates';
 import { planClue } from './pickClue';
@@ -16,7 +17,9 @@ function candidatesOf(items: ArrangeItem[], ctx: ArrangeContext): DykCandidate[]
       at !== index && other.finding ? [other.finding.trackNumbers] : [],
     );
 
-    return finding ? candidatesFor(finding, ctx, otherCards) : [];
+    const found = finding ? candidatesFor(finding, ctx, otherCards) : [];
+
+    return found.filter((candidate) => !candidateNamesHidden(candidate, ctx.hidden));
   });
 }
 

@@ -48,6 +48,16 @@ describe('importPlaylist', () => {
     });
   });
 
+  it('does not drop the view count between YouTube and the stored video', async () => {
+    const youtube = new FakeYoutubeClient({
+      videos: [fakePlaylistVideo({ viewCount: 12000000 })],
+      unavailableIds: [],
+    });
+    const result = await importPlaylist(url, fakeImportDeps({ youtube }));
+
+    expect(result.videos[0]?.viewCount).toBe(12000000);
+  });
+
   it('does not call YouTube for an unsupported link', async () => {
     const youtube = new FakeYoutubeClient();
     const error = await appErrorOf(

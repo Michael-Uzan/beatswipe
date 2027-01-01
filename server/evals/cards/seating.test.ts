@@ -24,8 +24,12 @@ const PLAYLISTS = quizPlaylistsOf(await readJson<unknown>(CARDS_EVAL.fixtureFile
 function scoreOf(tracks: QuizTrack[], seed: string): number[] {
   const { arranged } = buildQuizDetailed(tracks, contextFor(tracks, seed));
   const formats = arranged.map(({ stored }) => stored.card.format);
-  const met = Object.values(CARD_FORMAT).map((format) =>
-    Math.min(TEMPLATES.formatCounts[format], formats.filter((one) => one === format).length),
+  const templateFormats = [CARD_FORMAT.swipe, CARD_FORMAT.single, CARD_FORMAT.multi];
+  const met = templateFormats.map((format) =>
+    Math.min(
+      TEMPLATES.cardMixes[0].formats[format],
+      formats.filter((one) => one === format).length,
+    ),
   );
   const multis = formats.filter((one) => one === CARD_FORMAT.multi).length;
 

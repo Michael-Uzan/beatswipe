@@ -4,14 +4,17 @@ import { ANCHOR_STATUS } from '../../src/consts/anchor.consts';
 import { DYK_TIER } from '../../src/consts/arrange.consts';
 import type { Anchor } from '../../src/types/anchor.types';
 import type { ArrangedItem } from '../../src/types/arrange.types';
-import type { CardAnswer } from '../../src/types/templates.types';
+import type { StoredAnswer } from '../../src/types/templates.types';
 import type { DetailedQuiz } from '../../src/quiz/buildQuiz';
 
 const TIER_NAMES = new Map<number, string>(
   Object.entries(DYK_TIER).map(([name, tier]) => [tier, name]),
 );
 
-function answerText(answer: CardAnswer): string {
+function answerText(answer: StoredAnswer): string {
+  if (answer.format === CARD_FORMAT.guess) {
+    return answer.title;
+  }
   if (answer.format === CARD_FORMAT.swipe) {
     return answer.truth ? 'True' : 'False';
   }
@@ -21,8 +24,8 @@ function answerText(answer: CardAnswer): string {
   return correct.map((option) => option.label).join(' | ');
 }
 
-function optionLines(answer: CardAnswer): string[] {
-  if (answer.format === CARD_FORMAT.swipe) {
+function optionLines(answer: StoredAnswer): string[] {
+  if (answer.format === CARD_FORMAT.swipe || answer.format === CARD_FORMAT.guess) {
     return [];
   }
 

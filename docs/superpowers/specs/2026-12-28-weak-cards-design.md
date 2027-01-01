@@ -14,8 +14,8 @@ choruses mention…" multi card can mark a right answer wrong.
 
 1. **Chorus word card hides the word.** `wordListMention` swipe blanks one listed word (every time it appears)
    and asks what kind of word it is.
-   - Prompts: `One word is hidden in this chorus of {track}: "{blanked}". Is it {list}?` and
-     `{track}, with one word hidden: "{blanked}". The hidden word is {list}.`
+   - Prompts: `One word is hidden in these chorus lyrics of {track}: "{blanked}". Is it {list}?` and
+     `Chorus lyrics of {track}, with one word hidden: "{blanked}". The hidden word is {list}.`
    - Explanation: `The hidden word is "{word}".`
    - True: `{list}` is the word's own list. False: one of the other lists, picked at random.
    - No listed word in the stored lines → no card.

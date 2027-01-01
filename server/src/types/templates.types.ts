@@ -5,12 +5,14 @@ import type {
   CardOption,
   QuizCard,
   Reveal,
+  RevealNote,
   Topic,
 } from '@beatswipe/shared';
 
 import type { CHECK_ID, DIFFICULTY, FACT_KEY, SHIFT_KIND } from '../consts/templates.consts';
 import type { Anchor, Comparison, MeasureUnit } from './anchor.types';
 import type { MusicalKey } from './enrich.types';
+import type { GuessAnswer, SongFacts } from './guess.types';
 
 // One normalized view of an enriched track: null always means "unknown".
 export interface QuizWiki {
@@ -80,6 +82,14 @@ export type CardAnswer =
   | { format: typeof CARD_FORMAT.single; options: CardOption[]; correctId: string }
   | { format: typeof CARD_FORMAT.multi; options: CardOption[]; correctIds: string[] };
 
+export type StoredAnswer = CardAnswer | GuessAnswer;
+
+// How many template cards to pick, and of which formats.
+export interface CardMix {
+  cards: number;
+  formats: Record<CardAnswer['format'], number>;
+}
+
 // slots are pre-formatted for wording: '"Zombie"', '1994', '4:12'.
 export interface Finding {
   checkId: CheckId;
@@ -124,6 +134,7 @@ export type AnchorWordingTable = Partial<
 export interface DidYouKnow {
   text: string;
   sourceUrl: string | null;
+  kind: RevealNote;
 }
 
 export interface RenderContext {
@@ -135,8 +146,11 @@ export interface RenderContext {
 
 export interface StoredCard {
   card: QuizCard;
-  answer: CardAnswer;
-  reveal: Omit<Reveal, 'correct' | 'didYouKnow'> & { didYouKnow: DidYouKnow | null };
+  answer: StoredAnswer;
+  reveal: Omit<Reveal, 'correct' | 'didYouKnow' | 'song'> & {
+    didYouKnow: DidYouKnow | null;
+    song: SongFacts | null;
+  };
   fingerprint: string;
   anchorId: string | null;
   difficulty: Difficulty;

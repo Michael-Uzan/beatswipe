@@ -1,5 +1,6 @@
 import { FakeQuizStore } from '../db/FakeQuizStore';
 import { type FakeEnrichDeps, fakeEnrichDeps } from '../enrich/fakeEnrichDeps';
+import { fakeGuessDeps } from '../guess/fakeGuessDeps';
 import type { QuizDeps } from '../types/quiz.types';
 
 export interface FakeQuizDeps extends QuizDeps {
@@ -14,6 +15,7 @@ export function fakeQuizDeps(overrides: Partial<FakeQuizDeps> = {}): FakeQuizDep
   return {
     enrich: fakeEnrichDeps(),
     quizzes: new FakeQuizStore(),
+    guess: fakeGuessDeps().deps,
     anchors: [],
     comparisons: [],
     newSeed: () => {

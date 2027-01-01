@@ -2,7 +2,14 @@ import { describe, expect, it } from 'vitest';
 
 import type { HttpDeps, Throttle } from '../../types/http.types';
 import { createDeezerClient } from './createDeezerClient';
-import { deezerErrorBody, deezerItem, searchBody, trackBody } from './deezer.fixtures';
+import {
+  albumBody,
+  deezerErrorBody,
+  deezerItem,
+  mediaTrackBody,
+  searchBody,
+  trackBody,
+} from './deezer.fixtures';
 
 function json(body: unknown): Response {
   return new Response(JSON.stringify(body), { status: 200 });
@@ -146,5 +153,42 @@ describe('createDeezerClient', () => {
 
     await expect(client.getTrack(1)).resolves.toEqual({ releaseDate: '2013-01-15' });
     expect(sleeps).toEqual([5000]);
+  });
+});
+
+describe('createDeezerClient getMedia', () => {
+  it('takes the album artist and type from the album call, not the track', async () => {
+    const { client, urls } = fakeDeezer([mediaTrackBody(), albumBody()]);
+
+    await expect(client.getMedia(128846783)).resolves.toEqual({
+      previewUrl: 'https://preview.test/a.mp3',
+      albumTitle: 'American IV',
+      albumArtist: 'Johnny Cash',
+      albumType: 'album',
+      coverUrl: 'https://img.test/cover.jpg',
+      artistImageUrl: 'https://img.test/artist.jpg',
+    });
+    expect(urls).toEqual([
+      'https://api.deezer.com/track/128846783',
+      'https://api.deezer.com/album/13619731',
+    ]);
+  });
+
+  it('does not hand out empty or missing links as if they were playable', async () => {
+    const body = mediaTrackBody('');
+    const bare = { ...body, album: { ...body.album, cover_big: '' }, artist: {} };
+    const { client } = fakeDeezer([bare, albumBody()]);
+
+    await expect(client.getMedia(1)).resolves.toMatchObject({
+      previewUrl: null,
+      coverUrl: null,
+      artistImageUrl: null,
+    });
+  });
+
+  it('fails without naming the id when the album call errors', async () => {
+    const { client } = fakeDeezer([mediaTrackBody(), deezerErrorBody(800)]);
+
+    await expect(client.getMedia(128846783)).rejects.toThrow(/^deezer media lookup failed$/);
   });
 });

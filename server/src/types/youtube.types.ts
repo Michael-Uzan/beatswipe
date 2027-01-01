@@ -7,6 +7,7 @@ export interface YoutubeVideo {
   channelTitle: string;
   description: string;
   durationSec: number;
+  viewCount: number | null;
 }
 
 export type YoutubeErrorKind = (typeof YOUTUBE_ERROR_KIND)[keyof typeof YOUTUBE_ERROR_KIND];

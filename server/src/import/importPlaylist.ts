@@ -27,6 +27,7 @@ function toParsedVideo(video: PlaylistVideo): ParsedVideo {
     rawTitle: video.title,
     channelTitle: video.channelTitle,
     durationSec: video.durationSec,
+    viewCount: video.viewCount,
     ...parsed,
   };
 }

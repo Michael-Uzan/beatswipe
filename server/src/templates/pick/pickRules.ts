@@ -2,7 +2,7 @@ import { CARD_FORMAT } from '@beatswipe/shared';
 
 import { TEMPLATES } from '../../config/templates.config';
 import { DIFFICULTY } from '../../consts/templates.consts';
-import type { Finding } from '../../types/templates.types';
+import type { CardMix, Finding } from '../../types/templates.types';
 import { factsOf, sameFact } from '../factsOf';
 
 export interface RuleLevel {
@@ -58,10 +58,10 @@ function keepsHardRules(picked: readonly Finding[], finding: Finding): boolean {
 }
 
 // Card mix: format counts, swipes about half true, at most 3 near misses.
-function keepsFormatMix(picked: readonly Finding[], finding: Finding): boolean {
+function keepsFormatMix(picked: readonly Finding[], finding: Finding, mix: CardMix): boolean {
   const { answer } = finding;
   const sameFormat = countWhere(picked, (other) => other.answer.format === answer.format);
-  if (sameFormat >= TEMPLATES.formatCounts[answer.format]) {
+  if (sameFormat >= mix.formats[answer.format]) {
     return false;
   }
   if (isNear(finding) && countWhere(picked, isNear) >= TEMPLATES.nearMissCards.max) {
@@ -70,7 +70,7 @@ function keepsFormatMix(picked: readonly Finding[], finding: Finding): boolean {
   if (answer.format !== CARD_FORMAT.swipe) {
     return true;
   }
-  const maxPerSide = Math.ceil(TEMPLATES.formatCounts.swipe / 2);
+  const maxPerSide = Math.ceil(mix.formats.swipe / 2);
   const sameSide = countWhere(
     picked,
     (other) => other.answer.format === CARD_FORMAT.swipe && other.answer.truth === answer.truth,
@@ -105,11 +105,16 @@ export function keepsFactSpread(picked: readonly Finding[], finding: Finding): b
   return !overlaps;
 }
 
-export function fitsRules(picked: readonly Finding[], finding: Finding, level: RuleLevel): boolean {
-  if (picked.length >= TEMPLATES.cardsPerQuiz || !keepsHardRules(picked, finding)) {
+export function fitsRules(
+  picked: readonly Finding[],
+  finding: Finding,
+  level: RuleLevel,
+  mix: CardMix,
+): boolean {
+  if (picked.length >= mix.cards || !keepsHardRules(picked, finding)) {
     return false;
   }
-  if (level.formatMix && !keepsFormatMix(picked, finding)) {
+  if (level.formatMix && !keepsFormatMix(picked, finding, mix)) {
     return false;
   }
   if (level.topicSpread && !keepsTopicSpread(picked, finding)) {

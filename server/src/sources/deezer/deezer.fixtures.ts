@@ -52,3 +52,14 @@ export function trackBody(releaseDate: string | null = '2013-01-15') {
 
   return releaseDate === null ? base : { ...base, release_date: releaseDate };
 }
+
+export function mediaTrackBody(preview: string | undefined = 'https://preview.test/a.mp3') {
+  const album = { id: 13619731, title: 'American IV', cover_big: 'https://img.test/cover.jpg' };
+  const artist = { name: 'Johnny Cash', picture_big: 'https://img.test/artist.jpg' };
+
+  return { id: 128846783, preview, album, artist };
+}
+
+export function albumBody() {
+  return { id: 13619731, record_type: 'album', artist: { name: 'Johnny Cash' } };
+}

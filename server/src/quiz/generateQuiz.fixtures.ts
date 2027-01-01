@@ -1,6 +1,8 @@
 import { type ImportedVideo, MATCH_STATUS, MATCH_VIA } from '@beatswipe/shared';
 
 import { SOURCE_STATUS } from '../consts/enrich.consts';
+import { fakeGuessDeps, fakeGuessMedia } from '../guess/fakeGuessDeps';
+import { FakeDeezerClient } from '../sources/deezer/FakeDeezerClient';
 import type { NewPlaylist, TrackRecord } from '../types/store.types';
 
 // Years (MusicBrainz-dated, as card years need), lengths and ranks: enough for 10 template cards.
@@ -57,6 +59,7 @@ function video(position: number, record: TrackRecord | null): ImportedVideo {
     rawTitle: `${artist} - ${title}`,
     channelTitle: artist,
     durationSec: record?.durationSec ?? 200,
+    viewCount: null,
     artist,
     title,
     releaseYear: null,
@@ -87,4 +90,14 @@ export function quizPlaylist(
   };
 
   return { playlist, records };
+}
+
+// Guess fakes where exactly these songs have a preview to cut.
+export function guessFakesFor(records: TrackRecord[]) {
+  const fakes = fakeGuessDeps();
+  const media = Object.fromEntries(records.map((record) => [record.deezerId, fakeGuessMedia()]));
+  const deezer = new FakeDeezerClient({}, {}, media);
+  const deps = { ...fakes.deps, deezer };
+
+  return { ...fakes, deezer, deps };
 }

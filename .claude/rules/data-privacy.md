@@ -2,6 +2,8 @@
 
 - Full song lyrics are never persisted. Raw lyrics live only in Redis with a 1h TTL; Mongo stores at most
   ≤25-word quotes and theme tags.
+- Song audio: Mongo keeps at most two short clips per song, 1.7 and 2.3 seconds (`guessSongs`). The 30s preview
+  and its link are never saved or cached, and no song clips go into git.
 - Secrets live only in `.env` (gitignored). `.env.example` is committed with safe values.
 - Claude never reads, prints or edits `.env` — Michael creates it from `.env.example`.
 - Error messages and logs never include credentials: URLs go through `redactUrl`, env errors name the variable,

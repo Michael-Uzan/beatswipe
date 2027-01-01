@@ -15,6 +15,8 @@ export const videosResponseSchema = z.object({
         description: z.string().default(''),
       }),
       contentDetails: z.object({ duration: z.string() }),
+      // Absent when the owner hides the count.
+      statistics: z.object({ viewCount: z.string().optional() }).optional(),
     }),
   ),
 });
@@ -33,6 +35,7 @@ export const playlistVideosSchema = z.object({
       channelTitle: z.string(),
       description: z.string(),
       durationSec: z.number().int().min(0),
+      viewCount: z.number().int().min(0).nullable().default(null),
     }),
   ),
   unavailableIds: z.array(z.string()),

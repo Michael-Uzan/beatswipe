@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { FakeKeyValueStore } from '../../cache/FakeKeyValueStore';
 import { deezerSearchKey } from '../../cache/cacheKeys';
-import { FakeDeezerClient, fakeDeezerTrack } from './FakeDeezerClient';
+import { FakeDeezerClient, fakeDeezerMedia, fakeDeezerTrack } from './FakeDeezerClient';
 import { withDeezerCache } from './withDeezerCache';
 
 describe('withDeezerCache', () => {
@@ -26,6 +26,17 @@ describe('withDeezerCache', () => {
 
     expect(store.ttls.get(deezerSearchKey('hurt'))).toBe(2_592_000);
     expect(store.ttls.get(deezerSearchKey('missing'))).toBe(86_400);
+  });
+
+  it('never serves an expired preview link from a cache', async () => {
+    const media = fakeDeezerMedia();
+    const fake = new FakeDeezerClient({}, {}, { 1: media });
+    const client = withDeezerCache(fake, new FakeKeyValueStore());
+
+    await client.getMedia(1);
+
+    await expect(client.getMedia(1)).resolves.toEqual(media);
+    expect(fake.mediaIds).toEqual([1, 1]);
   });
 
   it('does not cache a failure', async () => {

@@ -1,5 +1,6 @@
 import {
   API_ERROR_CODE,
+  CARD_FORMAT,
   type EnrichPlaylistResponse,
   type GenerateQuizResponse,
   MATCH_STATUS,
@@ -10,10 +11,12 @@ import { TEMPLATES } from '../config/templates.config';
 import { API_ERROR_MESSAGE } from '../consts/apiError.consts';
 import { HTTP_STATUS } from '../consts/http.consts';
 import { enrichPlaylist } from '../enrich/enrichPlaylist';
+import { prepareGuesses } from '../guess/prepareGuesses';
 import { toQuizTrack } from '../templates/toQuizTrack';
-import type { QuizDeps } from '../types/quiz.types';
-import type { QuizTrack } from '../types/templates.types';
+import type { GuessTry, QuizDeps, StoredQuiz } from '../types/quiz.types';
+import type { QuizTrack, StoredCard } from '../types/templates.types';
 import { buildQuiz } from './buildQuiz';
+import { playlistFactsOf } from './playlistFacts';
 
 // Videos the user can fix by hand (manual endpoint); duplicates are already in the quiz.
 const FIXABLE = new Set<string>([MATCH_STATUS.unmatched, MATCH_STATUS.lookupFailed]);
@@ -49,18 +52,14 @@ async function quizTracksOf(enriched: EnrichPlaylistResponse, deps: QuizDeps) {
     return record ? [toQuizTrack(record, summary.trackNumber)] : [];
   });
 
-  return tracks;
+  return { tracks, records: found };
 }
 
-// Every matched song of the playlist, each once, for the whole-playlist fact.
-async function playlistLengthsOf(playlistId: string, deps: QuizDeps): Promise<number[]> {
-  const playlist = await deps.enrich.playlists.findById(playlistId);
-  const isrcs = (playlist?.videos ?? []).flatMap(({ match }) =>
-    match.status === MATCH_STATUS.matched && match.track ? [match.track.isrc] : [],
-  );
-  const records = await deps.enrich.tracks.findMany([...new Set(isrcs)]);
+function emptyTriesOf(cards: StoredCard[]): StoredQuiz['tries'] {
+  const guessCards = cards.filter(({ card }) => card.format === CARD_FORMAT.guess);
+  const entries = guessCards.map(({ card }): [string, GuessTry[]] => [card.id, []]);
 
-  return records.map((record) => record.durationSec);
+  return Object.fromEntries(entries);
 }
 
 export async function generateQuiz(
@@ -71,17 +70,19 @@ export async function generateQuiz(
   if (enriched.tracks.length < TEMPLATES.minQuizTracks) {
     throw await notEnoughTracks(playlistId, enriched.tracks.length, deps);
   }
-  const tracks = await quizTracksOf(enriched, deps);
+  const { tracks, records } = await quizTracksOf(enriched, deps);
   const seed = deps.newSeed();
   const history = await deps.quizzes.recentHistory(playlistId, TEMPLATES.recentQuizzesToSkip);
-  const playlistLengthsSec = await playlistLengthsOf(playlistId, deps);
+  const { lengthsSec, views } = await playlistFactsOf(playlistId, deps);
+  const guesses = await prepareGuesses({ tracks, records, views, history, seed }, deps.guess);
   const built = buildQuiz(tracks, {
     currentYear: deps.currentYear(),
     seed,
     anchors: deps.anchors,
     history,
     comparisons: deps.comparisons,
-    playlistLengthsSec,
+    playlistLengthsSec: lengthsSec,
+    guesses,
   });
   const trackList = enriched.tracks.map(({ trackNumber, artist, title }) => ({
     trackNumber,
@@ -95,11 +96,11 @@ export async function generateQuiz(
     tracks: trackList,
     cards: built.cards,
     answers: [],
+    tries: emptyTriesOf(built.cards),
     partial: built.partial,
   });
   const response: GenerateQuizResponse = {
     quizId: quiz.id,
-    tracks: trackList,
     cards: built.cards.map((stored) => stored.card),
     partial: built.partial,
   };

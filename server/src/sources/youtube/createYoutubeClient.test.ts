@@ -179,4 +179,22 @@ describe('createYoutubeClient', () => {
 
     expect(error.message).toBe('YouTube playlistItems returned 403 (quotaExceeded)');
   });
+
+  it('reads view counts as numbers and leaves hidden ones unknown, not 0', async () => {
+    const { client, requested } = clientWith([
+      json(200, playlistItemsBody(['a', 'b', 'c'])),
+      json(
+        200,
+        videosBody([
+          { id: 'a', title: 'A', viewCount: '12000000' },
+          { id: 'b', title: 'B' },
+          { id: 'c', title: 'C', viewCount: '' },
+        ]),
+      ),
+    ]);
+    const result = await client.getPlaylistVideos('PL1');
+
+    expect(requested[1]?.searchParams.get('part')).toBe('snippet,contentDetails,statistics');
+    expect(result.videos.map((video) => video.viewCount)).toEqual([12000000, null, null]);
+  });
 });

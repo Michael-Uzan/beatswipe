@@ -54,6 +54,27 @@ describe('quiz store against real mongo', () => {
     expect(await quizzes.recordAnswer(id, { ...entry, cardId: 'other' })).toBe(true);
   });
 
+  it('one of two parallel tries counts, and the final one writes the answer', async () => {
+    const { quizzes } = createMongoStores(db);
+    const { id } = await quizzes.create({ ...newQuiz('pl-try', 0), tries: { m0: [] } });
+    const entry = { guess: 'Linger', correct: false };
+    const results = await Promise.all([
+      quizzes.recordTry(id, 'm0', 0, entry, null),
+      quizzes.recordTry(id, 'm0', 0, { ...entry, guess: 'Dreams' }, null),
+    ]);
+
+    expect(results.filter(Boolean)).toHaveLength(1);
+    expect((await quizzes.findById(id))?.tries.m0).toHaveLength(1);
+
+    const final = { cardId: 'm0', answer: null, correct: false };
+    const skip = { guess: null, correct: false };
+    expect(await quizzes.recordTry(id, 'm0', 1, skip, final)).toBe(true);
+    expect(await quizzes.recordTry(id, 'm0', 2, skip, null)).toBe(false);
+    const stored = await quizzes.findById(id);
+    expect(stored?.tries.m0).toHaveLength(2);
+    expect(stored?.answers).toEqual([final]);
+  });
+
   it('recent history returns the newest 7 quizzes of that playlist only', async () => {
     const { quizzes } = createMongoStores(db);
     for (let minute = 1; minute <= 9; minute++) {

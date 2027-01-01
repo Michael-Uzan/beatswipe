@@ -13,7 +13,7 @@ import { fakeAppDeps } from '../app/fakeAppDeps';
 import { fakeEnrichDeps } from '../enrich/fakeEnrichDeps';
 import { FakeDeezerClient } from '../sources/deezer/FakeDeezerClient';
 import { fakeQuizDeps } from '../quiz/fakeQuizDeps';
-import { quizPlaylist, releaseDateOf } from '../quiz/generateQuiz.fixtures';
+import { guessFakesFor, quizPlaylist, releaseDateOf } from '../quiz/generateQuiz.fixtures';
 import { MULTI_AC, SINGLE_B, storedCard, storedQuiz } from '../quiz/quiz.fixtures';
 
 const ANSWER_KEYS = new Set(['truth', 'correct', 'reveal', 'correctId', 'correctIds']);
@@ -32,18 +32,40 @@ function answerKeysIn(value: unknown): string[] {
   ]);
 }
 
+// Titles that are no part of each other, so a search for one can't match another.
+const TITLES = [
+  'Amber',
+  'Bridges',
+  'Candle',
+  'Drifter',
+  'Embers',
+  'Falcon',
+  'Glacier',
+  'Harbor',
+  'Ivory',
+  'Juniper',
+  'Kingdom',
+  'Lantern',
+];
+
 async function playlistApp(matched: number) {
-  const { playlist, records } = quizPlaylist(matched);
+  const source = quizPlaylist(matched);
+  const { playlist } = source;
+  const records = source.records.map((record, index) => {
+    const title = TITLES[index] ?? record.title;
+
+    return { ...record, title, titleShort: title };
+  });
   const releases = Object.fromEntries(
     records.map((record, index) => [record.deezerId, releaseDateOf(index + 1)]),
   );
   const enrich = fakeEnrichDeps({ deezer: new FakeDeezerClient({}, releases) });
   await enrich.tracks.upsertMany(records);
   const stored = await enrich.playlists.upsert(playlist);
-  const quizDeps = fakeQuizDeps({ enrich });
+  const quizDeps = fakeQuizDeps({ enrich, guess: guessFakesFor(records).deps });
   const app = createApp(fakeAppDeps({ enrichDeps: enrich, quizDeps }));
 
-  return { app, playlistId: stored.id, quizDeps };
+  return { app, playlistId: stored.id, quizDeps, records };
 }
 
 function storedQuizApp() {
@@ -70,9 +92,30 @@ describe('POST /api/quiz/generate', () => {
     expect(response.status).toBe(200);
     const body = generateQuizResponseSchema.parse(response.body);
     expect(body.cards).toHaveLength(10);
-    expect(body.tracks).toHaveLength(10);
     expect(answerKeysIn(response.body)).toEqual([]);
     expect(quizDeps.quizzes.quizzes.get(body.quizId)?.cards).toHaveLength(10);
+  });
+
+  it('generate response does not give the guess songs away', async () => {
+    const { app, playlistId, quizDeps, records } = await playlistApp(12);
+    const response = await request(app).post('/api/quiz/generate').send({ playlistId });
+    const { quizId, cards } = generateQuizResponseSchema.parse(response.body);
+    const guessed = (quizDeps.quizzes.quizzes.get(quizId)?.cards ?? []).flatMap((stored) => {
+      const { answer } = stored;
+      const record = records.find((item) => 'isrc' in answer && item.isrc === answer.isrc);
+
+      return record ? [{ record, card: stored.card }] : [];
+    });
+
+    expect(response.body).not.toHaveProperty('tracks');
+    expect(cards).toHaveLength(10);
+    expect(guessed).toHaveLength(3);
+    for (const { record, card } of guessed) {
+      expect(response.text).not.toContain(record.title);
+      expect(response.text).not.toContain(record.isrc);
+      expect(response.text).not.toContain(String(record.deezerId));
+      expect(JSON.stringify(card)).not.toContain(record.artist);
+    }
   });
 
   it('9 matched tracks is a 422 listing the unmatched videos', async () => {

@@ -92,3 +92,48 @@ export const notFoundBody = {
 export const busyBody = {
   error: 'The MusicBrainz web server is currently busy. Please try again later.',
 };
+
+interface FakeRelease {
+  title?: string;
+  date?: string;
+  type?: string;
+  secondary?: string[];
+  artist?: string;
+}
+
+export function release(fields: FakeRelease = {}) {
+  const title = fields.title ?? 'American IV';
+  const name = fields.artist ?? 'Johnny Cash';
+  const group = {
+    title,
+    'primary-type': fields.type ?? 'Album',
+    'secondary-types': fields.secondary ?? [],
+  };
+  const base = { title, 'artist-credit': [{ name, artist: { name } }], 'release-group': group };
+
+  return fields.date === undefined ? base : { ...base, date: fields.date };
+}
+
+export function releasesBody(releases: ReturnType<typeof release>[], total = releases.length) {
+  return { 'release-count': total, 'release-offset': 0, releases };
+}
+
+export function linkedRecordingBody(works: { id?: string; type?: string }[]) {
+  const relations = works.map(({ id, type = 'performance' }) => ({
+    type,
+    'target-type': 'work',
+    work: { id, title: 'Hurt' },
+  }));
+
+  return { id: 'rec1', title: 'Hurt', relations };
+}
+
+export function workBody(relations: { type?: string; attributes?: string[] }[]) {
+  const rows = relations.map(({ type = 'performance', attributes = [] }) => ({
+    type,
+    'target-type': 'recording',
+    attributes,
+  }));
+
+  return { id: 'work1', title: 'Hurt', relations: rows };
+}

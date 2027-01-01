@@ -60,6 +60,7 @@ export function arrangeContext(overrides: Partial<ArrangeContext> = {}): Arrange
     playlistLengthsSec: [],
     currentYear: 2026,
     rng: createRng('arrange'),
+    hidden: [],
   };
 
   return { ...context, ...overrides };

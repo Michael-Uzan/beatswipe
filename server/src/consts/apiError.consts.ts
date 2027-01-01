@@ -15,4 +15,7 @@ export const API_ERROR_MESSAGE = {
   cardNotFound: 'That card is not in this quiz',
   alreadyAnswered: 'That card is already answered',
   wrongAnswerType: 'That answer does not fit this card',
+  clipLocked: 'That clip is not unlocked yet',
+  clipNotFound: 'That clip is not in this quiz',
+  tryConflict: 'That try was already sent',
 } as const;

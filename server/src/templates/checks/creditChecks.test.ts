@@ -7,6 +7,7 @@ import type { Finding, QuizTrack } from '../../types/templates.types';
 import { contextOf, quizTrack } from './checks.fixtures';
 import { createRng } from '../../utils/random.utils';
 import { fitsRules, RELAX_LEVELS } from '../pick/pickRules';
+import { PLAIN_MIX } from '../pick/pick.fixtures';
 import { renderCards } from '../render/renderCard';
 import { footballTeamWriters, manyWriters, sameProducer, wroteAlone } from './creditChecks';
 import { sharedWriter } from './sharedWriterChecks';
@@ -104,8 +105,8 @@ describe('credit checks', () => {
 
     expect(named.length).toBe(2);
     for (const finding of named) {
-      expect(shared && loosest && fitsRules([finding], shared, loosest)).toBe(false);
-      expect(shared && loosest && fitsRules([shared], finding, loosest)).toBe(false);
+      expect(shared && loosest && fitsRules([finding], shared, loosest, PLAIN_MIX)).toBe(false);
+      expect(shared && loosest && fitsRules([shared], finding, loosest, PLAIN_MIX)).toBe(false);
     }
   });
 

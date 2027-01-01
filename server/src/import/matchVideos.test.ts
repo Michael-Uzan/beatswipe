@@ -14,6 +14,7 @@ function parsed(videoId: string, artist: string, title: string): ParsedVideo {
     rawTitle: `${artist} - ${title}`,
     channelTitle: 'ch',
     durationSec: 216,
+    viewCount: null,
     artist,
     title,
     releaseYear: null,

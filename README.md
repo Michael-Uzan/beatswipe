@@ -1,11 +1,13 @@
 # BeatSwipe
 
 Paste a YouTube playlist, get a 10-card quiz about the songs in it — swipe true/false, single choice, multi
-select. Some cards come from plain templates (BPM, key, release year), the rest from Claude digging through
-Wikipedia, credits and lyrics in a bounded tool loop, with code checking every fact before it reaches you.
+select, and guess the song from about 2 seconds of it. Some cards come from plain templates (BPM, key, release year), the
+rest from Claude digging through Wikipedia, credits and lyrics in a bounded tool loop, with code checking every fact
+before it reaches you.
 
 **Status:** phase 4 — playable template quiz, no AI yet. Import a playlist, generate a 10-card quiz from templates
 plus [reviewed anchor facts](docs/anchors.md) and [real places](docs/places.md), answer each card (graded with an explanation), then get a summary.
+Up to two of the cards play a clip and ask for the song title.
 
 ## Run it locally
 
@@ -44,8 +46,8 @@ You get a `playlistId`, a `summary` and the `videos`:
 }
 ```
 
-Each video also keeps its raw title, channel, duration and `releaseYear`. `unavailable` lists private or deleted
-videos. Only the first 50 videos are read. Watch Later, Liked and auto-mixes can't be read by the API, so they get
+Each video also keeps its raw title, channel, duration, view count and `releaseYear`. `unavailable` lists private or
+deleted videos. Only the first 50 videos are read. Watch Later, Liked and auto-mixes can't be read by the API, so they get
 a 400. YouTube Music's curated playlists (`RDCLAK…`) work.
 
 Title parsing is plain code, no AI: Topic channels first, then the "Provided to YouTube by" block, then the title
@@ -121,15 +123,14 @@ curl -s -X POST localhost:4000/api/quiz/generate -H 'content-type: application/j
   -d '{"playlistId":"<playlistId>"}'
 ```
 
-Enriches the playlist, then builds 10 template cards (no AI yet). The response has the quiz id, the track list and
-the cards, never the answers. `partial` is true when the quiz came out short. Fewer than 10 matched songs gets a
+Enriches the playlist, then builds 10 cards (no AI yet). The response has the quiz id and the cards, never the
+answers or the song list. `partial` is true when the quiz came out short. Fewer than 10 matched songs gets a
 422 with the videos you can fix by hand.
 
 ```
 { "quizId": "…", "partial": false,
-  "tracks": [{ "trackNumber": 1, "artist": "Alan Walker", "title": "Faded" }, …],
   "cards": [{ "id": "c1", "format": "swipe", "text": "…", "options": null, "trackNumbers": [1],
-    "topics": ["RELEASE_HISTORY"], "origin": "template", "anchorWorld": null }, …] }
+    "topics": ["RELEASE_HISTORY"], "origin": "template", "anchorWorld": null, "guess": null }, …] }
 ```
 
 Answer a card with its `id`:
@@ -138,11 +139,39 @@ Answer a card with its `id`:
 curl -s -X POST localhost:4000/api/quiz/<quizId>/answer -H 'content-type: application/json' \
   -d '{"cardId":"c1","answer":true}'
 # { "correct": true, "correctAnswer": true, "explanation": "…",
-#   "didYouKnow": { "text": "…", "sourceUrl": "…" }, "correctOptionIds": null }
+#   "didYouKnow": { "text": "…", "sourceUrl": "…", "kind": "fact" }, "correctOptionIds": null, "song": null }
 ```
 
 Swipe cards take `true`/`false`, single cards an option id, multi cards an array of ids. `didYouKnow` can be
-`null`. Each card can be answered once (409 after that). Quizzes expire after 7 days.
+`null`; its `kind` is `fact`, `hint` (helps with a later card) or `teaser` ("Coming up: …"). Each card can be answered once (409 after that). Quizzes expire after 7 days.
+
+### Guess the song
+
+A guess card has `format: "guess"`, no options or track numbers, and a clue:
+`"guess": { "triesLeft": 3, "blanks": "______", "clip": 1 }`. Fetch that clip (a WAV of 1.7 seconds, or 2.3 for clip 2) and type the title:
+
+```
+curl -s localhost:4000/api/quiz/<quizId>/cards/<cardId>/clips/1 -o clip.wav
+
+curl -s -X POST localhost:4000/api/quiz/<quizId>/guess -H 'content-type: application/json' \
+  -d '{"cardId":"<cardId>","guess":"zombie"}'
+# { "status": "tryAgain", "clue": { "triesLeft": 2, "blanks": "______", "clip": 1 } }
+# or, when the card is over: { "status": "done", "reveal": { …, "song": { … } } }
+```
+
+You get 3 tries, and `"guess": null` skips one. Try 3 plays a different second (clip 2, locked until then) and shows
+the first letter of each word, plus the last one for longer words. Case, accents and punctuation don't matter, and
+longer titles forgive a typo or two. Guess cards don't work on `/answer`.
+
+The reveal's `song` has the title, artist, year, album, cover, a chorus line, one "impact" line (chart, award, sales or
+radio from Wikipedia, else cover count or YouTube views) and the try you got it on. A fact we don't have is `null`. Playlists
+imported before view counts need a re-import to get the views line.
+
+A quiz gets 3 guess cards with 12+ songs, otherwise 1, and fewer if no good clip turns up. No other card names those
+songs. The clips are cut from Deezer's 30s preview when the quiz is built and kept in Mongo. Deezer's terms on
+saving clips aren't checked yet, so that needs doing before any public launch.
+
+### Summary
 
 ```
 curl -s localhost:4000/api/quiz/<quizId>/summary
@@ -150,7 +179,8 @@ curl -s localhost:4000/api/quiz/<quizId>/summary
 #   "cards": [{ "card": { … }, "answer": true, "reveal": { … } }, …] }
 ```
 
-The summary lists every card with your answer and its reveal; both are `null` for cards you skipped.
+The summary lists every card with your answer and its reveal; both are `null` for cards you haven't finished.
+`tracks` (the quiz's song list) is `null` until every card is answered.
 
 ## Distances
 
@@ -167,10 +197,10 @@ didn't change. The app itself never calls either.
 
 ## Where data goes
 
-| Store | What                                                                                             |
-| ----- | ------------------------------------------------------------------------------------------------ |
-| Mongo | `tracks` (one per ISRC, plus `enrichment` and `releaseYear`), `playlists` (videos + matches)     |
-| Redis | `yt:playlist:*` 6h, `deezer:search:*` 30 days (empty 1 day), `wiki:*` 30 days, `lyrics:raw:*` 1h |
+| Store | What                                                                                                                                                      |
+| ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Mongo | `tracks` (one per ISRC, plus `enrichment` and `releaseYear`), `playlists` (videos + matches), `guessSongs` (two 1s clips, cover link, album, cover count) |
+| Redis | `yt:playlist:*` 6h, `deezer:search:*` 30 days (empty 1 day), `wiki:*` 30 days, `lyrics:raw:*` 1h                                                          |
 
 Redis down just means no cache; the import still works.
 
@@ -248,6 +278,7 @@ GetSongBPM just doesn't know most of these songs, so BPM cards will be rarer tha
 ## Design
 
 Full design and build phases: [docs/superpowers/specs/2026-12-16-playlist-quiz-design.md](docs/superpowers/specs/2026-12-16-playlist-quiz-design.md).
+The guess card has its own: [2026-12-31-guess-the-song-design.md](docs/superpowers/specs/2026-12-31-guess-the-song-design.md).
 
 ## Credits
 

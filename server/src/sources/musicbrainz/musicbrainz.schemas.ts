@@ -32,9 +32,36 @@ export const mbRecordingSchema = z.object({
       z.object({
         ...relationBase,
         work: z
-          .object({ title: z.string(), relations: z.array(workRelationSchema).default([]) })
+          .object({
+            id: z.string().optional(),
+            title: z.string(),
+            relations: z.array(workRelationSchema).default([]),
+          })
           .nullish(),
       }),
     )
     .default([]),
+});
+
+export const mbReleasesResponseSchema = z.object({
+  'release-count': z.number().int(),
+  releases: z.array(
+    z.object({
+      date: z.string().nullish(),
+      'artist-credit': z
+        .array(z.object({ name: z.string(), artist: z.object({ name: z.string() }) }))
+        .default([]),
+      'release-group': z
+        .object({
+          title: z.string(),
+          'primary-type': z.string().nullish(),
+          'secondary-types': z.array(z.string()).nullish(),
+        })
+        .nullish(),
+    }),
+  ),
+});
+
+export const mbWorkSchema = z.object({
+  relations: z.array(z.object({ type: z.string(), attributes: z.array(z.string()).default([]) })),
 });

@@ -47,7 +47,17 @@ describe('renderCard', () => {
     const stored = renderCard(firstOf(findings), 'card-1', renderCtx());
 
     expect(Object.keys(stored.card).sort()).toEqual(
-      ['anchorWorld', 'format', 'id', 'options', 'origin', 'text', 'topics', 'trackNumbers'].sort(),
+      [
+        'anchorWorld',
+        'format',
+        'guess',
+        'id',
+        'options',
+        'origin',
+        'text',
+        'topics',
+        'trackNumbers',
+      ].sort(),
     );
     expect(stored.card.origin).toBe(CARD_ORIGIN.template);
   });
