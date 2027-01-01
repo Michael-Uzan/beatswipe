@@ -13,7 +13,7 @@ import { API_ERROR_MESSAGE } from '../consts/apiError.consts';
 import { HTTP_STATUS } from '../consts/http.consts';
 import { alreadyAnswered, findCard, findQuiz } from '../quiz/answerCard';
 import { wrongAnswerType } from '../quiz/gradeAnswer';
-import type { QuizStore } from '../types/quiz.types';
+import type { GuessTry, QuizStore } from '../types/quiz.types';
 import { blanksOf } from './blanks.utils';
 import { isCorrectGuess } from './checkGuess.utils';
 import { clipForTry } from './clipForTry.utils';
@@ -36,6 +36,14 @@ function clueAfter(usedTries: number, title: string): GuessClue {
   return { triesLeft, blanks, clip };
 }
 
+// A skip moves on to the second clip, so it uses up every try left on the first one.
+function triesToAdd(entry: GuessTry, usedTries: number): GuessTry[] {
+  const leftOnFirstClip = GUESS.secondClipFromTry - 1 - usedTries;
+  const count = entry.guess === null ? Math.max(1, leftOnFirstClip) : 1;
+
+  return Array.from({ length: count }, () => entry);
+}
+
 export async function guessCard(
   quizId: string,
   request: GuessRequest,
@@ -54,11 +62,11 @@ export async function guessCard(
   const used = quiz.tries[cardId] ?? [];
   const { guess } = request;
   const correct = guess !== null && isCorrectGuess(guess, answer.accepted, answer.otherTitles);
-  const entry = { guess, correct };
-  const tries = [...used, entry];
+  const added = triesToAdd({ guess, correct }, used.length);
+  const tries = [...used, ...added];
   const isFinal = correct || tries.length >= GUESS.tries;
   const final = isFinal ? { cardId, answer: guess, correct } : null;
-  if (!(await quizzes.recordTry(quiz.id, cardId, used.length, entry, final))) {
+  if (!(await quizzes.recordTry(quiz.id, cardId, used.length, added, final))) {
     throw tryConflict();
   }
   if (isFinal) {

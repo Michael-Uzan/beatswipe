@@ -59,8 +59,8 @@ describe('quiz store against real mongo', () => {
     const { id } = await quizzes.create({ ...newQuiz('pl-try', 0), tries: { m0: [] } });
     const entry = { guess: 'Linger', correct: false };
     const results = await Promise.all([
-      quizzes.recordTry(id, 'm0', 0, entry, null),
-      quizzes.recordTry(id, 'm0', 0, { ...entry, guess: 'Dreams' }, null),
+      quizzes.recordTry(id, 'm0', 0, [entry], null),
+      quizzes.recordTry(id, 'm0', 0, [{ ...entry, guess: 'Dreams' }], null),
     ]);
 
     expect(results.filter(Boolean)).toHaveLength(1);
@@ -68,11 +68,21 @@ describe('quiz store against real mongo', () => {
 
     const final = { cardId: 'm0', answer: null, correct: false };
     const skip = { guess: null, correct: false };
-    expect(await quizzes.recordTry(id, 'm0', 1, skip, final)).toBe(true);
-    expect(await quizzes.recordTry(id, 'm0', 2, skip, null)).toBe(false);
+    expect(await quizzes.recordTry(id, 'm0', 1, [skip], final)).toBe(true);
+    expect(await quizzes.recordTry(id, 'm0', 2, [skip], null)).toBe(false);
     const stored = await quizzes.findById(id);
     expect(stored?.tries.m0).toHaveLength(2);
     expect(stored?.answers).toEqual([final]);
+  });
+
+  it('a skip that uses up two tries stores two entries, not one nested list', async () => {
+    const { quizzes } = createMongoStores(db);
+    const { id } = await quizzes.create({ ...newQuiz('pl-skip', 0), tries: { m0: [] } });
+    const skip = { guess: null, correct: false };
+
+    expect(await quizzes.recordTry(id, 'm0', 0, [skip, skip], null)).toBe(true);
+    expect((await quizzes.findById(id))?.tries.m0).toEqual([skip, skip]);
+    expect(await quizzes.recordTry(id, 'm0', 2, [skip], null)).toBe(true);
   });
 
   it('recent history returns the newest 7 quizzes of that playlist only', async () => {

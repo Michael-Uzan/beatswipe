@@ -173,7 +173,6 @@ describe('GET /api/quiz/:quizId/summary with a guess card', () => {
     const { guess, summary } = await guessApp();
     await guess(null);
     await guess(null);
-    await guess(null);
     const done = await summary();
 
     expect(done.cards[0]).toMatchObject({

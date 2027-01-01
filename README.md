@@ -159,9 +159,10 @@ curl -s -X POST localhost:4000/api/quiz/<quizId>/guess -H 'content-type: applica
 # or, when the card is over: { "status": "done", "reveal": { …, "song": { … } } }
 ```
 
-You get 3 tries, and `"guess": null` skips one. Try 3 plays a different second (clip 2, locked until then) and shows
-the first letter of each word, plus the last one for longer words. Case, accents and punctuation don't matter, and
-longer titles forgive a typo or two. Guess cards don't work on `/answer`.
+You get 3 tries. `"guess": null` skips to clip 2 and the last try, or gives the card up if you are already there.
+Try 3 plays a different second (clip 2, locked until then) and shows the first letter of each word, plus the last one
+for longer words. Case, accents and punctuation don't matter, and longer titles forgive a typo or two.
+Guess cards don't work on `/answer`.
 
 The reveal's `song` has the title, artist, year, album, cover, a chorus line, one "impact" line (chart, award, sales or
 radio from Wikipedia, else cover count or YouTube views) and the try you got it on. A fact we don't have is `null`. Playlists
